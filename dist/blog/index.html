@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Architecture Briefings | Nomadik Security Operations</title>
+  <meta name="description" content="Technical briefings on governed AI, MCP security boundaries, perimeter posture, and automated detection engineering from Nomadik Security Operations." />
+  <link rel="canonical" href="https://nomadik.site/blog/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nomadik.site/blog/" />
+  <meta property="og:title" content="Security Architecture Briefings | Nomadik Security Operations" />
+  <meta property="og:description" content="Field notes on MCP boundary hardening, automated attack-surface monitoring, and lean security engineering." />
+  <meta property="og:site_name" content="Nomadik Security Operations" />
+
+  <style>
+    :root { --bg:#090d16; --surface:#111827; --surface-alt:#162033; --border:#24324d; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --accent-hover:#0ea5e9; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .container { width:100%; max-width:960px; margin:0 auto; padding:0 1.25rem; }
+    header { position:sticky; top:0; z-index:50; background:rgba(9,13,22,0.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); }
+    .nav-wrap { display:flex; justify-content:space-between; align-items:center; min-height:64px; gap:0.75rem; }
+    .brand { font-weight:800; font-size:1.05rem; letter-spacing:0.04em; color:var(--text); text-decoration:none; }
+    .brand span { color:var(--accent); }
+    .nav-links { display:flex; align-items:center; gap:0.65rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0.75rem 1.25rem; border-radius:8px; font-weight:600; font-size:0.94rem; text-decoration:none; border:1px solid transparent; }
+    .btn-primary { background:var(--accent); color:#04101d; }
+    .btn-primary:hover { background:var(--accent-hover); }
+    .btn-outline { background:transparent; border-color:var(--border); color:var(--text); }
+    .btn-outline:hover { border-color:var(--accent); }
+    .hero { padding:3.5rem 0 2.5rem; border-bottom:1px solid var(--border); }
+    .badge { display:inline-block; padding:0.3rem 0.75rem; font-size:0.8rem; font-weight:600; color:var(--accent); background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.25); border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.85rem,4.5vw,2.75rem); line-height:1.15; font-weight:800; letter-spacing:-0.02em; margin-bottom:0.85rem; }
+    .hero p { font-size:1.05rem; color:var(--muted); max-width:62ch; }
+    .feed { padding:2.75rem 0; display:grid; gap:1.25rem; }
+    .post-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.65rem; transition:border-color 0.18s ease, background 0.18s ease; }
+    .post-card:hover { border-color:var(--accent); background:var(--surface-alt); }
+    .post-meta { font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; color:var(--accent); margin-bottom:0.45rem; }
+    .post-card h2 { font-size:1.35rem; margin-bottom:0.55rem; line-height:1.3; }
+    .post-card h2 a { color:var(--text); text-decoration:none; }
+    .post-card h2 a:hover { color:var(--accent); }
+    .post-card p { color:var(--muted); font-size:0.96rem; margin-bottom:1.25rem; }
+    .cta-strip { margin-bottom:3rem; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:1.65rem; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; }
+    .cta-strip h3 { font-size:1.18rem; margin-bottom:0.25rem; }
+    .cta-strip p { font-size:0.92rem; color:var(--muted); }
+    footer { border-top:1px solid var(--border); padding:2rem 0; font-size:0.88rem; color:var(--muted); }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="/" class="brand">NOMADIK <span>SECURITY</span></a>
+      <div class="nav-links">
+        <a href="/" class="btn btn-outline">Home</a>
+        <a href="/#tiers" class="btn btn-primary">Deploy</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Technical Briefings &amp; Threat Telemetry</span>
+      <h1>Security Architecture Briefings</h1>
+      <p>Engineering notes on Model Context Protocol (MCP) boundaries, attack-surface drift detection, and automated defense pipelines built for lean teams.</p>
+    </section>
+
+    <section class="feed">
+      <article class="post-card">
+        <div class="post-meta">Nov 25, 2026 &middot; MCP &amp; AI Perimeter Architecture</div>
+        <h2><a href="/blog/governed-ai-mcp-security-boundaries">Governed AI Without Enterprise Bloat: Securing MCP Boundaries &amp; Perimeter Posture</a></h2>
+        <p>Why Model Context Protocol proves AI requires strict context guardrails—and how lean engineering teams lock down MCP discovery surfaces, CORS policies, and automated triage without bloated enterprise retainers.</p>
+        <a href="/blog/governed-ai-mcp-security-boundaries" class="btn btn-outline">Read Full Briefing</a>
+      </article>
+    </section>
+
+    <section class="cta-strip">
+      <div>
+        <h3>Need Continuous MCP &amp; Attack-Surface Monitoring?</h3>
+        <p>Deploy Sentinel Core ($99/mo), Active Defense ($499/mo), or 4-Hour Rapid Emergency Response.</p>
+      </div>
+      <a href="/#tiers" class="btn btn-primary">View Coverage Tiers</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Nomadik Security Operations. All rights reserved.</span>
+      <a href="/">nomadik.site</a>
+    </div>
+  </footer>
+</body>
+</html>
