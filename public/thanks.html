@@ -100,65 +100,15 @@
   <script>
     (function () {
       const TIER_CONFIG = {
-        "core": {
-          pill: "✓ Sentinel Core ($99/mo) Verified",
-          title: "Sentinel Core Activated. Ready for Domain Lock-On.",
-          lead: "Your Sentinel Core subscription is active. Send your root domains below to initialize continuous DNS, TLS, and HTTP header drift monitoring.",
-          step1Title: "Submit Root Domains & DNS Zones",
-          step1Desc: "Email your primary domains and subdomains to kalen.vandenbos@gmail.com so external attack-surface enumeration starts immediately.",
-          step3Desc: "Continuous posture monitoring begins upon scope receipt, followed by your monthly prioritized exposure brief.",
-          subject: "Nomadik Onboarding [Sentinel Core] - Target Scope",
-          emergency: false
-        },
-        "compliance": {
-          pill: "✓ Sentinel Compliance ($299/mo) Verified",
-          title: "Sentinel Compliance Activated. Audit Pipeline Ready.",
-          lead: "Your Sentinel Compliance coverage is active. Confirm your target scope and compliance framework to begin continuous evidence logging.",
-          step1Title: "Confirm Domains & Target Framework",
-          step1Desc: "List your domains and specify whether your audit evidence maps to SOC 2, HIPAA, or CMMC 2.0 controls.",
-          step3Desc: "Continuous policy checks start immediately, with audit-ready remediation logs delivered within 24 hours.",
-          subject: "Nomadik Onboarding [Sentinel Compliance] - Target Scope",
-          emergency: false
-        },
-        "active-defense": {
-          pill: "✓ Sentinel Active Defense ($499/mo) Verified",
-          title: "Sentinel Active Defense Activated. Provisioning Sweep Engine.",
-          lead: "Your Active Defense coverage is active. Submit your domains, APIs, and MCP endpoints to activate weekly validation sweeps and real-time webhook routing.",
-          step1Title: "Confirm Domains, APIs & MCP Base URLs",
-          step1Desc: "Provide your public domains, OpenAPI/Swagger routes, and MCP server endpoints to authorize continuous boundary validation.",
-          step2Desc: "Share your Slack webhook, PagerDuty key, or security operations email for real-time drift and exposure alerts.",
-          subject: "Nomadik Onboarding [Active Defense] - Target Scope",
-          emergency: false
-        },
-        "enterprise": {
-          pill: "✓ Sentinel Enterprise ($1,299/mo) Verified",
-          title: "Sentinel Enterprise Activated. Priority Architecture Onboarding.",
-          lead: "Your Enterprise coverage is active. Submit your multi-domain fleet and custom detection priorities to schedule your architecture review.",
-          step1Title: "Submit Multi-Domain Fleet & CIDR/ASN Scope",
-          step1Desc: "Send your full domain list, environment tiers, and custom detection priorities to kalen.vandenbos@gmail.com.",
-          step3Desc: "Priority engineering onboarding and custom rule deployment begin within 4 business hours of scope confirmation.",
-          subject: "Nomadik Onboarding [Sentinel Enterprise] - Priority Scope",
-          emergency: false
-        },
-        "emergency": {
-          pill: "! 4-Hour Rapid Emergency Response Dispatched",
-          title: "Emergency Triage Initiated. Submit Incident Scope Now.",
-          lead: "Your 4-Hour Rapid Emergency Response dispatch is confirmed. Send affected hosts or exposed credential details immediately to start the 4-hour SLA clock.",
-          step1Title: "Identify Affected Hosts, Services & Exposed Keys",
-          step1Desc: "Send the compromised endpoint, leaked token prefix, or suspicious IP indicators to kalen.vandenbos@gmail.com immediately.",
-          step2Title: "Provide Direct Incident Response Contact",
-          step2Desc: "Include a direct phone number, Signal handle, or emergency Slack channel for live containment coordination.",
-          step3Title: "Containment, Rotation & Post-Incident Hardening",
-          step3Desc: "Triage begins within 4 hours of scope receipt, covering isolation, credential rotation verification, and patch validation.",
-          subject: "[URGENT-4HR] Nomadik Emergency Incident Scope",
-          emergency: true
-        }
+        "core": { pill: "✓ Sentinel Core ($99/mo) Verified", title: "Sentinel Core Activated. Ready for Domain Lock-On.", lead: "Your Sentinel Core subscription is active. Send your root domains below to initialize continuous DNS, TLS, and HTTP header drift monitoring.", step1Title: "Submit Root Domains & DNS Zones", step1Desc: "Email your primary domains and subdomains to kalen.vandenbos@gmail.com so external attack-surface enumeration starts immediately.", step3Desc: "Continuous posture monitoring begins upon scope receipt, followed by your monthly prioritized exposure brief.", subject: "Nomadik Onboarding [Sentinel Core] - Target Scope", emergency: false },
+        "compliance": { pill: "✓ Sentinel Compliance ($299/mo) Verified", title: "Sentinel Compliance Activated. Audit Pipeline Ready.", lead: "Your Sentinel Compliance coverage is active. Confirm your target scope and compliance framework to begin continuous evidence logging.", step1Title: "Confirm Domains & Target Framework", step1Desc: "List your domains and specify whether your audit evidence maps to SOC 2, HIPAA, or CMMC 2.0 controls.", step3Desc: "Continuous policy checks start immediately, with audit-ready remediation logs delivered within 24 hours.", subject: "Nomadik Onboarding [Sentinel Compliance] - Target Scope", emergency: false },
+        "active-defense": { pill: "✓ Sentinel Active Defense ($499/mo) Verified", title: "Sentinel Active Defense Activated. Provisioning Sweep Engine.", lead: "Your Active Defense coverage is active. Submit your domains, APIs, and MCP endpoints to activate weekly validation sweeps and real-time webhook routing.", step1Title: "Confirm Domains, APIs & MCP Base URLs", step1Desc: "Provide your public domains, OpenAPI/Swagger routes, and MCP server endpoints to authorize continuous boundary validation.", step2Desc: "Share your Slack webhook, PagerDuty key, or security operations email for real-time drift and exposure alerts.", subject: "Nomadik Onboarding [Active Defense] - Target Scope", emergency: false },
+        "enterprise": { pill: "✓ Sentinel Enterprise ($1,299/mo) Verified", title: "Sentinel Enterprise Activated. Priority Architecture Onboarding.", lead: "Your Enterprise coverage is active. Submit your multi-domain fleet and custom detection priorities to schedule your architecture review.", step1Title: "Submit Multi-Domain Fleet & CIDR/ASN Scope", step1Desc: "Send your full domain list, environment tiers, and custom detection priorities to kalen.vandenbos@gmail.com.", step3Desc: "Priority engineering onboarding and custom rule deployment begin within 4 business hours of scope confirmation.", subject: "Nomadik Onboarding [Sentinel Enterprise] - Priority Scope", emergency: false },
+        "emergency": { pill: "! 4-Hour Rapid Emergency Response Dispatched", title: "Emergency Triage Initiated. Submit Incident Scope Now.", lead: "Your 4-Hour Rapid Emergency Response dispatch is confirmed. Send affected hosts or exposed credential details immediately to start the 4-hour SLA clock.", step1Title: "Identify Affected Hosts, Services & Exposed Keys", step1Desc: "Send the compromised endpoint, leaked token prefix, or suspicious IP indicators to kalen.vandenbos@gmail.com immediately.", step2Title: "Provide Direct Incident Response Contact", step2Desc: "Include a direct phone number, Signal handle, or emergency Slack channel for live containment coordination.", step3Title: "Containment, Rotation & Post-Incident Hardening", step3Desc: "Triage begins within 4 hours of scope receipt, covering isolation, credential rotation verification, and patch validation.", subject: "[URGENT-4HR] Nomadik Emergency Incident Scope", emergency: true }
       };
-
       const rawTier = (new URLSearchParams(window.location.search).get("tier") || "").toLowerCase().trim();
       const cfg = TIER_CONFIG[rawTier];
       if (!cfg) return;
-
       const pill = document.getElementById("status-pill");
       pill.textContent = cfg.pill;
       document.getElementById("page-title").textContent = cfg.title;
@@ -168,10 +118,8 @@
       if (cfg.step2Title) document.getElementById("step2-title").textContent = cfg.step2Title;
       if (cfg.step2Desc) document.getElementById("step2-desc").textContent = cfg.step2Desc;
       document.getElementById("step3-desc").textContent = cfg.step3Desc;
-
       const emailCta = document.getElementById("email-cta");
       emailCta.href = "mailto:kalen.vandenbos@gmail.com?subject=" + encodeURIComponent(cfg.subject);
-
       const note = document.getElementById("emergency-note");
       if (cfg.emergency) {
         pill.classList.add("is-emergency");
