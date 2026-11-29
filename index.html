@@ -1,700 +1,522 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K8E8PSBC6R"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag("js", new Date());
-    gtag("config", "G-K8E8PSBC6R");
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomadik Security Operations | Automated Attack-Surface &amp; MCP Defense</title>
+  <meta name="description" content="Continuous attack-surface monitoring, MCP exposure auditing, compliance hardening, and 4-hour emergency incident response by Nomadik Security Operations." />
+  <link rel="canonical" href="https://nomadik.site/" />
+
+  <!-- Open Graph / Social & Brevo Link Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nomadik.site/" />
+  <meta property="og:title" content="Nomadik Security Operations" />
+  <meta property="og:description" content="Continuous attack-surface defense, compliance automation, and 4-hour rapid emergency dispatch." />
+  <meta property="og:site_name" content="Nomadik Security Operations" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nomadik Security Operations" />
+  <meta name="twitter:description" content="Continuous attack-surface defense, compliance automation, and 4-hour rapid emergency dispatch." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Nomadik Security Operations",
+    "url": "https://nomadik.site",
+    "areaServed": "US",
+    "description": "Cybersecurity consultancy, automated attack-surface monitoring, and rapid incident response."
+  }
   </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nomadik Systems | Luxury Enterprise Security &amp; Architecture</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --luxury-black: #0a0a0a;
-            --luxury-charcoal: #141414;
-            --luxury-surface: #1c1c1c;
-            --luxury-border: #2a2a2a;
-            --luxury-gold-light: #fcf6ba;
-            --luxury-gold: #d4af37;
-            --luxury-gold-dark: #aa771c;
-        }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-alt: #162033;
+      --border: #24324d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --danger-hover: #e11d48;
+    }
 
-        body {
-            background-color: var(--luxury-black);
-            color: #d1d5db;
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        h1, h2, h3, h4, .font-serif {
-            font-family: 'Cinzel', serif;
-        }
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
 
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            background-color: rgba(10, 10, 10, 0.9);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid var(--luxury-border);
-        }
+    body {
+      overflow-x: hidden;
+    }
 
-        .nav-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px;
-            height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-        }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 13, 22, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
 
-        .brand-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-gold-dark));
-            padding: 1px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 64px;
+      gap: 0.75rem;
+    }
 
-        .brand-icon-inner {
-            width: 100%;
-            height: 100%;
-            background-color: var(--luxury-black);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--luxury-gold);
-            font-weight: bold;
-            font-family: 'Cinzel', serif;
-        }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
 
-        .brand-text span {
-            display: block;
-        }
+    .brand span {
+      color: var(--accent);
+    }
 
-        .brand-title {
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 1.125rem;
-            letter-spacing: 0.05em;
-            color: #ffffff;
-        }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
 
-        .brand-subtitle {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--luxury-gold);
-        }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-align: center;
+    }
 
-        nav.menu {
-            display: flex;
-            gap: 32px;
-            font-size: 0.875rem;
-            letter-spacing: 0.05em;
-        }
+    .btn-primary {
+      background: var(--accent);
+      color: #04101d;
+    }
 
-        nav.menu a {
-            color: #d1d5db;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
 
-        nav.menu a:hover {
-            color: var(--luxury-gold);
-        }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
 
-        .portal-btn {
-            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-gold-dark));
-            color: var(--luxury-black);
-            font-weight: 600;
-            font-size: 0.8125rem;
-            padding: 10px 20px;
-            border-radius: 2px;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
-            transition: opacity 0.2s;
-        }
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
 
-        .portal-btn:hover {
-            opacity: 0.9;
-        }
+    .btn-danger {
+      background: var(--danger);
+      color: #ffffff;
+    }
 
-        /* Hero Section */
-        section.hero {
-            position: relative;
-            padding: 160px 24px 100px;
-            text-align: center;
-            border-bottom: 1px solid var(--luxury-border);
-            background: radial-gradient(circle at top, var(--luxury-surface), var(--luxury-black) 70%);
-        }
+    .btn-danger:hover {
+      background: var(--danger-hover);
+    }
 
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 6px 16px;
-            background-color: var(--luxury-surface);
-            border: 1px solid var(--luxury-border);
-            border-radius: 50px;
-            margin-bottom: 24px;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--luxury-gold);
-        }
+    .hero {
+      padding: 3.75rem 0 3rem;
+      border-bottom: 1px solid var(--border);
+    }
 
-        .pulse-dot {
-            width: 8px;
-            height: 8px;
-            background-color: var(--luxury-gold);
-            border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+    }
 
-        @keyframes pulse {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
-        }
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      max-width: 19ch;
+      margin-bottom: 1rem;
+    }
 
-        h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 24px;
-            line-height: 1.2;
-        }
+    .hero p {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 60ch;
+      margin-bottom: 1.75rem;
+    }
 
-        .gold-text {
-            background: linear-gradient(135deg, var(--luxury-gold-light) 0%, var(--luxury-gold) 50%, var(--luxury-gold-dark) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
 
-        .hero p {
-            max-width: 680px;
-            margin: 0 auto 40px;
-            font-size: 1.125rem;
-            color: #9ca3af;
-            font-weight: 300;
-        }
+    .hero-actions .btn {
+      flex: 1 1 auto;
+    }
 
-        .hero-actions {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+    @media (min-width: 640px) {
+      .hero-actions .btn {
+        flex: 0 0 auto;
+      }
+    }
 
-        .btn-primary {
-            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-gold-dark));
-            color: var(--luxury-black);
-            font-weight: 700;
-            padding: 16px 32px;
-            border-radius: 2px;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.8125rem;
-            letter-spacing: 0.1em;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
-            transition: transform 0.2s;
-        }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
 
-        .btn-secondary {
-            background-color: var(--luxury-surface);
-            border: 1px solid var(--luxury-border);
-            color: #ffffff;
-            font-weight: 600;
-            padding: 16px 32px;
-            border-radius: 2px;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.8125rem;
-            letter-spacing: 0.1em;
-            transition: border-color 0.2s;
-        }
+    .trust-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
 
-        .btn-secondary:hover {
-            border-color: var(--luxury-gold);
-        }
+    .trust-item strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
 
-        /* Services */
-        section.services {
-            padding: 100px 24px;
-            background-color: var(--luxury-charcoal);
-        }
+    .trust-item span {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
-        .section-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 64px;
-        }
+    .section {
+      padding: 3.25rem 0;
+    }
 
-        .section-header h2 {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.3em;
-            color: var(--luxury-gold);
-            margin-bottom: 12px;
-            font-weight: 600;
-        }
+    .section-header {
+      margin-bottom: 2rem;
+    }
 
-        .section-header h3 {
-            font-size: 2.25rem;
-            color: #ffffff;
-        }
+    .section-header h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.15rem);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
 
-        .grid-3 {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 32px;
-        }
+    .section-header p {
+      color: var(--muted);
+      max-width: 62ch;
+    }
 
-        .card {
-            background-color: var(--luxury-surface);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            padding: 40px 32px;
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.2rem;
+    }
 
-        .card:hover {
-            border-color: rgba(212, 175, 55, 0.8);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
-            transform: translateY(-4px);
-        }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
 
-        .card-number {
-            width: 48px;
-            height: 48px;
-            background-color: var(--luxury-black);
-            border: 1px solid var(--luxury-border);
-            color: var(--luxury-gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            font-size: 1.125rem;
-            margin-bottom: 24px;
-            border-radius: 4px;
-        }
+    .card.featured {
+      border-color: var(--accent);
+      background: var(--surface-alt);
+    }
 
-        .card h4 {
-            font-size: 1.25rem;
-            color: #ffffff;
-            margin-bottom: 12px;
-        }
+    .tier-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
 
-        .card p {
-            font-size: 0.9375rem;
-            color: #9ca3af;
-            margin-bottom: 24px;
-            line-height: 1.6;
-        }
+    .card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 0.45rem;
+    }
 
-        .card-link {
-            font-size: 0.75rem;
-            color: var(--luxury-gold);
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            text-decoration: none;
-            font-weight: 600;
-        }
+    .price {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
 
-        /* Pricing Section */
-        section.pricing {
-            padding: 100px 24px;
-            background-color: var(--luxury-black);
-            border-top: 1px solid var(--luxury-border);
-        }
+    .price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
 
-        .grid-2 {
-            max-width: 960px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 32px;
-        }
+    .features {
+      list-style: none;
+      margin: 0.9rem 0 1.5rem;
+      display: grid;
+      gap: 0.6rem;
+      font-size: 0.91rem;
+      color: var(--muted);
+    }
 
-        .pricing-card {
-            background-color: var(--luxury-surface);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 48px 36px;
-            border-radius: 2px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-        }
+    .features li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
 
-        .pricing-card.featured {
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
-            border-color: var(--luxury-gold);
-        }
+    .card .btn {
+      width: 100%;
+    }
 
-        .featured-tag {
-            position: absolute;
-            top: -12px;
-            right: 32px;
-            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-gold-dark));
-            color: var(--luxury-black);
-            font-size: 9px;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 2px;
-        }
+    /* Emergency Banner */
+    .emergency-box {
+      margin-top: 1.75rem;
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), rgba(17, 24, 39, 0.95));
+      border: 1px solid rgba(244, 63, 94, 0.45);
+      border-radius: 12px;
+      padding: 1.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
 
-        .pricing-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-        }
+    .emergency-copy {
+      max-width: 62ch;
+    }
 
-        .pricing-header h4 {
-            font-size: 1.5rem;
-            color: #ffffff;
-        }
+    .emergency-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #fda4af;
+      margin-bottom: 0.35rem;
+    }
 
-        .tier-badge {
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            padding: 4px 10px;
-            background-color: var(--luxury-black);
-            color: var(--luxury-gold);
-            border: 1px solid var(--luxury-border);
-            border-radius: 2px;
-        }
+    .emergency-copy h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.35rem;
+    }
 
-        .price {
-            font-size: 2.5rem;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            color: #ffffff;
-            margin-bottom: 24px;
-        }
+    .emergency-copy p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
 
-        .price span {
-            font-size: 0.875rem;
-            font-family: 'Inter', sans-serif;
-            color: #9ca3af;
-            font-weight: 400;
-        }
+    .emergency-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+      min-width: 230px;
+    }
 
-        .features-list {
-            list-style: none;
-            margin-bottom: 36px;
-        }
+    .emergency-price {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+    }
 
-        .features-list li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 0.875rem;
-            color: #d1d5db;
-            margin-bottom: 14px;
-        }
+    .emergency-price span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
 
-        .features-list li span.check {
-            color: var(--luxury-gold);
-            font-weight: bold;
-        }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
 
-        .btn-tier-outline {
-            display: block;
-            text-align: center;
-            background-color: var(--luxury-black);
-            border: 1px solid var(--luxury-gold);
-            color: var(--luxury-gold);
-            font-weight: 600;
-            padding: 14px;
-            border-radius: 2px;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            transition: all 0.2s;
-        }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
 
-        .btn-tier-outline:hover {
-            background-color: var(--luxury-gold);
-            color: var(--luxury-black);
-        }
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
 
-        .btn-tier-solid {
-            display: block;
-            text-align: center;
-            background: linear-gradient(135deg, var(--luxury-gold), var(--luxury-gold-dark));
-            color: var(--luxury-black);
-            font-weight: 700;
-            padding: 14px;
-            border-radius: 2px;
-            text-decoration: none;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
-            transition: opacity 0.2s;
-        }
-
-        .btn-tier-solid:hover {
-            opacity: 0.9;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--luxury-black);
-            border-top: 1px solid var(--luxury-border);
-            padding: 48px 24px;
-        }
-
-        .footer-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            font-size: 0.75rem;
-            color: #6b7280;
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #ffffff;
-            font-family: 'Cinzel', serif;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 24px;
-        }
-
-        .footer-links a {
-            color: #6b7280;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover {
-            color: var(--luxury-gold);
-        }
-
-        @media (max-width: 768px) {
-            nav.menu {
-                display: none;
-            }
-        }
-    </style>
-  <script src="https://cdn.tailwindcss.com"></script>
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Header -->
-    <header>
-        <div class="nav-container">
-            <a href="#" class="brand">
-                <div class="brand-icon">
-                    <div class="brand-icon-inner">N</div>
-                </div>
-                <div class="brand-text">
-                    <span class="brand-title">NOMADIK</span>
-                    <span class="brand-subtitle">Systems</span>
-                </div>
-            </a>
-            
-            <nav class="menu">
-                <a href="#services">Services</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#contact">Contact</a>
-              <a href="/blog/" class="nav-link">Briefings</a>
-</nav>
-
-            <div>
-                <a href="#pricing" class="portal-btn">Client Portal</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="badge">
-            <span class="pulse-dot"></span>
-            <span>Enterprise-Grade Active Defense</span>
-        </div>
-        <h1>Uncompromising Security &amp; <span class="gold-text">Architectural Excellence</span></h1>
-        <p>Precision-engineered containerized infrastructure, real-time SIEM monitoring, and automated compliance solutions built for high-stakes digital assets.</p>
-        <div class="hero-actions">
-            <a href="#pricing" class="btn-primary">Deploy Infrastructure</a>
-            <a href="#services" class="btn-secondary">Explore Architecture</a>
-        </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="services">
-        <div class="section-header">
-            <h2>Core Capabilities</h2>
-            <h3>Engineered for Absolute Resilience</h3>
-        </div>
-        
-        <div class="grid-3">
-            <div class="card">
-                <div class="card-number">01</div>
-                <h4>Active Defense SIEM</h4>
-                <p>Advanced Wazuh SIEM deployment with real-time log analysis, integrity monitoring, and immediate automated threat containment workflows.</p>
-                <a href="#pricing" class="card-link">Secure Infrastructure &rarr;</a>
-            </div>
-
-            <div class="card">
-                <div class="card-number">02</div>
-                <h4>Containerized Architecture</h4>
-                <p>Scalable Docker Compose and FastAPI microservice topologies designed for zero-downtime execution and isolated containerized persistence.</p>
-                <a href="#pricing" class="card-link">High-Performance Scale &rarr;</a>
-            </div>
-
-            <div class="card">
-                <div class="card-number">03</div>
-                <h4>Compliance Automation</h4>
-                <p>Automated auditing frameworks mapped strictly to SOC 2, HIPAA, and CMMC 2.0 standards with continuous reporting pipelines.</p>
-                <a href="#pricing" class="card-link">Audit Readiness &rarr;</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="pricing-section">
-  <h2>Commercial Onboarding — Select Your Deployment Tier</h2>
-  <div class="pricing-grid">
-  <div class="tier-card">
-    
-    <h3>Sentinel Core</h3>
-    <p class="subtitle">Baseline Active Defense</p>
-    <div class="price">$99 <span>/ month</span></div>
-    <ul>
-      <li>&#10003; Containerized Wazuh SIEM</li>
-      <li>&#10003; Docker Compose Automation</li>
-      <li>&#10003; File Integrity & Rootkit Detection</li>
-      <li>&#10003; Up to 15 Monitored Endpoints</li>
-    </ul>
-    <a href="https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b" class="cta-btn">Deploy Core</a>
-  </div>
-  <div class="tier-card">
-    
-    <h3>Sentinel Compliance</h3>
-    <p class="subtitle">Compliance & Edge Defense</p>
-    <div class="price">$299 <span>/ month</span></div>
-    <ul>
-      <li>&#10003; Everything in Sentinel Core</li>
-      <li>&#10003; SOC 2, HIPAA & CMMC 2.0 Mapping</li>
-      <li>&#10003; FastAPI Gateway & Caddy TLS</li>
-      <li>&#10003; Cloudflare Edge WAF Integration</li>
-    </ul>
-    <a href="https://buy.stripe.com/00wcN4fYq2JZfNacv5d7q0c" class="cta-btn">Initialize Compliance</a>
-  </div>
-  <div class="tier-card recommended">
-    <span class="badge">Recommended</span>
-    <h3>Sentinel Active Defense</h3>
-    <p class="subtitle">Autonomous Threat Mitigation</p>
-    <div class="price">$499 <span>/ month</span></div>
-    <ul>
-      <li>&#10003; Everything in Compliance</li>
-      <li>&#10003; Chokepoint Finder Prioritization</li>
-      <li>&#10003; Sentinel Growth Agent API Access</li>
-      <li>&#10003; Real-Time Automated Containment</li>
-    </ul>
-    <a href="https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d" class="cta-btn">Deploy Active Defense</a>
-  </div>
-  <div class="tier-card">
-    
-    <h3>Sentinel Enterprise</h3>
-    <p class="subtitle">Full-Cluster & AI Operations</p>
-    <div class="price">$1,299 <span>/ month</span></div>
-    <ul>
-      <li>&#10003; Multi-Node HA Wazuh Cluster</li>
-      <li>&#10003; Local Ollama & MCP Connectors</li>
-      <li>&#10003; CodeMender CI/CD Remediation</li>
-      <li>&#10003; 24/7 Priority Security Engineering</li>
-    </ul>
-    <a href="https://buy.stripe.com/14A4gy7rU3O3bwUbr1d7q0e" class="cta-btn">Deploy Enterprise</a>
-  </div>
-  </div>
-  <div class="emergency-banner">
-    <div>
-      <strong>Need Immediate Containment?</strong>
-      <span>4-Hour Rapid Emergency Response &amp; Remediation — $1,499 one-time dispatch.</span>
+  <header>
+    <div class="container nav-wrap">
+      <a href="/" class="brand">NOMADIK <span>SECURITY</span></a>
+      <div class="nav-links">
+        <a href="/blog/" class="btn btn-outline">Briefings</a>
+        <a href="#tiers" class="btn btn-primary">Deploy</a>
+      </div>
     </div>
-    <a href="https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f" class="cta-btn">Dispatch Emergency Team</a>
-  </div>
-</section>
-<style>
-  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
-  .tier-card { border: 1px solid #27272a; border-radius: 12px; padding: 1.75rem; background: #09090b; color: #f4f4f5; display: flex; flex-direction: column; }
-  .tier-card.recommended { border-color: #d4af37; box-shadow: 0 0 24px rgba(212,175,55,0.15); }
-  .badge { align-self: flex-start; background: #d4af37; color: #09090b; font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.6rem; border-radius: 999px; margin-bottom: 0.75rem; }
-  .price { font-size: 2rem; font-weight: 700; margin: 1rem 0; }
-  .price span { font-size: 0.9rem; color: #a1a1aa; font-weight: 400; }
-  .tier-card ul { list-style: none; padding: 0; margin: 0 0 1.5rem 0; flex-grow: 1; }
-  .tier-card li { margin-bottom: 0.5rem; color: #d4d4d8; }
-  .cta-btn { display: inline-block; text-align: center; padding: 0.75rem 1rem; border-radius: 8px; background: #f4f4f5; color: #09090b; font-weight: 600; text-decoration: none; }
-  .emergency-banner { margin-top: 2rem; padding: 1.5rem; border: 1px solid #3f3f46; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: #18181b; color: #f4f4f5; }
-</style>
+  </header>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-brand">
-                <span>NOMADIK SYSTEMS</span>
-                <span style="color: #4b5563; font-weight: 300;">&copy; 2026</span>
-            </div>
-            <div class="footer-links">
-                <a href="https://nomadik.site">nomadik.site</a>
-                <a href="#services">Security Architecture</a>
-                <a href="#pricing">Client Portal</a>
-            </div>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">Automated Attack-Surface &amp; MCP Security</span>
+        <h1>Eliminate Exposed Infrastructure Before Threat Actors Find It.</h1>
+        <p>Nomadik Security Operations delivers continuous reconnaissance, protocol-level MCP &amp; API exposure auditing, and hardened security automation without bloated retainers.</p>
+        <div class="hero-actions">
+          <a href="#tiers" class="btn btn-primary">Select Coverage Tier</a>
+          <a href="#emergency" class="btn btn-outline">4-Hour Emergency Dispatch</a>
         </div>
-    </footer>
+      </div>
+    </section>
 
+    <section id="capabilities" class="container">
+      <div class="trust-grid">
+        <div class="trust-item">
+          <strong>Zero-Bloat Telemetry</strong>
+          <span>Direct findings with reproducible verification steps—no generic PDF noise.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Continuous Drift Detection</strong>
+          <span>Automated monitoring across DNS, exposed endpoints, and agentic MCP interfaces.</span>
+        </div>
+        <div class="trust-item">
+          <strong>Rapid Remediation Playbooks</strong>
+          <span>Actionable configuration patches ready for immediate deployment.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tiers" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Security Operations Tiers</h2>
+          <p>Instant onboarding via Stripe Checkout. Choose the coverage depth matched to your infrastructure footprint.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card">
+            <div>
+              <div class="tier-tag">Tier 01</div>
+              <h3>Sentinel Core</h3>
+              <div class="price">$99 <span>/ month</span></div>
+              <ul class="features">
+                <li>External attack-surface enumeration</li>
+                <li>TLS, DNS &amp; HTTP security header drift alerts</li>
+                <li>Monthly prioritized exposure brief</li>
+              </ul>
+            </div>
+            <a href="https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b" class="btn btn-outline">Deploy Core</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="tier-tag">Tier 02</div>
+              <h3>Sentinel Compliance</h3>
+              <div class="price">$299 <span>/ month</span></div>
+              <ul class="features">
+                <li>Everything in Sentinel Core</li>
+                <li>Continuous compliance posture &amp; policy checks</li>
+                <li>Audit-ready evidence &amp; remediation logs</li>
+              </ul>
+            </div>
+            <a href="https://buy.stripe.com/00wcN4fYq2JZfNacv5d7q0c" class="btn btn-outline">Initialize Compliance</a>
+          </article>
+
+          <article class="card featured">
+            <div>
+              <div class="tier-tag">Tier 03 · Most Selected</div>
+              <h3>Sentinel Active Defense</h3>
+              <div class="price">$499 <span>/ month</span></div>
+              <ul class="features">
+                <li>Continuous MCP &amp; API endpoint hardening</li>
+                <li>Weekly active validation sweeps</li>
+                <li>Real-time webhook &amp; alert routing</li>
+              </ul>
+            </div>
+            <a href="https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d" class="btn btn-primary">Deploy Active Defense</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <div class="tier-tag">Tier 04</div>
+              <h3>Sentinel Enterprise</h3>
+              <div class="price">$1,299 <span>/ month</span></div>
+              <ul class="features">
+                <li>Multi-domain &amp; custom pipeline coverage</li>
+                <li>Custom detection rules &amp; architecture review</li>
+                <li>Priority engineering response SLA</li>
+              </ul>
+            </div>
+            <a href="https://buy.stripe.com/14A4gy7rU3O3bwUbr1d7q0e" class="btn btn-outline">Deploy Enterprise</a>
+          </article>
+        </div>
+
+        <div id="emergency" class="emergency-box">
+          <div class="emergency-copy">
+            <span class="emergency-tag">Active Breach or Exposed Credential?</span>
+            <h3>4-Hour Rapid Emergency Response</h3>
+            <p>Immediate triage, containment isolation, key/token rotation verification, and post-incident hardening within a 4-hour response SLA.</p>
+          </div>
+          <div class="emergency-cta">
+            <div class="emergency-price">$1,499 <span>/ one-time dispatch</span></div>
+            <a href="https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f" class="btn btn-danger">Dispatch Emergency Team</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Nomadik Security Operations. All rights reserved.</span>
+      <a href="/blog/">Security Briefings &amp; Research</a>
+    </div>
+  </footer>
 </body>
 </html>
