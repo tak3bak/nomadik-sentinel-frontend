@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Nomadik Security Operations</title>
+  <meta name="description" content="Privacy Policy for Nomadik Security Operations, detailing telemetry handling, client scope confidentiality, and payment processing." />
+  <link rel="canonical" href="https://nomadik.site/privacy" />
+  <style>
+    :root { --bg:#090d16; --surface:#111827; --border:#24324d; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .container { width:100%; max-width:860px; margin:0 auto; padding:0 1.25rem; }
+    header { background:rgba(9,13,22,0.92); border-bottom:1px solid var(--border); }
+    .nav-wrap { display:flex; justify-content:space-between; align-items:center; min-height:64px; }
+    .brand { font-weight:800; font-size:1.05rem; letter-spacing:0.04em; color:var(--text); text-decoration:none; }
+    .brand span { color:var(--accent); }
+    .btn-outline { display:inline-flex; align-items:center; min-height:44px; padding:0.55rem 1rem; border-radius:8px; border:1px solid var(--border); color:var(--text); text-decoration:none; font-size:0.9rem; font-weight:600; }
+    .btn-outline:hover { border-color:var(--accent); }
+    main { padding:3rem 0 4rem; }
+    h1 { font-size:clamp(1.8rem,4vw,2.5rem); font-weight:800; margin-bottom:0.5rem; }
+    .updated { font-size:0.86rem; color:var(--accent); margin-bottom:2rem; }
+    h2 { font-size:1.2rem; margin:1.75rem 0 0.55rem; color:var(--text); }
+    p, li { color:var(--muted); font-size:0.96rem; margin-bottom:0.85rem; }
+    ul { padding-left:1.25rem; margin-bottom:1rem; }
+    footer { border-top:1px solid var(--border); padding:1.75rem 0; font-size:0.86rem; color:var(--muted); }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--accent); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="/" class="brand">NOMADIK <span>SECURITY</span></a>
+      <a href="/" class="btn-outline">Home</a>
+    </div>
+  </header>
+  <main class="container">
+    <h1>Privacy Policy</h1>
+    <div class="updated">Effective Date: November 29, 2026 &middot; Nomadik Security Operations</div>
+    <p>Nomadik Security Operations ("Nomadik", "we", "our") operates nomadik.site and provides external attack-surface monitoring, compliance automation, and incident response services. This policy describes how we collect, process, and protect business and technical data.</p>
+    <h2>1. Information We Collect</h2>
+    <ul>
+      <li><strong>Account &amp; Billing Contact Data:</strong> Name, business email address, and authorized target domains submitted during onboarding or checkout.</li>
+      <li><strong>Payment Processing:</strong> Subscription and dispatch payments are processed directly by Stripe. Nomadik never stores raw credit card numbers or banking credentials.</li>
+      <li><strong>Authorized Reconnaissance Telemetry:</strong> Public DNS records, TLS certificate metadata, HTTP response headers, and external API/MCP exposure artifacts within your confirmed scope.</li>
+    </ul>
+    <h2>2. How We Use Information</h2>
+    <p>We use collected data strictly to provision monitoring pipelines, deliver vulnerability briefings and remediation patches, route security alerts to your designated channels, and issue billing receipts.</p>
+    <h2>3. Data Confidentiality &amp; Retention</h2>
+    <p>All vulnerability findings, exposure reports, and client scope configurations are treated as strictly confidential. We do not sell, rent, or share client telemetry with third-party data brokers or external advertising networks.</p>
+    <h2>4. Security Controls</h2>
+    <p>Telemetry pipelines operate over encrypted transport (TLS 1.2+), enforce strict access controls, and restrict alert enrichment to isolated environments.</p>
+    <h2>5. Contact &amp; Data Requests</h2>
+    <p>For data access, deletion, or scope updates, contact <strong>kalen.vandenbos@gmail.com</strong>.</p>
+  </main>
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Nomadik Security Operations</span>
+      <div style="display:flex;gap:1.25rem;">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/blog/">Briefings</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

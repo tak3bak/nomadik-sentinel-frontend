@@ -6,7 +6,7 @@
   <title>Deployment Confirmed | Nomadik Security Operations</title>
   <meta name="robots" content="noindex, nofollow" />
   <style>
-    :root { --bg:#090d16; --surface:#111827; --border:#24324d; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --accent-hover:#0ea5e9; --success:#10b981; }
+    :root { --bg:#090d16; --surface:#111827; --border:#24324d; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --accent-hover:#0ea5e9; --success:#10b981; --danger:#f43f5e; }
     * { box-sizing:border-box; margin:0; padding:0; }
     html { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
     .container { width:100%; max-width:820px; margin:0 auto; padding:0 1.25rem; }
@@ -16,6 +16,7 @@
     .brand span { color:var(--accent); }
     .main-wrap { padding:3.5rem 0 4rem; }
     .status-pill { display:inline-flex; align-items:center; gap:0.45rem; padding:0.35rem 0.85rem; font-size:0.82rem; font-weight:700; color:var(--success); background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.35); border-radius:999px; margin-bottom:1.15rem; }
+    .status-pill.is-emergency { color:#fda4af; background:rgba(244,63,94,0.14); border-color:rgba(244,63,94,0.4); }
     h1 { font-size:clamp(1.85rem,4.5vw,2.65rem); line-height:1.15; font-weight:800; letter-spacing:-0.02em; margin-bottom:0.85rem; }
     .lead { font-size:1.05rem; color:var(--muted); margin-bottom:2rem; }
     .steps-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.75rem; margin-bottom:1.5rem; }
@@ -31,9 +32,13 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0.75rem 1.35rem; border-radius:8px; font-weight:600; font-size:0.94rem; text-decoration:none; border:1px solid transparent; }
     .btn-primary { background:var(--accent); color:#04101d; }
     .btn-primary:hover { background:var(--accent-hover); }
+    .btn-danger { background:var(--danger); color:#ffffff; }
     .btn-outline { background:transparent; border-color:var(--border); color:var(--text); }
     .btn-outline:hover { border-color:var(--accent); }
     footer { border-top:1px solid var(--border); padding:1.75rem 0; font-size:0.86rem; color:var(--muted); }
+    .footer-inner { display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; }
+    footer a { color:var(--muted); text-decoration:none; }
+    footer a:hover { color:var(--accent); }
   </style>
 </head>
 <body>
@@ -44,47 +49,139 @@
   </header>
   <main class="main-wrap">
     <div class="container">
-      <div class="status-pill">&#10003; Stripe Checkout Verified</div>
-      <h1>Coverage Activated. Provisioning Your Telemetry Pipeline.</h1>
-      <p class="lead">Your payment receipt has been issued by Stripe. Complete the three onboarding steps below so Nomadik Security Operations can lock onto your scope immediately.</p>
+      <div id="status-pill" class="status-pill">&#10003; Stripe Checkout Verified</div>
+      <h1 id="page-title">Coverage Activated. Provisioning Your Telemetry Pipeline.</h1>
+      <p id="page-lead" class="lead">Your payment receipt has been issued by Stripe. Complete the three onboarding steps below so Nomadik Security Operations can lock onto your scope immediately.</p>
       <section class="steps-card">
-        <h2>Immediate Onboarding Sequence</h2>
+        <h2 id="steps-heading">Immediate Onboarding Sequence</h2>
         <ol class="step-list">
           <li class="step-item">
             <div class="step-num">1</div>
             <div class="step-body">
-              <strong>Confirm Target Domains &amp; Public Endpoints</strong>
-              <p>Reply to your onboarding email from <code>kalen.vandenbos@gmail.com</code> with your root domains, subdomains, and MCP/API base URLs to authorize reconnaissance.</p>
+              <strong id="step1-title">Confirm Target Domains &amp; Public Endpoints</strong>
+              <p id="step1-desc">Send your root domains, subdomains, and MCP/API base URLs to <code>kalen.vandenbos@gmail.com</code> to authorize reconnaissance.</p>
             </div>
           </li>
           <li class="step-item">
             <div class="step-num">2</div>
             <div class="step-body">
-              <strong>Verify Alert Routing Destination</strong>
-              <p>Specify your preferred alert channel—encrypted email, Slack webhook, or PagerDuty endpoint—for real-time drift and exposure alerts.</p>
+              <strong id="step2-title">Verify Alert Routing Destination</strong>
+              <p id="step2-desc">Specify your preferred alert channel—encrypted email, Slack webhook, or PagerDuty endpoint—for real-time drift and exposure alerts.</p>
             </div>
           </li>
           <li class="step-item">
             <div class="step-num">3</div>
             <div class="step-body">
-              <strong>Initial Baseline Scan &amp; First Brief</strong>
-              <p>Continuous monitoring starts upon scope confirmation, with your initial prioritized exposure report delivered within 24 hours.</p>
+              <strong id="step3-title">Initial Baseline Scan &amp; First Brief</strong>
+              <p id="step3-desc">Continuous monitoring starts upon scope confirmation, with your initial prioritized exposure report delivered within 24 hours.</p>
             </div>
           </li>
         </ol>
       </section>
-      <div class="emergency-note">
+      <div id="emergency-note" class="emergency-note">
         <strong>Booked 4-Hour Rapid Emergency Response?</strong>
         Include <code>[URGENT-4HR]</code> in your email subject line along with the affected host, service, or exposed credential scope so triage starts immediately under the 4-hour SLA.
       </div>
       <div class="actions">
-        <a href="mailto:kalen.vandenbos@gmail.com?subject=Nomadik%20Security%20Onboarding%20-%20Target%20Scope" class="btn btn-primary">Submit Target Scope via Email</a>
+        <a id="email-cta" href="mailto:kalen.vandenbos@gmail.com?subject=Nomadik%20Security%20Onboarding%20-%20Target%20Scope" class="btn btn-primary">Submit Target Scope via Email</a>
         <a href="/" class="btn btn-outline">Return to nomadik.site</a>
       </div>
     </div>
   </main>
   <footer>
-    <div class="container">&copy; 2026 Nomadik Security Operations &middot; nomadik.site</div>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Nomadik Security Operations &middot; nomadik.site</span>
+      <div style="display:flex;gap:1.25rem;">
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </div>
+    </div>
   </footer>
+  <script>
+    (function () {
+      const TIER_CONFIG = {
+        "core": {
+          pill: "✓ Sentinel Core ($99/mo) Verified",
+          title: "Sentinel Core Activated. Ready for Domain Lock-On.",
+          lead: "Your Sentinel Core subscription is active. Send your root domains below to initialize continuous DNS, TLS, and HTTP header drift monitoring.",
+          step1Title: "Submit Root Domains & DNS Zones",
+          step1Desc: "Email your primary domains and subdomains to kalen.vandenbos@gmail.com so external attack-surface enumeration starts immediately.",
+          step3Desc: "Continuous posture monitoring begins upon scope receipt, followed by your monthly prioritized exposure brief.",
+          subject: "Nomadik Onboarding [Sentinel Core] - Target Scope",
+          emergency: false
+        },
+        "compliance": {
+          pill: "✓ Sentinel Compliance ($299/mo) Verified",
+          title: "Sentinel Compliance Activated. Audit Pipeline Ready.",
+          lead: "Your Sentinel Compliance coverage is active. Confirm your target scope and compliance framework to begin continuous evidence logging.",
+          step1Title: "Confirm Domains & Target Framework",
+          step1Desc: "List your domains and specify whether your audit evidence maps to SOC 2, HIPAA, or CMMC 2.0 controls.",
+          step3Desc: "Continuous policy checks start immediately, with audit-ready remediation logs delivered within 24 hours.",
+          subject: "Nomadik Onboarding [Sentinel Compliance] - Target Scope",
+          emergency: false
+        },
+        "active-defense": {
+          pill: "✓ Sentinel Active Defense ($499/mo) Verified",
+          title: "Sentinel Active Defense Activated. Provisioning Sweep Engine.",
+          lead: "Your Active Defense coverage is active. Submit your domains, APIs, and MCP endpoints to activate weekly validation sweeps and real-time webhook routing.",
+          step1Title: "Confirm Domains, APIs & MCP Base URLs",
+          step1Desc: "Provide your public domains, OpenAPI/Swagger routes, and MCP server endpoints to authorize continuous boundary validation.",
+          step2Desc: "Share your Slack webhook, PagerDuty key, or security operations email for real-time drift and exposure alerts.",
+          subject: "Nomadik Onboarding [Active Defense] - Target Scope",
+          emergency: false
+        },
+        "enterprise": {
+          pill: "✓ Sentinel Enterprise ($1,299/mo) Verified",
+          title: "Sentinel Enterprise Activated. Priority Architecture Onboarding.",
+          lead: "Your Enterprise coverage is active. Submit your multi-domain fleet and custom detection priorities to schedule your architecture review.",
+          step1Title: "Submit Multi-Domain Fleet & CIDR/ASN Scope",
+          step1Desc: "Send your full domain list, environment tiers, and custom detection priorities to kalen.vandenbos@gmail.com.",
+          step3Desc: "Priority engineering onboarding and custom rule deployment begin within 4 business hours of scope confirmation.",
+          subject: "Nomadik Onboarding [Sentinel Enterprise] - Priority Scope",
+          emergency: false
+        },
+        "emergency": {
+          pill: "! 4-Hour Rapid Emergency Response Dispatched",
+          title: "Emergency Triage Initiated. Submit Incident Scope Now.",
+          lead: "Your 4-Hour Rapid Emergency Response dispatch is confirmed. Send affected hosts or exposed credential details immediately to start the 4-hour SLA clock.",
+          step1Title: "Identify Affected Hosts, Services & Exposed Keys",
+          step1Desc: "Send the compromised endpoint, leaked token prefix, or suspicious IP indicators to kalen.vandenbos@gmail.com immediately.",
+          step2Title: "Provide Direct Incident Response Contact",
+          step2Desc: "Include a direct phone number, Signal handle, or emergency Slack channel for live containment coordination.",
+          step3Title: "Containment, Rotation & Post-Incident Hardening",
+          step3Desc: "Triage begins within 4 hours of scope receipt, covering isolation, credential rotation verification, and patch validation.",
+          subject: "[URGENT-4HR] Nomadik Emergency Incident Scope",
+          emergency: true
+        }
+      };
+
+      const rawTier = (new URLSearchParams(window.location.search).get("tier") || "").toLowerCase().trim();
+      const cfg = TIER_CONFIG[rawTier];
+      if (!cfg) return;
+
+      const pill = document.getElementById("status-pill");
+      pill.textContent = cfg.pill;
+      document.getElementById("page-title").textContent = cfg.title;
+      document.getElementById("page-lead").textContent = cfg.lead;
+      document.getElementById("step1-title").textContent = cfg.step1Title;
+      document.getElementById("step1-desc").textContent = cfg.step1Desc;
+      if (cfg.step2Title) document.getElementById("step2-title").textContent = cfg.step2Title;
+      if (cfg.step2Desc) document.getElementById("step2-desc").textContent = cfg.step2Desc;
+      document.getElementById("step3-desc").textContent = cfg.step3Desc;
+
+      const emailCta = document.getElementById("email-cta");
+      emailCta.href = "mailto:kalen.vandenbos@gmail.com?subject=" + encodeURIComponent(cfg.subject);
+
+      const note = document.getElementById("emergency-note");
+      if (cfg.emergency) {
+        pill.classList.add("is-emergency");
+        emailCta.className = "btn btn-danger";
+        emailCta.textContent = "Dispatch Emergency Scope Now";
+        note.innerHTML = "<strong>4-Hour SLA Active:</strong> Send your incident details immediately using the button below with <code>[URGENT-4HR]</code> in the subject line.";
+      } else {
+        note.style.display = "none";
+      }
+    })();
+  </script>
 </body>
 </html>
