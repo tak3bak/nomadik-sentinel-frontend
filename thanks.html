@@ -30,7 +30,21 @@
   <!-- Google Customer Reviews Opt-in -->
   <script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer></script>
   <script>
-    window.renderOptIn = function() {
+    window.renderOptIn = async function() {
+      const p = new URLSearchParams(window.location.search);
+      const sid = p.get('session_id');
+      if (sid && !p.get('email')) {
+        try {
+          const r = await fetch(`/api/session?session_id=${encodeURIComponent(sid)}`);
+          if (r.ok) {
+            const d = await r.json();
+            if (d.order_id) p.set('order_id', d.order_id);
+            if (d.email) p.set('email', d.email);
+            if (d.country) p.set('country', d.country);
+            window.history.replaceState({}, '', `${window.location.pathname}?${p.toString()}`);
+          }
+        } catch (e) {}
+      }
       const params = new URLSearchParams(window.location.search);
       const orderId = params.get('order_id') || params.get('session_id');
       const customerEmail = params.get('email');
