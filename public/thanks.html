@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deployment Confirmed | Nomadik Security Operations</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-alt: #162033;
+      --border: #24324d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #10b981;
+      --danger: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    header {
+      background: rgba(9, 13, 22, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 64px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--accent);
+    }
+
+    .main-wrap {
+      padding: 3.5rem 0 4rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--success);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 999px;
+      margin-bottom: 1.15rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.5vw, 2.65rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .steps-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .steps-card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 1.15rem;
+      color: var(--text);
+    }
+
+    .step-list {
+      list-style: none;
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .step-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 0.85rem;
+      align-items: start;
+    }
+
+    .step-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+    }
+
+    .step-body p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .emergency-note {
+      background: rgba(244, 63, 94, 0.1);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      border-radius: 10px;
+      padding: 1.2rem 1.35rem;
+      margin-bottom: 2rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .emergency-note strong {
+      color: #fda4af;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 1.35rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04101d;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a href="/" class="brand">NOMADIK <span>SECURITY</span></a>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <div class="container">
+      <div class="status-pill">&#10003; Stripe Checkout Verified</div>
+      <h1>Coverage Activated. Provisioning Your Telemetry Pipeline.</h1>
+      <p class="lead">Your payment receipt has been issued by Stripe. Complete the three quick onboarding items below so Nomadik Security Operations can lock onto your scope immediately.</p>
+
+      <section class="steps-card">
+        <h2>Immediate Onboarding Sequence</h2>
+        <ol class="step-list">
+          <li class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <strong>Confirm Target Domains &amp; Public Endpoints</strong>
+              <p>Reply to your onboarding email from <code>kalen.vandenbos@gmail.com</code> (or send your root domains, subdomains, and MCP/API base URLs) to authorize external reconnaissance.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <strong>Verify Alert Routing Destination</strong>
+              <p>Specify your preferred alert channel—encrypted email, Slack webhook, or PagerDuty endpoint—for real-time drift and exposure notifications.</p>
+            </div>
+          </li>
+          <li class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <strong>Initial Baseline Scan &amp; First Brief</strong>
+              <p>Continuous monitoring starts upon scope confirmation, with your initial prioritized exposure report delivered within 24 hours.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <div class="emergency-note">
+        <strong>Booked 4-Hour Rapid Emergency Response?</strong>
+        Include <code>[URGENT-4HR]</code> in your reply subject line along with the affected host, service, or exposed credential scope so triage begins immediately under the 4-hour SLA.
+      </div>
+
+      <div class="actions">
+        <a href="mailto:kalen.vandenbos@gmail.com?subject=Nomadik%20Security%20Onboarding%20-%20Target%20Scope" class="btn btn-primary">Submit Target Scope via Email</a>
+        <a href="/" class="btn btn-outline">Return to nomadik.site</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      &copy; 2026 Nomadik Security Operations &middot; nomadik.site
+    </div>
+  </footer>
+</body>
+</html>
