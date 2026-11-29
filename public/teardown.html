@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>72-Hour External Exposure & AI Posture Teardown | Nomadik Security Operations</title>
+  <meta name="description" content="Zero-access external attack-surface and AI/MCP endpoint diagnostic powered by Nomadik Security Sentinel. Reproducible evidence brief delivered in 72 hours. 100% credited or refunded." />
+  <meta name="theme-color" content="#07090d" />
+  <style>
+    :root {
+      --bg-void: #07090d;
+      --bg-surface: #0d1118;
+      --bg-elevated: #121824;
+      --border-subtle: #1e283a;
+      --border-accent: #00f0ff44;
+      --text-primary: #e8eef7;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-cyan: #00f0ff;
+      --accent-cyan-dim: #00b8c4;
+      --accent-emerald: #10b981;
+      --accent-amber: #f59e0b;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-void);
+      background-image: radial-gradient(circle at 18% 0%, rgba(0, 240, 255, 0.07) 0%, transparent 42%), radial-gradient(circle at 85% 22%, rgba(16, 185, 129, 0.05) 0%, transparent 38%);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 880px; margin: 0 auto; padding: 2.5rem 1.25rem 4.5rem; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 1.75rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 3rem; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: var(--text-primary); font-weight: 700; letter-spacing: 0.06em; font-size: 0.9rem; text-transform: uppercase; }
+    .rune-mark { color: var(--accent-cyan); font-family: var(--font-mono); font-size: 1.15rem; text-shadow: 0 0 12px rgba(0, 240, 255, 0.55); }
+    .status-pill { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-emerald); background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.28); padding: 0.3rem 0.75rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.45rem; }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-emerald); box-shadow: 0 0 8px var(--accent-emerald); }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-cyan); margin-bottom: 0.9rem; }
+    h1 { font-size: clamp(2rem, 4.6vv, 3.05rem); font-weight: 800; line-height: 1.14; letter-spacing: -0.025em; margin-bottom: 1.25rem; color: #ffffff; }
+    .hero-sub { font-size: 1.125rem; color: var(--text-secondary); max-width: 720px; margin-bottom: 2rem; }
+    .hero-sub strong { color: var(--text-primary); font-weight: 600; }
+    .cta-box { background: linear-gradient(180deg, var(--bg-elevated) 0%, var(--bg-surface) 100%); border: 1px solid var(--border-accent); box-shadow: 0 0 35px rgba(0, 240, 255, 0.06); border-radius: 12px; padding: 1.75rem; margin-bottom: 3.25rem; display: flex; flex-direction: column; gap: 1.25rem; }
+    .cta-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1.25rem; }
+    .price-tag { display: flex; align-items: baseline; gap: 0.6rem; }
+    .price-amount { font-size: 2.35rem; font-weight: 800; color: #ffffff; font-family: var(--font-mono); }
+    .price-meta { font-size: 0.9rem; color: var(--text-secondary); }
+    .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; background: var(--accent-cyan); color: #04070b; font-weight: 800; font-size: 1kzm; text-decoration: none; padding: 0.95rem 1.75rem; border-radius: 8px; letter-spacing: 0.01em; transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease; box-shadow: 0 0 22px rgba(0, 240, 255, 0.3); }
+    .btn-primary:hover { background: #3df4ff; transform: translateY(-1px); box-shadow: 0 0 30px rgba(0, 240, 255, 0.45); }
+    .guarantee-strip { border-top: 1px solid var(--border-subtle); padding-top: 1rem; font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+    .guarantee-strip span { color: var(--accent-emerald); font-weight: 600; }
+    h2 { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 0.65rem; color: #ffffff; }
+    .section-lead { color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.98rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.15rem; margin-bottom: 3.25rem; }
+    .card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.4rem; }
+    .card-code { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-cyan); margin-bottom: 0.5rem; display: block; }
+    .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: #f8fafc; }
+    .card p { font-size: 0.92rem; color: var(--text-secondary); }
+    .terminal { background: #05070a; border: 1px solid var(--border-subtle); border-radius: 10px; overflow: hidden; margin-bottom: 3.25rem; font-family: var(--font-mono); }
+    .terminal-bar { background: #0d121b; padding: 0.65rem 1rem; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); }
+    .terminal-body { padding: 1.25rem; font-size: 0.82rem; line-height: 1.65; color: #cbd5e1; overflow-x: auto; }
+    .t-cyan { color: var(--accent-cyan); }
+    .t-green { color: var(--accent-emerald); }
+    .t-amber { color: var(--accent-amber); }
+    .t-muted { color: var(--text-muted); }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.15rem; margin-bottom: 3.25rem; }
+    .step { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.35rem; }
+    .step-num { font-family: var(--font-mono) ; font-size: 0.8rem; color: var(--accent-cyan); font-weight: 700; margin-bottom: 0.45rem; }
+    .step h3 { font-size: 1kzm; margin-bottom: 0.45rem; color: #ffffff; }
+    .step p { font-size: 0.9rem; color: var(--text-secondary); }
+    .faq-item { border-bottom: 1px solid var(--border-subtle); padding: 1.15rem 0; }
+    .faq-item:first-of-type { border-top: 1px solid var(--border-subtle); }
+    .faq-q { font-weight: 700; font-size: 1rem; color: #ffffff; margin-bottom: 0.4rem; }
+    .faq-a { font-size: 0.93rem; color: var(--text-secondary); }
+    footer { margin-top: 3.5rem; padding-top: 1.75rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.84rem; color: var(--text-muted); }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--accent-cyan); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <a href="https://nomadik.site" class="brand">
+        <span class="rune-mark">&#5792;</span>
+        <span>Nomadik Security Operations</span>
+      </a>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>72-HR DIAGNOSTIC SLOTS OPEN</span>
+      </div>
+    </header>
+    <main>
+      <div class="eyebrow">// ZERO-ACCESS EXTERNAL ATTACK-SURFACE &amp; AI POSTURE AUDIT</div>
+      <h1>See What Attackers See on Your Perimeter Before Your MSP Notices.</h1>
+      <p class="hero-sub">
+        Most "compliant" organizations still leak spoofing vectors, forgotten subdomains, permissive CORS policies, and unauthenticated AI/MCP endpoints. Submit your domain—no credentials, agents, or discovery calls required—and get a <strong>reproducible technical evidence brief in 72 hours</strong>.
+      </p>
+      <section class="cta-box" aria-label="Order 72-Hour Teardown">
+        <div class="cta-top">
+          <div>
+            <div class="price-tag">
+              <span class="price-amount">$299</span>
+              <span class="price-meta">one-time flat diagnostic &bull; zero internal access</span>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.35rem;">
+              Enter your target domain(s) directly at checkout. Delivery within 72 hours via encrypted brief.
+            </p>
+          </div>
+          <a href="https://buy.stripe.com/bJe3cu8vY1FVgRe2Uvd7q0h" class="btn-primary">
+            Start 72-Hour Teardown &rarr;
+          </a>
+        </div>
+        <div class="guarantee-strip">
+          <div><span>100% Credited:</span> Applied in full toward your first month of Nomadik Security Sentinel.</div>
+          <div><span>Zero-Risk Refund:</span> If we find zero actionable exposures, you get a 100% refund.</div>
+        </div>
+      </section>
+      <section>
+        <h2>What Nomadik Security Sentinel Inspects</h2>
+        <p class="section-lead">
+          No generic PDF compliance fluff. Every finding includes exact curl/DNS verification steps and copy-paste remediation commands.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <span class="card-code">[01 // AUTH &amp; SPOOFING]</span>
+            <h3>DNS, SQR, DKIM &amp; DMARC Enforcement</h3>
+            <p>Identifies dangling CNAMEs, subdomain takeover vectors, and weak email authentication policies that let attackers spoof your executive domain.</p>
+          </div>
+          <div class="card">
+            <span class="card-code">[02 // AI &amp; AGENT SURFACEZ</span>
+            <h3>Exposed AI, LLM &amp; MCP Endpoints</h3>
+            <p>Detects publicly reachable Model Context Protocol (MCP) servers, unauthenticated inference routes, leaked tool schemas, and misconfigured API gateways.</p>
+          </div>
+          <div class="card">
+            <span class="card-code">[03 // EDGE &amp; TRANSPORT]</span>
+            <h3>TLS Hygiene, HSTS &amp; Security Headers</h3>
+            <p>Audits certificate chains, deprecated cipher suites, missing CSP/HSTS/X-Frame protections, and permissive wildcard CORS rules leaking session data.</p>
+          </div>
+          <div class="card">
+            <span class="card-code">[04 // SHADOW INFRASTRUCTURE]</span>
+            <h3>Certificate Transparency &amp; Asset Drift</h3>
+            <p>Cross-references CT logs and public reconnaissance telemetry to surface forgotten staging environments, exposed admin panels, and shadow cloud hosts.</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Sample Brief Output</h2>
+        <p class="section-lead">
+          Built for CTOs, DevOps leads, and technical founders who want raw proof instead of a 60-page sales deck.
+        </p>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span>sentinel-teardown-brief // redaction-mode: enabled</span>
+            <span>TURNAROUND: &lt; 72H</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-cyan">[CRITICAL]</span> <span class="t-amber">MCP / JSON-RPC Endpoint Reachable Without Auth</span></div>
+            <div><span class="t-muted">Target:</span> https://agent-api.[redacted].com/mcp/v1/tools</div>
+            <div><span class="t-muted">Proof:</span>  HTTP 200 OK — returned 14 internal tool definitions without Bearer token.</div>
+            <div><span class="t-green">Fix:</span>    Enforce Cloudflare Zero Trust service token or mTLS at edge before origin routing.</div>
+            <br />
+            <div><span class="t-amber">[HIGH]</span> <span class="t-cyan">Permissive CORS Reflection + Missing DMARC Reject</span></div>
+            <div><span class="t-muted">Proof:</span>  Origin: https://evil.example reflected in Access-Control-Allow-Origin with credentials=true.</div>
+            <div><span class="t-green">Fix:</span>    Restrict allowlist to explicit production origins; enforce v=FMARC1; p=reject; pct=100.</div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>How It Works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">STEP 01</div>
+            <h3>Submit Domain at Checkout</h3>
+            <p>Click checkout, enter your primary domain(s) and any specific API/MCP hosts you want prioritized, and complete the $299 diagnostic order.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 02</div>
+            <h3>Passive &amp; Non-Intrusive Recon</h3>
+            <p>Nomadik Security Sentinel maps your external posture without disrupting production traffic or requiring internal system credentials.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">STEP 03</div>
+            <h3>72-Hour Brief &amp; Credit Option</h3>
+            <p>Receive your prioritized remediation brief. Fix it in-house, or apply 100%, of your $299 toward continuous Sentinel monitoring and active defense.</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>Direct Answers</h2>
+        <div class="faq-item">
+          <div class="faq-q">Do you need VPN access, cloud keys, or an agent installed?</div>
+          <div class="faq-a">No. This teardown strictly evaluates your external attack surface—the exact perimeter visible to opportunistic attackers and automated scanners.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Will this disrupt our production web apps or APIs?</div>
+          <div class="faq-a">Never. All checks are non-destructive reconnaissance and protocol/header inspections. Zero stress-testing or denial-of-service payloads are ever run.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">How does the 100% credit or refund work?</div>
+          <div class="faq-a">If we uncover actionable exposures and you onboard onto any monthly Nomadik Security Sentinel tier within 30 days, your first invoice is credited $299. If your external perimeter passes with zero actionable findings, we refund your $299 in full.</div>
+        </div>
+      </section>
+      <section class="cta-box" style="margin-top: 3rem; margin-bottom: 0;">
+        <div class="cta-top">
+          <div>
+            <h2 style="margin-bottom: 0.25rem;">Ready to Audit Your External Perimeter?</h2>
+            <p style="font-size: 0.92rem; color: var(--text-secondary);">
+              Flat $299 &bull; Delivered in 72 hours &bull; 100% credited or refunded
+            </p>
+          </div>
+          <a href="https://buy.stripe.com/bJe3cu8vY1FVgRe2Uvd7q0h" class="btn-primary">
+            Launch 72-Hour Teardown &rarr;
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div>&copy; 2026 Nomadik Security Operations &bull; Denver, CO</div>
+      <div>
+        <a href="https://nomadik.site">Main Catalog</a> &nbsp;&bull; &nbsp;
+        <a href="mailto:support@nomadik.site">support@nomadik.site</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
