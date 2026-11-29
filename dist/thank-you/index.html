@@ -32,5 +32,28 @@
   <img src="/nomadik_ad_square_1200x1200.png" alt="Nomadik Security Operations Square Ad" width="1200" height="1200" />
   <img src="/nomadik_ad_landscape_1200x628.png" alt="Nomadik Security Operations Landscape Ad" width="1200" height="628" />
 </div>
+  <!-- Google Customer Reviews Opt-in -->
+  <script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer></script>
+  <script>
+    window.renderOptIn = function() {
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('order_id') || params.get('session_id');
+      const customerEmail = params.get('email');
+      const countryCode = params.get('country') || 'US';
+      const deliveryDate = new Date().toISOString().split('T')[0];
+
+      if (!orderId || !customerEmail) return;
+
+      window.gapi.load('surveyoptin', function() {
+        window.gapi.surveyoptin.render({
+          "merchant_id": 5847927092,
+          "order_id": orderId,
+          "email": customerEmail,
+          "delivery_country": countryCode,
+          "estimated_delivery_date": deliveryDate
+        });
+      });
+    };
+  </script>
 </body>
 </html>
