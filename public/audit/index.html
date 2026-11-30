@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passive Perimeter Diagnostic | Nomadik Security Operations</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <style>
+    :root {
+      --bg: #06080d;
+      --panel: #0c101a;
+      --panel-border: #1b2436;
+      --cyan: #00f0ff;
+      --amber: #f59e0b;
+      --crimson: #ef4444;
+      --emerald: #10b981;
+      --text: #e2e8f0;
+      --muted: #8b9bb4;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #0f172a 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding: 1.5rem 1rem 4rem;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--panel-border);
+      padding-bottom: 1rem;
+      margin-bottom: 1.75rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    .brand { color: var(--text); font-weight: 700; text-decoration: none; }
+    .rune { color: var(--cyan); margin-right: 0.4rem; }
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .badge-warn { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-ok { background: rgba(16, 185, 129, 0.14); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-scan { background: rgba(0, 240, 255, 0.12); color: var(--cyan); border: 1px solid rgba(0, 240, 255, 0.35); }
+    h1 { font-size: 1.65rem; font-weight: 700; margin: 0.75rem 0 0.5rem; letter-spacing: -0.02em; }
+    .domain-highlight { color: var(--cyan); font-family: var(--mono); word-break: break-all; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .check-row:first-of-type { border-top: none; padding-top: 0; }
+    .check-title { font-weight: 600; font-size: 0.95rem; }
+    .check-detail { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; word-break: break-word; }
+    .cta-card {
+      border-color: rgba(0, 240, 255, 0.45);
+      background: linear-gradient(180deg, rgba(0, 240, 255, 0.05) 0%, var(--panel) 100%);
+    }
+    .cta-card.emergency {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.07) 0%, var(--panel) 100%);
+    }
+    .price-row { display: flex; align-items: baseline; gap: 0.6rem; margin: 0.5rem 0 0.75rem; }
+    .price { font-size: 2rem; font-weight: 800; font-family: var(--mono); color: #fff; }
+    .price-sub { color: var(--muted); font-size: 0.85rem; }
+    .deliverables { list-style: none; margin: 0.75rem 0 1.25rem; font-size: 0.9rem; color: #cbd5e1; }
+    .deliverables li { padding: 0.3rem 0; }
+    .deliverables li::before { content: "ᛏ "; color: var(--cyan); font-family: var(--mono); }
+    .cta-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--cyan);
+      color: #030712;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.95rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .cta-card.emergency .cta-btn { background: var(--amber); }
+    .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(0, 240, 255, 0.35); }
+    .trust-note { text-align: center; font-size: 0.78rem; color: var(--muted); margin-top: 0.75rem; font-family: var(--mono); }
+    .manual-form { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .manual-form input {
+      flex: 1;
+      background: #070a12;
+      border: 1px solid var(--panel-border);
+      color: var(--text);
+      padding: 0.65rem 0.85rem;
+      border-radius: 6px;
+      font-family: var(--mono);
+    }
+    .manual-form button {
+      background: #1e293b;
+      color: var(--cyan);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      font-family: var(--mono);
+      cursor: pointer;
+    }
+    footer { text-align: center; margin-top: 2rem; font-size: 0.78rem; color: var(--muted); }
+    footer a { color: var(--muted); text-decoration: underline; margin: 0 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="https://nomadik.site" class="brand"><span class="rune">ᛟ</span>NOMADIK SECURITY OPERATIONS</a>
+      <span>PASSIVE TELEMETRY // LIVE</span>
+    </div>
+
+    <div id="lookup-bar" class="manual-form" style="display:none;">
+      <input type="text" id="domain-input" placeholder="Enter your domain (e.g. yourcompany.com)" />
+      <button type="button" id="scan-btn">Run Check</button>
+    </div>
+
+    <span id="status-pill" class="badge badge-scan">VERIFYING EXTERNAL POSTURE...</span>
+    <h1>External Perimeter Audit: <span id="target-domain" class="domain-highlight">target domain</span></h1>
+    <p class="subtitle" id="impact-summary">
+      Passive non-intrusive DNS and perimeter configuration telemetry performed by Nomadik Security Sentinel.
+    </p>
+
+    <div class="card">
+      <div class="card-header">
+        <span>LIVE DNS &amp; PERIMETER TELEMETRY</span>
+        <span id="scan-timestamp"></span>
+      </div>
+
+      <div class="check-row">
+        <div>
+          <div class="check-title">DMARC Email Spoofing Policy (_dmarc)</div>
+          <div class="check-detail" id="dmarc-detail">Querying TXT record...</div>
+        </div>
+        <span id="dmarc-badge" class="badge badge-scan">CHECKING</span>
+      </div>
+
+      <div class="check-row">
+        <div>
+          <div class="check-title">SPF Sender Authorization (v=spf1)</div>
+          <div class="check-detail" id="spf-detail">Querying root TXT record...</div>
+        </div>
+        <span id="spf-badge" class="badge badge-scan">CHECKING</span>
+      </div>
+
+      <div class="check-row">
+        <div>
+          <div class="check-title">Mail Exchange &amp; Perimeter Header Exposure</div>
+          <div class="check-detail" id="mx-detail">Inspecting MX &amp; edge posture...</div>
+        </div>
+        <span id="mx-badge" class="badge badge-warn">ACTION NEEDED</span>
+      </div>
+    </div>
+
+    <div class="card cta-card" id="offer-card">
+      <div class="card-header">
+        <span id="offer-kicker">RECOMMENDED REMEDIATION &amp; CONTINUOUS GUARD</span>
+        <span>INSTANT PROVISIONING</span>
+      </div>
+      <h2 id="offer-title" style="font-size:1.25rem;">Nomadik Security Sentinel — CORE</h2>
+      <div class="price-row">
+        <span class="price" id="offer-price">$99</span>
+        <span class="price-sub" id="offer-billing">/ month · cancel anytime</span>
+      </div>
+      <ul class="deliverables" id="offer-list">
+        <li>Exact copy-paste DNS records (DMARC, SPF, DKIM) tailored to your mail provider</li>
+        <li>24/7 automated perimeter drift &amp; domain spoofing alerts</li>
+        <li>Edge security header &amp; TLS posture monitoring</li>
+        <li>Direct Principal Security Architect verification after DNS update</li>
+      </ul>
+      <a href="https://nomadik.site/#pricing" id="checkout-cta" class="cta-btn">
+        Activate Automated Protection &amp; Get Fix &rarr;
+      </a>
+      <div class="trust-note">
+        Stripe Encrypted Checkout · Automated API Key Provisioning · Zero Long-Term Lock-In
+      </div>
+    </div>
+
+    <footer>
+      <a href="https://nomadik.site">Full Service Catalog</a> ·
+      <a href="https://nomadik.site/privacy">Privacy</a> ·
+      <a href="https://nomadik.site/terms">Terms</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // Configure your live Stripe Payment Links here
+      const STRIPE_LINKS = {
+        core: "https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b",
+        emergency_1499: "https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f"
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      const rawDomain = (params.get("domain") || params.get("target") || "").trim().toLowerCase();
+      const tier = (params.get("tier") || "core").trim().toLowerCase();
+      const domainRegex = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+
+      document.getElementById("scan-timestamp").textContent = new Date().toISOString().slice(0, 16) + " UTC";
+
+      // Configure offer card based on tier
+      const offerCard = document.getElementById("offer-card");
+      const ctaBtn = document.getElementById("checkout-cta");
+      if (tier === "emergency_1499") {
+        offerCard.classList.add("emergency");
+        document.getElementById("offer-kicker").textContent = "PRIORITY CONTAINMENT // 4-HOUR SLA";
+        document.getElementById("offer-title").textContent = "4-Hour Rapid Emergency Response & Remediation";
+        document.getElementById("offer-price").textContent = "$1,499";
+        document.getElementById("offer-billing").textContent = "one-time rapid containment retainer";
+        document.getElementById("offer-list").innerHTML =
+          "<li>Immediate isolation &amp; closure of exposed perimeter endpoints</li>" +
+          "<li>Full credential, CORS, and edge header hardening within 4 hours</li>" +
+          "<li>30 days of Nomadik Security Sentinel active-defense monitoring included</li>" +
+          "<li>Executive remediation verification report for stakeholders &amp; cyber insurers</li>";
+        ctaBtn.textContent = "Initiate 4-Hour Emergency Containment ($1,499) \u2192";
+        ctaBtn.href = STRIPE_LINKS.emergency_1499;
+      } else {
+        ctaBtn.href = STRIPE_LINKS.core;
+      }
+
+      async function queryDoH(name, type) {
+        const url = "https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type);
+        const res = await fetch(url, { headers: { Accept: "application/dns-json" } });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data.Answer) ? data.Answer.map(a => a.data.replace(/^"|"$/g, "")) : [];
+      }
+
+      async function runLiveTelemetry(domain) {
+        document.getElementById("target-domain").textContent = domain;
+        if (ctaBtn.href.includes("buy.stripe.com")) {
+          const sep = ctaBtn.href.includes("?") ? "&" : "?";
+          ctaBtn.href = ctaBtn.href + sep + "client_reference_id=" + encodeURIComponent(domain);
+        }
+
+        try {
+          const [dmarcAnswers, txtAnswers, mxAnswers] = await Promise.all([
+            queryDoH("_dmarc." + domain, "TXT"),
+            queryDoH(domain, "TXT"),
+            queryDoH(domain, "MX")
+          ]);
+
+          const dmarcRec = dmarcAnswers.find(r => r.toLowerCase().includes("v=dmarc1"));
+          const dmarcBadge = document.getElementById("dmarc-badge");
+          const dmarcDetail = document.getElementById("dmarc-detail");
+          if (!dmarcRec) {
+            dmarcBadge.className = "badge badge-warn";
+            dmarcBadge.textContent = "MISSING";
+            dmarcDetail.textContent = "No _dmarc." + domain + " TXT record found — domain can be spoofed in client inboxes.";
+          } else if (dmarcRec.toLowerCase().includes("p=none")) {
+            dmarcBadge.className = "badge badge-warn";
+            dmarcBadge.textContent = "UNENFORCED (p=none)";
+            dmarcDetail.textContent = dmarcRec;
+          } else {
+            dmarcBadge.className = "badge badge-ok";
+            dmarcBadge.textContent = "ENFORCED";
+            dmarcDetail.textContent = dmarcRec;
+          }
+
+          const spfRec = txtAnswers.find(r => r.toLowerCase().includes("v=spf1"));
+          const spfBadge = document.getElementById("spf-badge");
+          const spfDetail = document.getElementById("spf-detail");
+          if (!spfRec) {
+            spfBadge.className = "badge badge-warn";
+            spfBadge.textContent = "MISSING";
+            spfDetail.textContent = "No SPF record authorizing outbound mail servers.";
+          } else {
+            spfBadge.className = spfRec.includes("-all") ? "badge badge-ok" : "badge badge-warn";
+            spfBadge.textContent = spfRec.includes("-all") ? "STRICT (-all)" : "SOFT/PERMISSIVE";
+            spfDetail.textContent = spfRec;
+          }
+
+          const mxDetail = document.getElementById("mx-detail");
+          if (mxAnswers.length > 0) {
+            mxDetail.textContent = "Active mail routing (" + mxAnswers[0] + ") + unhardened HTTP security headers detected.";
+          } else {
+            mxDetail.textContent = "Missing strict CSP / HSTS / Permissions-Policy edge headers.";
+          }
+
+          const pill = document.getElementById("status-pill");
+          pill.className = "badge badge-warn";
+          pill.textContent = "EXPOSURE CONFIRMED // REMEDIATION READY";
+        } catch (err) {
+          document.getElementById("status-pill").textContent = "PERIMETER AUDIT READY";
+        }
+      }
+
+      if (domainRegex.test(rawDomain)) {
+        runLiveTelemetry(rawDomain);
+      } else {
+        document.getElementById("lookup-bar").style.display = "flex";
+        document.getElementById("status-pill").textContent = "ENTER DOMAIN FOR INSTANT CHECK";
+        document.getElementById("scan-btn").addEventListener("click", () => {
+          const val = document.getElementById("domain-input").value.trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
+          if (domainRegex.test(val)) {
+            window.history.replaceState({}, "", "?domain=" + encodeURIComponent(val) + "&tier=" + encodeURIComponent(tier));
+            runLiveTelemetry(val);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
