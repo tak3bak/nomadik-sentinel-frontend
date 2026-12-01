@@ -410,7 +410,8 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       fullAuditLink.href = `/audit?domain=${encodeURIComponent(domain)}`;
       probeMetrics.innerHTML = `<div class="col-span-full text-slate-400 py-2">Querying Cloudflare DoH resolvers for A, MX, SPF, and DMARC records...</div>`;
       try {
-        const [aRec, mxRec, txtRec, dmarcRec] = await Promise.all([
+        const [postureRes, aRec, mxRec, txtRec, dmarcRec] = await Promise.all([
+          fetch(`/api/posture?domain=${encodeURIComponent(domain)}`).then(r => r.ok ? r.json() : null).catch(() => null),
           queryDoH(domain, 'A'), queryDoH(domain, 'MX'), queryDoH(domain, 'TXT'), queryDoH(`_dmarc.${domain}`, 'TXT')
         ]);
         const hasA = Array.isArray(aRec.Answer) && aRec.Answer.length > 0;
@@ -424,7 +425,18 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
           if (dmarcRecord.includes('p=reject') || dmarcRecord.includes('p=quarantine')) { dmarcStatus = 'ENFORCED'; dmarcColor = 'text-emerald-400'; }
           else { dmarcStatus = 'MONITOR ONLY'; dmarcColor = 'text-amber-400'; }
         }
-        probeMetrics.innerHTML = `
+        let postureCards = "";
+        if (postureRes && postureRes.reachable) {
+          const secCol = postureRes.security_score >= 80 ? "text-emerald-400" : (postureRes.security_score >= 50 ? "text-amber-400" : "text-rose-400");
+          const uxCol = postureRes.ux_score >= 80 ? "text-emerald-400" : "text-amber-400";
+          postureCards = `
+          <div class="p-3 rounded bg-obsidian-950 border border-gold-500/30"><div class="text-slate-500 text-[10px]">SECURITY SCORE</div><div class="mt-1 font-bold ${secCol}">${postureRes.security_score} / 100</div></div>
+          <div class="p-3 rounded bg-obsidian-950 border border-gold-500/30"><div class="text-slate-500 text-[10px]">UX &amp; SPEED</div><div class="mt-1 font-bold ${uxCol}">${postureRes.ux_score} / 100</div></div>
+          <div class="p-3 rounded bg-obsidian-950 border border-gold-500/30 col-span-2"><div class="text-slate-500 text-[10px]">EDGE STACK &amp; TTFB</div><div class="mt-1 font-bold text-white truncate">${postureRes.platform} (${postureRes.latency_sec}s)</div></div>`;
+        } else if (postureRes && !postureRes.reachable) {
+          postureCards = `<div class="p-3 rounded bg-obsidian-950 border border-rose-500/30 col-span-full"><div class="text-slate-500 text-[10px]">HTTPS POSTURE</div><div class="mt-1 font-bold text-rose-400">UNREACHABLE / TLS HANDSHAKE FAILED</div></div>`;
+        }
+        probeMetrics.innerHTML = `${postureCards}
           <div class="p-3 rounded bg-obsidian-950 border border-white/10"><div class="text-slate-500 text-[10px]">DNS RESOLUTION</div><div class="mt-1 font-bold ${hasA ? 'text-emerald-400' : 'text-rose-400'}">${hasA ? 'ACTIVE (A)' : 'UNRESOLVED'}</div></div>
           <div class="p-3 rounded bg-obsidian-950 border border-white/10"><div class="text-slate-500 text-[10px]">MAIL EXCHANGE</div><div class="mt-1 font-bold ${hasMX ? 'text-emerald-400' : 'text-slate-400'}">${hasMX ? `${mxRec.Answer.length} MX FOUND` : 'NONE'}</div></div>
           <div class="p-3 rounded bg-obsidian-950 border border-white/10"><div class="text-slate-500 text-[10px]">SPF RECORD</div><div class="mt-1 font-bold ${hasSPF ? 'text-emerald-400' : 'text-rose-400'}">${hasSPF ? 'PRESENT' : 'MISSING'}</div></div>
