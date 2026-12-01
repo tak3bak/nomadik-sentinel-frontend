@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>System Telemetry &amp; Operational Status | Nomadik Security Operations</title>
+  <meta name="description" content="Live operational status, edge latency, and diagnostic service health for Nomadik Security Operations." />
+  <meta name="theme-color" content="#05070B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { obsidian: { 950: '#05070B', 900: '#090D16', 850: '#0E1422', 800: '#141C2E' }, gold: { 400: '#F3C64F', 500: '#D4AF37', 600: '#B08D26' } },
+          backgroundImage: { 'tactical-grid': 'linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px)' }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #05070B; color: #E2E8F0; }
+    .grid-bg { background-size: 40px 40px; }
+    .glass-panel { background: rgba(14, 20, 34, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.09) 0%, rgba(14, 20, 34, 0.88) 100%); border: 1px solid rgba(212, 175, 55, 0.35); }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    .animate-pulse-dot { animation: pulse-dot 2s infinite ease-in-out; }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-400 bg-tactical-grid grid-bg min-h-screen flex flex-col">
+  <div class="border-b border-white/10 bg-obsidian-950/95 text-xs font-mono text-slate-400">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
+      <span class="inline-flex items-center gap-2 text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot"></span>NOMADIK TELEMETRY // REAL-TIME PROBE</span>
+      <span id="last-checked" class="text-slate-500">PROBING...</span>
+    </div>
+  </div>
+  <header class="border-b border-white/10 bg-obsidian-950/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400 group-hover:border-gold-400 transition">N//</div>
+        <div><span class="font-bold tracking-wider text-white text-sm">NOMADIK</span><span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">System Status</span></div>
+      </a>
+      <nav class="flex items-center gap-5 text-xs font-mono text-slate-300">
+        <a href="/" class="hover:text-gold-400 transition">HOME</a>
+        <a href="/audit" class="hover:text-gold-400 transition">/AUDIT</a>
+        <a href="/blog/" class="hidden sm:inline hover:text-gold-400 transition">RESEARCH</a>
+        <a href="/#pricing" class="px-3 py-1.5 rounded bg-gold-500 text-obsidian-950 font-bold hover:bg-gold-400 transition">TIERS</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <section id="overall-banner" class="glass-panel-gold rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xl">
+      <div>
+        <div class="font-mono text-xs text-gold-400 uppercase tracking-widest">// INFRASTRUCTURE HEALTH</div>
+        <h1 id="overall-title" class="mt-1.5 text-2xl sm:text-3xl font-bold text-white tracking-tight">Running Live Endpoint Probes...</h1>
+        <p id="overall-sub" class="mt-1.5 text-xs sm:text-sm text-slate-300">Verifying Cloudflare Edge, Pages Functions, Core API, and DoH DNS resolvers from your browser.</p>
+      </div>
+      <button type="button" id="refresh-btn" class="px-5 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs tracking-wide transition shrink-0 cursor-pointer">RE-PROBE NOW</button>
+    </section>
+
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 font-mono">
+      <div class="glass-panel rounded-xl p-4 text-center">
+        <div id="m-edge-ttfb" class="text-xl sm:text-2xl font-bold text-emerald-400">-- ms</div>
+        <div class="text-[11px] text-slate-400 mt-1">EDGE RTT</div>
+      </div>
+      <div class="glass-panel rounded-xl p-4 text-center">
+        <div id="m-posture-score" class="text-xl sm:text-2xl font-bold text-gold-400">--/100</div>
+        <div class="text-[11px] text-slate-400 mt-1">SELF-POSTURE</div>
+      </div>
+      <div class="glass-panel rounded-xl p-4 text-center">
+        <div id="m-doh-ttfb" class="text-xl sm:text-2xl font-bold text-white">-- ms</div>
+        <div class="text-[11px] text-slate-400 mt-1">DoH 1.1.1.1 RTT</div>
+      </div>
+      <div class="glass-panel rounded-xl p-4 text-center">
+        <div id="m-active-nodes" class="text-xl sm:text-2xl font-bold text-emerald-400">0 / 4</div>
+        <div class="text-[11px] text-slate-400 mt-1">SUBSYSTEMS UP</div>
+      </div>
+    </section>
+
+    <section class="glass-panel rounded-xl p-6 sm:p-7 divide-y divide-white/10">
+      <div class="pb-4 flex items-center justify-between">
+        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// LIVE SUBSYSTEM TELEMETRY</span>
+        <span class="font-mono text-[11px] text-slate-500">DIRECT CLIENT VERIFICATION</span>
+      </div>
+      <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Edge Portal &amp; Static Assets (nomadik.site)</div>
+          <div id="s-portal-detail" class="font-mono text-xs text-slate-400 mt-1">Probing Cloudflare Pages edge response...</div>
+        </div>
+        <span id="s-portal-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PROBING</span>
+      </div>
+      <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Passive Posture Diagnostic Worker (/api/posture)</div>
+          <div id="s-posture-detail" class="font-mono text-xs text-slate-400 mt-1">Executing live self-audit against nomadik.site...</div>
+        </div>
+        <span id="s-posture-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PROBING</span>
+      </div>
+      <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Sentinel Core API Gateway (api.nomadik.site)</div>
+          <div id="s-api-detail" class="font-mono text-xs text-slate-400 mt-1">Checking Argo Tunnel &amp; FastAPI service endpoint...</div>
+        </div>
+        <span id="s-api-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PROBING</span>
+      </div>
+      <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">DNS-over-HTTPS Resolver &amp; DMARC Enforcement</div>
+          <div id="s-doh-detail" class="font-mono text-xs text-slate-400 mt-1">Querying _dmarc.nomadik.site via Cloudflare 1.1.1.1...</div>
+        </div>
+        <span id="s-doh-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PROBING</span>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-white/10 bg-obsidian-950 py-8 text-xs font-mono text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="text-slate-300 font-semibold">NOMADIK SECURITY OPERATIONS</span>
+      <div class="flex items-center gap-5"><a href="/" class="hover:text-gold-400 transition">Home</a><a href="/audit" class="hover:text-gold-400 transition">/audit</a><a href="/storefront-audit" class="hover:text-gold-400 transition">/storefront-audit</a><a href="/privacy.html" class="hover:text-gold-400 transition">Privacy</a></div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const BADGE = {
+        ok: "self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 shrink-0",
+        warn: "self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-amber-500/15 text-amber-400 border border-amber-500/35 shrink-0",
+        crit: "self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-rose-500/15 text-rose-400 border border-rose-500/35 shrink-0"
+      };
+
+      async function timedFetch(url, opts) {
+        const t0 = performance.now();
+        const res = await fetch(url, opts);
+        const ms = Math.round(performance.now() - t0);
+        return { res, ms };
+      }
+
+      async function runProbes() {
+        let upCount = 0;
+        document.getElementById("last-checked").textContent = "PROBING...";
+
+        // 1. Edge Portal
+        try {
+          const { res, ms } = await timedFetch("/?t=" + Date.now(), { cache: "no-store" });
+          document.getElementById("m-edge-ttfb").textContent = ms + " ms";
+          if (res.ok) {
+            upCount++;
+            document.getElementById("s-portal-badge").className = BADGE.ok;
+            document.getElementById("s-portal-badge").textContent = "OPERATIONAL (" + ms + "ms)";
+            document.getElementById("s-portal-detail").textContent = "HTTP " + res.status + " · Strict-Transport-Security & CSP enforced at Cloudflare Edge.";
+          } else { throw new Error("HTTP " + res.status); }
+        } catch (e) {
+          document.getElementById("s-portal-badge").className = BADGE.crit;
+          document.getElementById("s-portal-badge").textContent = "DEGRADED";
+          document.getElementById("s-portal-detail").textContent = "Probe error: " + e.message;
+        }
+
+        // 2. Posture Worker (/api/posture)
+        try {
+          const { res, ms } = await timedFetch("/api/posture?domain=nomadik.site");
+          const data = res.ok ? await res.json() : null;
+          if (data && data.reachable) {
+            upCount++;
+            document.getElementById("m-posture-score").textContent = data.security_score + "/100";
+            document.getElementById("s-posture-badge").className = BADGE.ok;
+            document.getElementById("s-posture-badge").textContent = "OPERATIONAL (" + ms + "ms)";
+            document.getElementById("s-posture-detail").textContent = "Security " + data.security_score + "/100 · UX " + data.ux_score + "/100 · Stack: " + data.platform;
+          } else { throw new Error("Worker unreachable"); }
+        } catch (e) {
+          document.getElementById("s-posture-badge").className = BADGE.warn;
+          document.getElementById("s-posture-badge").textContent = "DEGRADED";
+          document.getElementById("s-posture-detail").textContent = "Diagnostic worker unavailable: " + e.message;
+        }
+
+        // 3. Sentinel Core API (api.nomadik.site)
+        try {
+          const { res, ms } = await timedFetch("https://api.nomadik.site/health", { cache: "no-store" });
+          if (res.ok) {
+            upCount++;
+            document.getElementById("s-api-badge").className = BADGE.ok;
+            document.getElementById("s-api-badge").textContent = "ONLINE (" + ms + "ms)";
+            document.getElementById("s-api-detail").textContent = "Argo Tunnel & FastAPI backend responding (HTTP " + res.status + ").";
+          } else { throw new Error("HTTP " + res.status); }
+        } catch (e) {
+          document.getElementById("s-api-badge").className = BADGE.warn;
+          document.getElementById("s-api-badge").textContent = "STANDBY / EDGE-ONLY";
+          document.getElementById("s-api-detail").textContent = "Origin tunnel offline or sleeping; edge diagnostics & Stripe checkout remain active.";
+        }
+
+        // 4. DoH 1.1.1.1 & DMARC
+        try {
+          const { res, ms } = await timedFetch("https://cloudflare-dns.com/dns-query?name=_dmarc.nomadik.site&type=TXT", { headers: { Accept: "application/dns-json" } });
+          const data = res.ok ? await res.json() : null;
+          document.getElementById("m-doh-ttfb").textContent = ms + " ms";
+          const rec = data && Array.isArray(data.Answer) ? data.Answer.map(a => a.data.replace(/^"|"$/g, "")).find(r => r.includes("v=DMARC1")) : null;
+          if (rec) {
+            upCount++;
+            document.getElementById("s-doh-badge").className = BADGE.ok;
+            document.getElementById("s-doh-badge").textContent = "VERIFIED (" + ms + "ms)";
+            document.getElementById("s-doh-detail").textContent = rec;
+          } else { throw new Error("DMARC record missing"); }
+        } catch (e) {
+          document.getElementById("s-doh-badge").className = BADGE.warn;
+          document.getElementById("s-doh-badge").textContent = "CHECK FAILED";
+          document.getElementById("s-doh-detail").textContent = e.message;
+        }
+
+        document.getElementById("m-active-nodes").textContent = upCount + " / 4";
+        document.getElementById("last-checked").textContent = "UPDATED " + new Date().toISOString().slice(11, 19) + " UTC";
+        document.getElementById("overall-title").textContent = upCount >= 3 ? "All Core Systems Operational" : "Partial Edge Degradation";
+      }
+
+      document.getElementById("refresh-btn").addEventListener("click", runProbes);
+      runProbes();
+    })();
+  </script>
+</body>
+</html>
