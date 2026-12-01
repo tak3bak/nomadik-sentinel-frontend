@@ -1,86 +1,150 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Storefront Edge Security &amp; Conversion Posture Audit | Nomadik Security Operations</title>
   <meta name="description" content="Automated edge security header, checkout script protection, and storefront latency diagnostic by Nomadik Security Operations." />
+  <meta name="theme-color" content="#05070B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: {
+            obsidian: { 950: '#05070B', 900: '#090D16', 850: '#0E1422', 800: '#141C2E' },
+            gold: { 400: '#F3C64F', 500: '#D4AF37', 600: '#B08D26' }
+          },
+          backgroundImage: {
+            'tactical-grid': 'linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px)'
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    :root { --bg:#05070c; --panel:#0b101b; --border:#1a2438; --cyan:#00f0ff; --text:#e2e8f0; --muted:#94a3b8; --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; --sans:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { background:radial-gradient(circle at 50% 0%,#0e172a 0%,var(--bg) 70%); color:var(--text); font-family:var(--sans); line-height:1.6; padding:1.5rem 1rem 4rem; }
-    .wrap { max-width:820px; margin:0 auto; }
-    header { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:2rem; font-family:var(--mono); font-size:0.82rem; }
-    .logo { color:var(--text); font-weight:800; text-decoration:none; letter-spacing:0.08em; }
-    .logo span { color:var(--cyan); margin-right:0.4rem; }
-    nav a { color:var(--muted); text-decoration:none; margin-left:1.1rem; }
-    nav a:hover { color:var(--cyan); }
-    .hero { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:2rem 1.75rem; margin-bottom:1.5rem; }
-    .tag { font-family:var(--mono); font-size:0.74rem; color:var(--cyan); letter-spacing:0.12em; text-transform:uppercase; margin-bottom:0.6rem; }
-    h1 { font-size:1.9rem; line-height:1.25; margin-bottom:0.75rem; }
-    .lead { color:var(--muted); font-size:1rem; max-width:660px; margin-bottom:1.25rem; }
-    .audit-bar { display:flex; gap:0.6rem; }
-    .audit-bar input { flex:1; background:#060911; border:1px solid var(--border); border-radius:8px; padding:0.75rem 1rem; color:var(--text); font-family:var(--mono); font-size:0.92rem; }
-    .audit-bar input:focus { outline:none; border-color:var(--cyan); }
-    .audit-bar button { background:var(--cyan); color:#03060c; border:none; border-radius:8px; padding:0.75rem 1.35rem; font-weight:800; font-size:0.9rem; cursor:pointer; }
-    .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:1.5rem; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:1.4rem; }
-    .score-big { font-family:var(--mono); font-size:2.2rem; font-weight:800; color:var(--cyan); margin:0.25rem 0; }
-    .finding-list { list-style:none; margin-top:0.85rem; }
-    .finding-list li { font-family:var(--mono); font-size:0.8rem; padding:0.45rem 0; border-bottom:1px solid var(--border); color:var(--text); }
-    .finding-list li:last-child { border-bottom:none; }
-    .cta-box { background:linear-gradient(135deg,#0c1322 0%,#09101c 100%); border:1px solid rgba(0,240,255,0.4); border-radius:12px; padding:1.75rem; display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap; }
-    .cta-btn { background:var(--cyan); color:#03060c; font-weight:800; padding:0.9rem 1.5rem; border-radius:8px; text-decoration:none; white-space:nowrap; }
-    footer { text-align:center; margin-top:2.5rem; font-size:0.82rem; color:var(--muted); }
-    footer a { color:var(--muted); text-decoration:none; }
-    @media (max-width:680px) { .grid-2 { grid-template-columns:1fr; } .audit-bar { flex-direction:column; } }
+    body { background-color: #05070B; color: #E2E8F0; }
+    .grid-bg { background-size: 40px 40px; }
+    .glass-panel { background: rgba(14, 20, 34, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.09) 0%, rgba(14, 20, 34, 0.88) 100%); border: 1px solid rgba(212, 175, 55, 0.35); }
+    @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    .animate-pulse-dot { animation: pulse-dot 2s infinite ease-in-out; }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <a href="https://nomadik.site" class="logo"><span>ᛟ</span>NOMADIK SECURITY OPERATIONS</a>
-      <nav><a href="/audit">DNS &amp; Perimeter Audit</a><a href="https://nomadik.site/#pricing">Pricing</a></nav>
-    </header>
-    <section class="hero">
-      <div class="tag">STOREFRONT EDGE SECURITY &amp; CONVERSION TELEMETRY</div>
-      <h1>Close Checkout Script Gaps &amp; Speed Up Your Storefront Edge</h1>
-      <p class="lead">Missing Content-Security-Policy (CSP), HSTS, and Frame-Options headers leave custom e-commerce storefronts exposed to third-party script skimming and clickjacking. Run a live passive scan below.</p>
-      <form class="audit-bar" id="sf-form">
-        <input type="text" id="sf-domain" placeholder="Enter your storefront domain (e.g. yourbrand.com)" required />
-        <button type="submit">Grade Storefront &rarr;</button>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-400 bg-tactical-grid grid-bg min-h-screen flex flex-col">
+  <div class="border-b border-white/10 bg-obsidian-950/95 text-xs font-mono text-slate-400">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
+      <span class="inline-flex items-center gap-2 text-emerald-400">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot"></span>
+        STOREFRONT EDGE TELEMETRY // ACTIVE
+      </span>
+      <a href="/audit" class="text-gold-400 hover:underline">DNS &amp; PERIMETER AUDIT &rarr;</a>
+    </div>
+  </div>
+  <header class="border-b border-white/10 bg-obsidian-950/85 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400 group-hover:border-gold-400 transition">N//</div>
+        <div>
+          <span class="font-bold tracking-wider text-white text-sm">NOMADIK</span>
+          <span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Storefront Posture</span>
+        </div>
+      </a>
+      <nav class="flex items-center gap-5 text-xs font-mono text-slate-300">
+        <a href="/" class="hover:text-gold-400 transition">HOME</a>
+        <a href="/audit" class="hover:text-gold-400 transition">DNS AUDIT</a>
+        <a href="/blog/cors-hsts-drift.html" class="hidden sm:inline hover:text-gold-400 transition">RESEARCH</a>
+        <a href="/#pricing" class="px-3 py-1.5 rounded bg-gold-500 text-obsidian-950 font-bold hover:bg-gold-400 transition">TIERS</a>
+      </nav>
+    </div>
+  </header>
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+    <section class="glass-panel rounded-xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// STOREFRONT EDGE SECURITY &amp; CONVERSION TELEMETRY</span>
+        <span class="font-mono text-[11px] text-slate-500">CHECKOUT &amp; HEADER GRADE</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight">
+        Close Checkout Script Gaps &amp; Speed Up Your Storefront Edge
+      </h1>
+      <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-2xl leading-relaxed">
+        Missing <code class="text-gold-400">Content-Security-Policy</code>, <code class="text-gold-400">HSTS</code>, and <code class="text-gold-400">Frame-Options</code> headers leave custom storefronts exposed to third-party script skimming and clickjacking. Run a live passive scan below.
+      </p>
+      <form id="sf-form" class="mt-6 flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3.5 flex items-center font-mono text-slate-500 text-sm">https://</span>
+          <input type="text" id="sf-domain" placeholder="yourbrand.com" required autocomplete="off" spellcheck="false" class="w-full pl-20 pr-4 py-3.5 rounded-lg bg-obsidian-950 border border-white/15 text-white font-mono text-sm placeholder:text-slate-600 focus:outline-none focus:border-gold-500 transition" />
+        </div>
+        <button type="submit" class="px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm tracking-wide transition shrink-0 cursor-pointer">
+          GRADE STOREFRONT &rarr;
+        </button>
       </form>
     </section>
-    <div class="grid-2">
-      <div class="card">
-        <div class="tag">SECURITY POSTURE SCORE</div>
-        <div class="score-big" id="sf-sec">-- / 100</div>
-        <p style="font-size:0.85rem;color:var(--muted);">Evaluates HSTS, Content-Security-Policy, X-Frame-Options, and MIME-sniffing defenses.</p>
-        <ul class="finding-list" id="sf-findings"><li>Submit a domain above to inspect live edge headers.</li></ul>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <section class="glass-panel rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="font-mono text-xs text-gold-400 uppercase tracking-widest">// SECURITY POSTURE SCORE</div>
+          <div id="sf-sec" class="mt-2 font-mono text-3xl sm:text-4xl font-bold text-gold-400">-- / 100</div>
+          <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+            Evaluates HSTS, Content-Security-Policy, X-Frame-Options, and MIME-sniffing defenses.
+          </p>
+          <ul id="sf-findings" class="mt-5 pt-4 border-t border-white/10 space-y-2.5 font-mono text-xs text-slate-300">
+            <li class="text-slate-400">Submit a domain above to inspect live edge headers.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="glass-panel rounded-xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="font-mono text-xs text-emerald-400 uppercase tracking-widest">// STOREFRONT UX &amp; SPEED SCORE</div>
+          <div id="sf-ux" class="mt-2 font-mono text-3xl sm:text-4xl font-bold text-emerald-400">-- / 100</div>
+          <p class="mt-2 text-xs text-slate-400 leading-relaxed">
+            Measures initial TTFB response latency, mobile viewport readiness, and search metadata.
+          </p>
+          <ul id="sf-remediations" class="mt-5 pt-4 border-t border-white/10 space-y-2.5 font-mono text-xs text-slate-300">
+            <li class="text-slate-400">Platform stack &amp; exact remediation steps populate here.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <section class="glass-panel-gold rounded-xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-2xl">
+      <div class="max-w-xl">
+        <div class="font-mono text-xs text-gold-400 uppercase tracking-widest">NOMADIK SENTINEL CORE // $99/MO</div>
+        <h2 class="mt-1.5 text-xl sm:text-2xl font-bold text-white">Deploy Turnkey Edge Hardening &amp; 24/7 Drift Monitoring</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Includes exact Cloudflare/Shopify header policies, DMARC/SPF enforcement, and continuous alerts.
+        </p>
       </div>
-      <div class="card">
-        <div class="tag">STOREFRONT UX &amp; SPEED SCORE</div>
-        <div class="score-big" id="sf-ux">-- / 100</div>
-        <p style="font-size:0.85rem;color:var(--muted);">Measures initial TTFB response latency, mobile viewport readiness, and search metadata.</p>
-        <ul class="finding-list" id="sf-remediations"><li>Platform stack &amp; exact remediation steps populate here.</li></ul>
+      <a href="https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b" id="sf-cta" class="w-full lg:w-auto px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm text-center transition shrink-0 shadow-lg shadow-gold-500/20">
+        Activate Sentinel Core ($99/mo) &rarr;
+      </a>
+    </section>
+  </main>
+  <footer class="border-t border-white/10 bg-obsidian-950 py-8 text-xs font-mono text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="text-slate-300 font-semibold">NOMADIK SECURITY OPERATIONS</span>
+      <div class="flex items-center gap-5">
+        <a href="/" class="hover:text-gold-400 transition">Home</a>
+        <a href="/audit" class="hover:text-gold-400 transition">Full Perimeter &amp; DNS Audit</a>
+        <a href="/privacy.html" class="hover:text-gold-400 transition">Privacy</a>
+        <a href="/terms.html" class="hover:text-gold-400 transition">Terms</a>
       </div>
     </div>
-    <div class="cta-box">
-      <div>
-        <div class="tag">NOMADIK SENTINEL CORE // $99/MO</div>
-        <h2 style="font-size:1.3rem;margin-bottom:0.3rem;">Deploy Turnkey Edge Hardening &amp; 24/7 Drift Monitoring</h2>
-        <p style="font-size:0.9rem;color:var(--muted);">Includes exact Cloudflare/Shopify header policies, DMARC/SPF enforcement, and continuous alerts.</p>
-      </div>
-      <a href="https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b" id="sf-cta" class="cta-btn">Activate Sentinel Core ($99/mo) &rarr;</a>
-    </div>
-    <footer><a href="https://nomadik.site">Nomadik Security Operations</a> · <a href="/audit">Full Perimeter &amp; DNS Audit</a> · <a href="https://nomadik.site/privacy">Privacy</a> · <a href="https://nomadik.site/terms">Terms</a></footer>
-  </div>
+  </footer>
   <script>
     (function () {
       const STRIPE_CORE = "https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b";
       const domainRegex = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
       const params = new URLSearchParams(window.location.search);
-      const initial = (params.get("domain") || "").trim().toLowerCase();
+      const initial = (params.get("domain") || params.get("target") || "").trim().toLowerCase();
+
       async function gradeDomain(domain) {
         document.getElementById("sf-domain").value = domain;
         document.getElementById("sf-sec").textContent = "...";
@@ -92,20 +156,35 @@
           if (!data || !data.reachable) {
             document.getElementById("sf-sec").textContent = "0 / 100";
             document.getElementById("sf-ux").textContent = "0 / 100";
-            document.getElementById("sf-findings").innerHTML = "<li>Could not establish HTTPS connection to " + domain + "</li>";
+            document.getElementById("sf-findings").innerHTML = '<li class="text-rose-400">Could not establish HTTPS connection to ' + domain + "</li>";
             return;
           }
           document.getElementById("sf-sec").textContent = data.security_score + " / 100";
           document.getElementById("sf-ux").textContent = data.ux_score + " / 100";
-          document.getElementById("sf-findings").innerHTML = data.findings.length ? data.findings.map(i => "<li>▸ " + i + "</li>").join("") : "<li>✓ No critical header or metadata gaps detected.</li>";
-          document.getElementById("sf-remediations").innerHTML = "<li><strong>Stack:</strong> " + data.platform + " (" + data.latency_sec + "s TTFB)</li>" + (data.remediations.length ? data.remediations.map(r => "<li>" + r + "</li>").join("") : "<li>Baseline verified. Ready for continuous drift monitoring.</li>");
-        } catch (e) { document.getElementById("sf-findings").innerHTML = "<li>Error running live scan: " + e.message + "</li>"; }
+          document.getElementById("sf-findings").innerHTML = data.findings.length
+            ? data.findings.map(i => '<li class="text-amber-300">&#9656; ' + i + "</li>").join("")
+            : '<li class="text-emerald-400">&#10003; No critical header or metadata gaps detected.</li>';
+          document.getElementById("sf-remediations").innerHTML =
+            '<li class="text-white"><strong>Stack:</strong> ' + data.platform + " (" + data.latency_sec + "s TTFB)</li>" +
+            (data.remediations.length
+              ? data.remediations.map(r => '<li class="text-slate-300">&#9656; ' + r + "</li>").join("")
+              : '<li class="text-emerald-400">Baseline verified. Ready for continuous drift monitoring.</li>');
+        } catch (e) {
+          document.getElementById("sf-findings").innerHTML = '<li class="text-rose-400">Error running live scan: ' + e.message + "</li>";
+        }
       }
+
       document.getElementById("sf-form").addEventListener("submit", function (e) {
         e.preventDefault();
         const clean = document.getElementById("sf-domain").value.trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
-        if (domainRegex.test(clean)) { const u = new URL(window.location.href); u.searchParams.set("domain", clean); window.history.replaceState({}, "", u.toString()); gradeDomain(clean); }
+        if (domainRegex.test(clean)) {
+          const u = new URL(window.location.href);
+          u.searchParams.set("domain", clean);
+          window.history.replaceState({}, "", u.toString());
+          gradeDomain(clean);
+        }
       });
+
       if (initial && domainRegex.test(initial)) gradeDomain(initial);
     })();
   </script>
