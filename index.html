@@ -133,6 +133,21 @@
           <div class="text-xs text-slate-400 mt-1">Actionable Remediation Output</div>
         </div>
       </div>
+      <!-- Case 3 -->
+      <div style="background:#0d1117;border:1px solid #1e293b;border-radius:16px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#d4af37;font-weight:700;letter-spacing:0.08em;">
+          <span>B2B SAAS &amp; API PERIMETER</span>
+          <span style="color:#10b981;">SEC 30 &rarr; 99/100</span>
+        </div>
+        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;user-select:none;touch-action:pan-y;">
+          <img src="/showcase/saas-after.png" alt="After Nomadik SaaS Edge Hardening" style="display:block;width:100%;height:100%;object-fit:cover;">
+          <img src="/showcase/saas-before.png" alt="Before SaaS Edge Hardening" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--pos)) 0 0);">
+          <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
+          </div>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare before and after SaaS perimeter hardening" oninput="this.parentElement.style.setProperty('--pos', this.value + '%')" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;">
+        </div>
+      </div>
     </div>
   </section>
   <section id="architecture" class="py-20 border-b border-white/10 bg-obsidian-900">
@@ -305,7 +320,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
           <span>DTC APPAREL STOREFRONT</span>
           <span style="color:#10b981;">SEC 30 &rarr; 98/100</span>
         </div>
-        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;user-select:none;">
+        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;user-select:none;touch-action:pan-y;">
           <img src="/showcase/boutique-after.png" alt="After Nomadik Storefront Optimization" style="display:block;width:100%;height:100%;object-fit:cover;">
           <img src="/showcase/boutique-before.png" alt="Before Storefront Optimization" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--pos)) 0 0);">
           <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
@@ -321,7 +336,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
           <span>OUTDOOR &amp; HARDWARE RETAILER</span>
           <span style="color:#10b981;">SEC 30 &rarr; 99/100</span>
         </div>
-        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;user-select:none;">
+        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;user-select:none;touch-action:pan-y;">
           <img src="/showcase/gear-after.png" alt="After Nomadik Edge Hardening" style="display:block;width:100%;height:100%;object-fit:cover;">
           <img src="/showcase/gear-before.png" alt="Before Edge Hardening" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 calc(100% - var(--pos)) 0 0);">
           <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
