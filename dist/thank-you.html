@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subscription Confirmed | Nomadik Security Operations</title>
+  <title>Deployment Confirmed | Nomadik Security Operations</title>
   <meta name="robots" content="noindex" />
-  <!-- Google tag (gtag.js) -->
+  <meta name="theme-color" content="#05070B" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+          colors: { obsidian: { 950: '#05070B', 900: '#090D16', 850: '#0E1422' }, gold: { 400: '#F3C64F', 500: '#D4AF37' } },
+          backgroundImage: { 'tactical-grid': 'linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px)' }
+        }
+      }
+    };
+  </script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K8E8PSBC6R"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -14,19 +30,38 @@
     gtag('config', 'G-K8E8PSBC6R');
   </script>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0c; color: #f4f4f5; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; }
-    .card { max-width: 520px; background: #141418; border: 1px solid #27272a; border-radius: 12px; padding: 32px; text-align: center; }
-    h1 { font-size: 1.5rem; margin-bottom: 12px; color: #ffffff; }
-    p { color: #a1a1aa; line-height: 1.6; margin-bottom: 24px; }
-    a { display: inline-block; background: #2563eb; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 8px; font-weight: 500; }
+    body { background-color: #05070B; color: #E2E8F0; background-size: 40px 40px; }
+    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.1) 0%, rgba(14, 20, 34, 0.92) 100%); border: 1px solid rgba(212, 175, 55, 0.38); }
   </style>
 </head>
-<body>
-  <div class="card">
-    <h1>Subscription Confirmed</h1>
-    <p>Thank you for choosing Nomadik Security Operations. Your Sentinel onboarding details and receipt have been sent to your email.</p>
-    <a href="https://nomadik.site/">Return to Nomadik Security</a>
-  </div>
+<body class="antialiased bg-tactical-grid min-h-screen flex flex-col justify-between">
+  <header class="border-b border-white/10 bg-obsidian-950/85 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400">N//</div>
+        <div><span class="font-bold tracking-wider text-white text-sm">NOMADIK</span><span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Security Operations</span></div>
+      </a>
+      <a href="/audit" class="font-mono text-xs text-gold-400 hover:underline">DIAGNOSTIC CONSOLE &rarr;</a>
+    </div>
+  </header>
+  <main class="max-w-xl w-full mx-auto px-4 py-16">
+    <div class="glass-panel-gold rounded-2xl p-8 sm:p-10 text-center shadow-2xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-xs mb-5">
+        <span>&#10003; PROVISIONING SEQUENCE INITIATED</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Subscription Confirmed</h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+        Thank you for choosing <strong class="text-white">Nomadik Security Operations</strong>. Your Sentinel onboarding brief, API credentials, and receipt have been dispatched to your email.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center font-mono text-xs">
+        <a href="/" class="px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold transition">RETURN TO COMMAND CENTER</a>
+        <a href="/audit" class="px-6 py-3.5 rounded-lg border border-white/20 hover:border-gold-400 text-white transition">RUN LIVE /AUDIT</a>
+      </div>
+    </div>
+  </main>
+  <footer class="border-t border-white/10 bg-obsidian-950 py-6 text-center font-mono text-xs text-slate-500">
+    NOMADIK SECURITY OPERATIONS &mdash; A Nomadic Systems Practice
+  </footer>
   <!-- Google Customer Reviews Opt-in -->
   <script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer></script>
   <script>
@@ -50,9 +85,7 @@
       const customerEmail = params.get('email');
       const countryCode = params.get('country') || 'US';
       const deliveryDate = new Date().toISOString().split('T')[0];
-
       if (!orderId || !customerEmail) return;
-
       window.gapi.load('surveyoptin', function() {
         window.gapi.surveyoptin.render({
           "merchant_id": 5847927092,

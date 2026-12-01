@@ -15,7 +15,7 @@
   {"@context":"https://schema.org","@type":"TechArticle","headline":"Silent Attack-Surface Drift: Catching Dangling DNS and Unauthenticated API Routes","datePublished":"2026-11-29","author":{"@type":"Person","name":"Kalen Vandenbos"},"publisher":{"@type":"Organization","name":"Nomadik Security Operations","url":"https://nomadik.site"}}
   </script>
   <style>
-    :root { --bg:#090d16; --surface:#111827; --surface-alt:#162033; --border:#24324d; --text:#f3f4f6; --muted:#9ca3af; --accent:#38bdf8; --accent-hover:#0ea5e9; --success:#10b981; --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
+    :root { --bg:#05070B; --surface:#0E1422; --surface-alt:#141C2E; --border:rgba(255,255,255,0.1); --text:#f3f4f6; --muted:#9ca3af; --accent:#F3C64F; --accent-hover:#D4AF37; --success:#10b981; --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace; }
     * { box-sizing:border-box; margin:0; padding:0; }
     html { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
     .container { width:100%; max-width:860px; margin:0 auto; padding:0 1.25rem; }
@@ -37,7 +37,7 @@
     p { color:var(--muted); margin-bottom:1.1rem; font-size:0.98rem; }
     ul { padding-left:1.3rem; margin-bottom:1.25rem; color:var(--muted); }
     li { margin-bottom:0.55rem; font-size:0.97rem; }
-    code { font-family:var(--mono); font-size:0.86em; color:var(--accent); background:rgba(56,189,248,0.08); padding:0.12rem 0.35rem; border-radius:4px; }
+    code { font-family:var(--mono); font-size:0.86em; color:var(--accent); background:rgba(212,175,55,0.1); padding:0.12rem 0.35rem; border-radius:4px; }
     pre { background:#070b13; border:1px solid var(--border); border-radius:10px; padding:1rem 1.15rem; font-family:var(--mono); font-size:0.82rem; color:#cbd5e1; overflow-x:auto; margin:1.25rem 0 1.5rem; line-height:1.55; }
     .table-wrap { overflow-x:auto; margin:1.5rem 0; border:1px solid var(--border); border-radius:10px; }
     table { width:100%; border-collapse:collapse; font-size:0.92rem; }
@@ -54,15 +54,20 @@
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav-wrap">
-      <a href="/" class="brand">NOMADIK <span>SECURITY</span></a>
-      <div class="nav-links">
-        <a href="/blog/" class="btn btn-outline">Briefings</a>
-        <a href="/#tiers" class="btn btn-primary">Deploy</a>
-      </div>
-    </div>
-  </header>
+  <header style="position:sticky;top:0;z-index:50;background:rgba(5,7,11,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.1);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">
+  <div style="max-width:900px;margin:0 auto;padding:0 1.25rem;height:64px;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+    <a href="/" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;color:#fff;font-weight:700;letter-spacing:0.06em;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;border:1px solid rgba(212,175,55,0.5);background:rgba(212,175,55,0.1);color:#F3C64F;">N//</span>
+      <span>NOMADIK <span style="color:#D4AF37;font-size:0.75rem;">RESEARCH</span></span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:1.1rem;font-size:0.78rem;">
+      <a href="/" style="color:#cbd5e1;text-decoration:none;">HOME</a>
+      <a href="/blog/" style="color:#F3C64F;text-decoration:none;">BRIEFINGS</a>
+      <a href="/audit" style="color:#cbd5e1;text-decoration:none;">/AUDIT</a>
+      <a href="/#pricing" style="background:#D4AF37;color:#05070B;font-weight:700;padding:0.45rem 0.85rem;border-radius:6px;text-decoration:none;">DEPLOY</a>
+    </nav>
+  </div>
+</header>
   <main class="container">
     <article>
       <div class="meta">Nov 29, 2026 &middot; Attack-Surface &amp; DNS Telemetry</div>

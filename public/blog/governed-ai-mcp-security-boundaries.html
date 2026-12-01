@@ -35,14 +35,14 @@
 
   <style>
     :root {
-      --bg: #0b0f17;
-      --surface: #111827;
-      --surface-alt: #162033;
-      --border: #1f2937;
+      --bg: #05070B;
+      --surface: #0E1422;
+      --surface-alt: #141C2E;
+      --border: rgba(255,255,255,0.1);
       --text: #e5e7eb;
       --muted: #9ca3af;
-      --accent: #38bdf8;
-      --accent-strong: #0ea5e9;
+      --accent: #F3C64F;
+      --accent-strong: #D4AF37;
       --code-bg: #090d14;
     }
 
@@ -276,6 +276,21 @@
   </style>
 </head>
 <body>
+<header style="position:sticky;top:0;z-index:50;background:rgba(5,7,11,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,0.1);font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">
+  <div style="max-width:900px;margin:0 auto;padding:0 1.25rem;height:64px;display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+    <a href="/" style="display:flex;align-items:center;gap:0.65rem;text-decoration:none;color:#fff;font-weight:700;letter-spacing:0.06em;">
+      <span style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:6px;border:1px solid rgba(212,175,55,0.5);background:rgba(212,175,55,0.1);color:#F3C64F;">N//</span>
+      <span>NOMADIK <span style="color:#D4AF37;font-size:0.75rem;">RESEARCH</span></span>
+    </a>
+    <nav style="display:flex;align-items:center;gap:1.1rem;font-size:0.78rem;">
+      <a href="/" style="color:#cbd5e1;text-decoration:none;">HOME</a>
+      <a href="/blog/" style="color:#F3C64F;text-decoration:none;">BRIEFINGS</a>
+      <a href="/audit" style="color:#cbd5e1;text-decoration:none;">/AUDIT</a>
+      <a href="/#pricing" style="background:#D4AF37;color:#05070B;font-weight:700;padding:0.45rem 0.85rem;border-radius:6px;text-decoration:none;">DEPLOY</a>
+    </nav>
+  </div>
+</header>
+<div style="max-width:780px;margin:0 auto;padding:2rem 1.25rem 4rem;">
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="https://nomadik.site">Nomadik <span>Security Operations</span></a>
@@ -401,7 +416,7 @@
         </ul>
         <div style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:1.25rem;">
           <a class="cta-button" style="display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0.75rem 1.35rem; border-radius:8px; font-weight:600; text-decoration:none;" href="https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d">Deploy Active Defense ($499/mo) &rarr;</a>
-          <a style="display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0.75rem 1.35rem; border-radius:8px; font-weight:600; text-decoration:none; border:1px solid #24324d; color:#f3f4f6;" href="/#tiers">Compare All 5 Coverage Tiers</a>
+          <a style="display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:0.75rem 1.35rem; border-radius:8px; font-weight:600; text-decoration:none; border:1px solid rgba(255,255,255,0.1); color:#f3f4f6;" href="/#tiers">Compare All 5 Coverage Tiers</a>
         </div>
       </section>
     </article>
@@ -410,5 +425,6 @@
   <footer>
     &copy; 2026 Nomadik Security Operations &bull; <a href="https://nomadik.site" style="color: var(--accent); text-decoration: none;">nomadik.site</a>
   </footer>
+</div>
 </body>
 </html>
