@@ -139,20 +139,57 @@
           <span>B2B SAAS &amp; API PERIMETER</span>
           <span style="color:#10b981;">SEC 30 &rarr; 99/100</span>
         </div>
-        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;min-height:220px;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;background:#070a10;user-select:none;touch-action:none;">
-          <img src="/showcase/saas-after.png" alt="After Nomadik SaaS Edge Hardening" onerror="this.style.display='none'" style="display:block;width:100%;height:100%;object-fit:cover;">
-          <span style="position:absolute;top:10px;right:10px;z-index:2;pointer-events:none;background:rgba(6,78,59,0.9);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:0.06em;">AFTER EDGE HARDENING</span>
-          <div style="position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0);pointer-events:none;">
-            <img src="/showcase/saas-before.png" alt="Before SaaS Edge Hardening" onerror="this.style.display='none'" style="display:block;width:100%;height:100%;object-fit:cover;">
-            <span style="position:absolute;top:10px;left:10px;background:rgba(127,29,29,0.9);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:0.06em;">BEFORE HARDENING</span>
+        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;min-height:240px;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;background:#070a10;user-select:none;touch-action:none;">
+          <!-- AFTER PANEL (Right / Base Layer) -->
+          <div style="position:absolute;inset:0;padding:16px;background:radial-gradient(circle at 80% 20%,rgba(16,185,129,0.16),rgba(10,15,26,0.96) 65%);display:flex;flex-direction:column;justify-content:space-between;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">
+            <div style="display:flex;justify-content:flex-end;">
+              <span style="background:rgba(6,78,59,0.92);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:0.06em;">AFTER: NOMADIK EDGE HARDENING</span>
+            </div>
+            <div style="display:grid;gap:8px;font-size:11px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(6,78,59,0.35);border:1px solid rgba(16,185,129,0.28);">
+                <span style="color:#cbd5e1;">SPF / DKIM / DMARC + DNSSEC</span>
+                <span style="color:#34d399;font-weight:700;">ENFORCED</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(6,78,59,0.35);border:1px solid rgba(16,185,129,0.28);">
+                <span style="color:#cbd5e1;">API Gateway &amp; WAF Rate Shield</span>
+                <span style="color:#34d399;font-weight:700;">ACTIVE</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);">
+                <span style="color:#f8fafc;">Hardened Perimeter Score</span>
+                <span style="color:#fbbf24;font-weight:800;">99 / 100</span>
+              </div>
+            </div>
           </div>
+
+          <!-- BEFORE PANEL (Left / Clipped Layer) -->
+          <div style="position:absolute;inset:0;padding:16px;background:radial-gradient(circle at 20% 20%,rgba(239,68,68,0.18),rgba(20,10,14,0.97) 65%);display:flex;flex-direction:column;justify-content:space-between;clip-path:inset(0 calc(100% - var(--pos)) 0 0);pointer-events:none;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">
+            <div style="display:flex;justify-content:flex-start;">
+              <span style="background:rgba(127,29,29,0.92);color:#fca5a5;border:1px solid rgba(248,113,113,0.45);border-radius:6px;padding:3px 8px;font-size:10px;font-weight:700;letter-spacing:0.06em;">BEFORE: EXPOSED PERIMETER</span>
+            </div>
+            <div style="display:grid;gap:8px;font-size:11px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(127,29,29,0.35);border:1px solid rgba(248,113,113,0.28);">
+                <span style="color:#e2e8f0;">Missing DMARC / Spoofable TXT</span>
+                <span style="color:#f87171;font-weight:700;">EXPOSED</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(127,29,29,0.35);border:1px solid rgba(248,113,113,0.28);">
+                <span style="color:#e2e8f0;">Unthrottled /v1 API &amp; Headers</span>
+                <span style="color:#f87171;font-weight:700;">AT RISK</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(127,29,29,0.35);border:1px solid rgba(248,113,113,0.28);">
+                <span style="color:#e2e8f0;">Initial Posture Score</span>
+                <span style="color:#f87171;font-weight:800;">30 / 100</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- GOLD DIVIDER & HANDLE -->
           <div style="position:absolute;top:0;bottom:0;left:var(--pos);transform:translateX(-50%);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;z-index:3;">
             <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
           </div>
+
           <input type="range" min="0" max="100" value="50" aria-label="Compare before and after SaaS perimeter hardening" oninput="this.parentElement.style.setProperty('--pos', this.value + '%')" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4;">
         </div>
-      </div>
-    </div>
+      </div>    </div>
   </section>
   <section id="architecture" class="py-20 border-b border-white/10 bg-obsidian-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
