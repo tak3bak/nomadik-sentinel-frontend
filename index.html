@@ -661,7 +661,15 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       });
     });
 
-    const SHOPIFY_STORE_DOMAIN = 'YOUR-STORE.myshopify.com';
+    const SHOPIFY_STORE_DOMAIN = 'shop.nomadik.site';
+    const SHOPIFY_HANDLES = {
+      sentinel_core: 'sentinel-core-24-7-external-attack-surface-monitoring-dns-tls-drift-alerts-spoof-protection',
+      sentinel_compliance: 'sentinel-compliance-continuous-soc-2-hipaa-cmmc-posture-gpg-signed-evidence-vaults',
+      sentinel_active: 'sentinel-active-defense-autonomous-siem-containment-mcp-api-hardening-ai-triage-most-deployed',
+      sentinel_enterprise: 'sentinel-enterprise-multi-domain-fleet-defense-custom-detection-pipelines-priority-sla',
+      emergency_1499: '4-hour-emergency-incident-containment-forensic-remediation-rapid-sla-dispatch',
+      hipaa_1500: 'hipaa-security-rule-gap-analysis-ephi-perimeter-audit-remediation-roadmap'
+    };
     const SHOPIFY_VARIANTS = {
       sentinel_core: 'REPLACE_WITH_CORE_VARIANT_ID',
       sentinel_compliance: 'REPLACE_WITH_COMP_VARIANT_ID',
@@ -690,6 +698,12 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
         const shopifyUrl = new URL(`https://${SHOPIFY_STORE_DOMAIN}/cart/${variantId}:1`);
         if (scannedDomain) shopifyUrl.searchParams.set('attributes[Authorized Target Domain]', scannedDomain);
         window.location.href = shopifyUrl.toString();
+        return;
+      }
+      if (SHOPIFY_HANDLES[tier] && SHOPIFY_STORE_DOMAIN !== 'YOUR-STORE.myshopify.com') {
+        const productUrl = new URL(`https://${SHOPIFY_STORE_DOMAIN}/products/${SHOPIFY_HANDLES[tier]}`);
+        if (scannedDomain) productUrl.searchParams.set('domain', scannedDomain);
+        window.location.href = productUrl.toString();
         return;
       }
       const targetLink = STRIPE_LINKS[tier] || FALLBACK_STRIPE_LINK;
