@@ -875,5 +875,92 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       });
     };
   </script>
+<!-- Nomadik Security Support & WhatsApp Handoff Widget -->
+<style id="nomadik-support-widget-style">#nomadik-chat-launcher{z-index:9999;color:#38bdf8;cursor:pointer;background:#0f172a;border:1px solid #38bdf8;border-radius:9999px;padding:12px 18px;font-family:system-ui,-apple-system,sans-serif;font-size:14px;font-weight:600;position:fixed;bottom:20px;right:20px;box-shadow:0 10px 25px #00000073}#nomadik-chat-box{z-index:9999;color:#e2e8f0;background:#0b1120;border:1px solid #1e293b;border-radius:14px;width:350px;max-width:calc(100vw - 40px);font-family:system-ui,-apple-system,sans-serif;display:none;position:fixed;bottom:76px;right:20px;overflow:hidden;box-shadow:0 18px 40px #0009}#nomadik-chat-header{color:#f8fafc;background:#0f172a;border-bottom:1px solid #1e293b;justify-content:space-between;align-items:center;padding:12px 14px;font-size:13px;font-weight:700;display:flex}#nomadik-chat-messages{flex-direction:column;gap:10px;height:290px;padding:12px;font-size:13px;line-height:1.45;display:flex;overflow-y:auto}.nmk-msg{white-space:pre-wrap;word-break:break-word;border-radius:10px;max-width:85%;padding:9px 12px}.nmk-bot{color:#f1f5f9;background:#1e293b;align-self:flex-start}.nmk-user{color:#fff;background:#0284c7;align-self:flex-end}#nomadik-wa-bar{text-align:center;background:#0f172a;border-top:1px solid #1e293b;padding:8px 12px}#nomadik-wa-link{color:#fff;background:#16a34a;border-radius:8px;width:100%;padding:7px 10px;font-size:12px;font-weight:600;text-decoration:none;display:inline-block}#nomadik-chat-form{background:#0f172a;border-top:1px solid #1e293b;display:flex}#nomadik-chat-input{color:#f8fafc;background:0 0;border:none;outline:none;flex:1;padding:11px 12px;font-size:13px}#nomadik-chat-send{color:#fff;cursor:pointer;background:#0284c7;border:none;padding:0 16px;font-size:13px;font-weight:600}</style>
+
+<button id="nomadik-chat-launcher" type="button">Sentinel Ops Chat</button>
+
+<div id="nomadik-chat-box" role="dialog" aria-label="Nomadik Security Support">
+  <div id="nomadik-chat-header">
+    <span>Nomadik Security Ops</span>
+    <button id="nomadik-chat-close" type="button" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">&times;</button>
+  </div>
+  <div id="nomadik-chat-messages">
+    <div class="nmk-msg nmk-bot">Welcome to Nomadik Security Operations. Ask about Sentinel tiers, root-domain audits, or our 4-Hour Emergency Lockdown.</div>
+  </div>
+  <div id="nomadik-wa-bar">
+    <a id="nomadik-wa-link" href="https://wa.me/3033240256?text=Continuing%20my%20Nomadik%20Security%20chat" target="_blank" rel="noopener noreferrer">Continue on WhatsApp</a>
+  </div>
+  <form id="nomadik-chat-form">
+    <input id="nomadik-chat-input" type="text" placeholder="Ask a security or tier question..." autocomplete="off" required />
+    <button id="nomadik-chat-send" type="submit">Send</button>
+  </form>
+</div>
+
+<script id="nomadik-support-widget-script">
+(function () {
+  const API_URL = "https://support-api.nomadik.site/chat/web";
+  const WA_NUMBER = "3033240256";
+  const launcher = document.getElementById("nomadik-chat-launcher");
+  const box = document.getElementById("nomadik-chat-box");
+  const closeBtn = document.getElementById("nomadik-chat-close");
+  const form = document.getElementById("nomadik-chat-form");
+  const input = document.getElementById("nomadik-chat-input");
+  const messages = document.getElementById("nomadik-chat-messages");
+  const waLink = document.getElementById("nomadik-wa-link");
+
+  if (!launcher || !box || !closeBtn || !form || !input || !messages || !waLink) return;
+
+  let sessionId = localStorage.getItem("nomadik_support_session") || "";
+
+  function appendMsg(text, cls) {
+    const div = document.createElement("div");
+    div.className = "nmk-msg " + cls;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  launcher.addEventListener("click", () => {
+    box.style.display = box.style.display === "block" ? "none" : "block";
+    if (box.style.display === "block") input.focus();
+  });
+
+  closeBtn.addEventListener("click", () => {
+    box.style.display = "none";
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    appendMsg(text, "nmk-user");
+    input.value = "";
+    const pending = appendMsg("Checking ops desk...", "nmk-bot");
+
+    try {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text, session_id: sessionId || undefined })
+      });
+      const data = await res.json();
+      if (data.session_id) {
+        sessionId = data.session_id;
+        localStorage.setItem("nomadik_support_session", sessionId);
+      }
+      if (data.whatsapp_handoff_text) {
+        waLink.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(data.whatsapp_handoff_text);
+      }
+      pending.textContent = data.reply || "Contact support@nomadik.site for immediate assistance.";
+    } catch (err) {
+      pending.textContent = "Connection interrupted. Tap Continue on WhatsApp below or email support@nomadik.site.";
+    }
+  });
+})();
+</script>
+<!-- /Nomadik Security Support & WhatsApp Handoff Widget -->
 </body>
 </html>
