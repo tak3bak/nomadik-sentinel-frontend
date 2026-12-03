@@ -34,10 +34,29 @@ export async function onRequestGet(context) {
   }
 
   const session = await stripeRes.json();
+
+  let domain = (session.client_reference_id || "").trim();
+  if (!domain && Array.isArray(session.custom_fields)) {
+    for (const field of session.custom_fields) {
+      const key = (field?.key || "").toLowerCase();
+      const label = (field?.label?.custom || "").toLowerCase();
+      if (key.includes("domain") || label.includes("domain") || label.includes("website")) {
+        const val = (field?.text?.value || "").trim();
+        if (val) {
+          domain = val;
+          break;
+        }
+      }
+    }
+  }
+
   const payload = {
     order_id: session.payment_intent || session.id,
     email: session.customer_details?.email || session.customer_email || null,
     country: session.customer_details?.address?.country || "US",
+    domain: domain || null,
+    amount_total: typeof session.amount_total === "number" ? session.amount_total : null,
+    mode: session.mode || null,
   };
 
   return new Response(JSON.stringify(payload), {

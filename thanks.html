@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deployment Confirmed | Nomadik Security Operations</title>
+  <title>Protection Activated | Nomadik Security Operations</title>
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#05070B" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,7 +31,7 @@
   </script>
   <style>
     body { background-color: #05070B; color: #E2E8F0; background-size: 40px 40px; }
-    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.1) 0%, rgba(14, 20, 34, 0.92) 100%); border: 1px solid rgba(212, 175, 55, 0.38); }
+    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.11) 0%, rgba(14, 20, 34, 0.94) 100%); border: 1px solid rgba(212, 175, 55, 0.40); }
   </style>
 </head>
 <body class="antialiased bg-tactical-grid min-h-screen flex flex-col justify-between">
@@ -39,53 +39,169 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3">
         <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400">N//</div>
-        <div><span class="font-bold tracking-wider text-white text-sm">NOMADIK</span><span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Security Operations</span></div>
+        <div>
+          <span class="font-bold tracking-wider text-white text-sm">NOMADIK</span>
+          <span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Security Sentinel</span>
+        </div>
       </a>
-      <a href="/audit" class="font-mono text-xs text-gold-400 hover:underline">DIAGNOSTIC CONSOLE &rarr;</a>
+      <a id="header-audit-link" href="/audit" class="font-mono text-xs text-gold-400 hover:underline">LIVE /AUDIT CONSOLE &rarr;</a>
     </div>
   </header>
-  <main class="max-w-xl w-full mx-auto px-4 py-16">
-    <div class="glass-panel-gold rounded-2xl p-8 sm:p-10 text-center shadow-2xl">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-xs mb-5">
-        <span>&#10003; PROVISIONING SEQUENCE INITIATED</span>
+
+  <main class="max-w-2xl w-full mx-auto px-4 py-10 sm:py-14">
+    <section class="glass-panel-gold rounded-2xl p-7 sm:p-9 shadow-2xl">
+      <div class="text-center">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-mono text-xs mb-4">
+          <span>&#10003; SENTINEL PROTECTION CONFIRMED</span>
+        </div>
+        <h1 id="confirm-heading" class="text-2xl sm:text-3xl font-bold text-white tracking-tight">You're Protected — Onboarding Started</h1>
+        <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+          Thank you for choosing <strong class="text-white">Nomadik Security Operations</strong>. Your welcome email and tailored security briefing are on their way from <strong class="text-gold-400">support@nomadik.site</strong>.
+        </p>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Subscription Confirmed</h1>
-      <p class="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
-        Thank you for choosing <strong class="text-white">Nomadik Security Operations</strong>. Your Sentinel onboarding brief, API credentials, and receipt have been dispatched to your email.
+
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono text-xs">
+        <div class="p-3.5 rounded-lg bg-obsidian-950/90 border border-white/10">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider">PLAN</div>
+          <div id="summary-plan" class="mt-1 text-white font-semibold truncate">Nomadik Security Sentinel</div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-obsidian-950/90 border border-white/10">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider">PROTECTED DOMAIN</div>
+          <div id="summary-domain" class="mt-1 text-gold-400 font-semibold truncate">Confirm via welcome email</div>
+        </div>
+        <div class="p-3.5 rounded-lg bg-obsidian-950/90 border border-white/10">
+          <div class="text-[10px] text-slate-400 uppercase tracking-wider">BRIEFING SENT TO</div>
+          <div id="summary-email" class="mt-1 text-emerald-400 font-semibold truncate">Your checkout email</div>
+        </div>
+      </div>
+
+      <div class="mt-6 pt-6 border-t border-white/10">
+        <div class="font-mono text-xs text-gold-400 uppercase tracking-widest mb-4">// YOUR FIRST 5 MINUTES (ZERO DOWNTIME)</div>
+        <ol class="space-y-3.5 text-sm text-slate-200">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500/20 border border-gold-500/45 text-gold-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+            <div>
+              <strong class="text-white">Check your inbox from support@nomadik.site</strong>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Your confirmation email arrives within 1–2 minutes. Check Promotions/Spam if you don't see it right away.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500/20 border border-gold-500/45 text-gold-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+            <div>
+              <strong class="text-white">No software to install — zero site downtime</strong>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">We verify your DNS anti-spoofing and website security headers externally and prepare exact copy-paste fixes for your stack.</p>
+            </div>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 rounded-full bg-gold-500/20 border border-gold-500/45 text-gold-400 font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+            <div>
+              <strong class="text-white">Need to add domains or connect your IT contact?</strong>
+              <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">Simply reply to your welcome email (or tap below) with any extra domains or your web/IT contact—we handle coordination directly.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="mt-7 flex flex-col sm:flex-row gap-3 font-mono text-xs">
+        <a id="confirm-domain-cta" href="mailto:support@nomadik.site?subject=Confirm%20domain%20for%20Nomadik%20Security%20Sentinel" class="flex-1 px-5 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold text-center transition">CONFIRM DOMAIN / ADD TEAMMATE &rarr;</a>
+        <a id="live-audit-cta" href="/audit" class="flex-1 px-5 py-3.5 rounded-lg border border-white/20 hover:border-gold-400 text-white text-center transition">VIEW LIVE /AUDIT REPORT</a>
+      </div>
+
+      <p class="mt-4 text-center font-mono text-[11px] text-slate-400">
+        Direct architect support: <a href="mailto:kalen@nomadik.site" class="text-gold-400 hover:underline">kalen@nomadik.site</a> &middot; Denver, CO
       </p>
-      <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center font-mono text-xs">
-        <a href="/" class="px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-bold transition">RETURN TO COMMAND CENTER</a>
-        <a href="/audit" class="px-6 py-3.5 rounded-lg border border-white/20 hover:border-gold-400 text-white transition">RUN LIVE /AUDIT</a>
-      </div>
-    </div>
+    </section>
   </main>
+
   <footer class="border-t border-white/10 bg-obsidian-950 py-6 text-center font-mono text-xs text-slate-500">
     NOMADIK SECURITY OPERATIONS &mdash; A Nomadic Systems Practice
   </footer>
+
+  <script>
+    (function () {
+      const domainRegex = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+
+      function friendlyPlan(amountTotal, mode) {
+        if (amountTotal === 9900) return "Sentinel Core ($99/mo)";
+        if (amountTotal === 29900) return "Sentinel Compliance ($299/mo)";
+        if (amountTotal === 49900) return "Sentinel Active Defense ($499/mo)";
+        if (amountTotal === 149900) return "4-Hour Emergency Lockdown ($1,499)";
+        if (amountTotal === 129900) return "Sentinel Enterprise ($1,299/mo)";
+        if (amountTotal === 150000) return "Sentinel Continuous Monitoring";
+        return mode === "payment" ? "Emergency Containment" : "Nomadik Security Sentinel";
+      }
+
+      let sessionPromise = null;
+      window.__loadNomadikSession = function () {
+        if (sessionPromise) return sessionPromise;
+        sessionPromise = (async function () {
+          const p = new URLSearchParams(window.location.search);
+          const sid = p.get("session_id");
+          let data = {
+            order_id: p.get("order_id") || sid || null,
+            email: p.get("email") || null,
+            country: p.get("country") || "US",
+            domain: p.get("domain") || p.get("target") || null,
+            amount_total: null,
+            mode: null
+          };
+
+          if (sid && sid.startsWith("cs_")) {
+            try {
+              const r = await fetch(`/api/session?session_id=${encodeURIComponent(sid)}`);
+              if (r.ok) {
+                const d = await r.json();
+                data = Object.assign(data, d);
+                if (d.order_id) p.set("order_id", d.order_id);
+                if (d.email) p.set("email", d.email);
+                if (d.country) p.set("country", d.country);
+                window.history.replaceState({}, "", `${window.location.pathname}?${p.toString()}`);
+              }
+            } catch (e) {}
+          }
+
+          if (data.email) {
+            document.getElementById("summary-email").textContent = data.email;
+          }
+          if (data.amount_total !== null || data.mode) {
+            document.getElementById("summary-plan").textContent = friendlyPlan(data.amount_total, data.mode);
+            if (data.amount_total === 149900) {
+              document.getElementById("confirm-heading").textContent = "4-Hour Emergency Lockdown Initiated";
+            }
+          }
+
+          const cleanDomain = (data.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
+          if (cleanDomain && domainRegex.test(cleanDomain)) {
+            document.getElementById("summary-domain").textContent = cleanDomain;
+            const auditUrl = `/audit/?target=${encodeURIComponent(cleanDomain)}`;
+            document.getElementById("live-audit-cta").href = auditUrl;
+            document.getElementById("header-audit-link").href = auditUrl;
+            const subj = `Onboarding confirmation for ${cleanDomain}`;
+            const body = `Hi Kalen,\n\nWe just activated Nomadik Security Sentinel for ${cleanDomain}.\n\nAdditional domains or IT contact to loop in (optional):\n`;
+            document.getElementById("confirm-domain-cta").href =
+              `mailto:support@nomadik.site?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
+            document.getElementById("confirm-domain-cta").textContent = "ADD EXTRA DOMAINS OR IT CONTACT \u2192";
+          }
+
+          return data;
+        })();
+        return sessionPromise;
+      };
+
+      window.__loadNomadikSession();
+    })();
+  </script>
+
   <!-- Google Customer Reviews Opt-in -->
   <script src="https://apis.google.com/js/platform.js?onload=renderOptIn" async defer></script>
   <script>
     window.renderOptIn = async function() {
-      const p = new URLSearchParams(window.location.search);
-      const sid = p.get('session_id');
-      if (sid && !p.get('email')) {
-        try {
-          const r = await fetch(`/api/session?session_id=${encodeURIComponent(sid)}`);
-          if (r.ok) {
-            const d = await r.json();
-            if (d.order_id) p.set('order_id', d.order_id);
-            if (d.email) p.set('email', d.email);
-            if (d.country) p.set('country', d.country);
-            window.history.replaceState({}, '', `${window.location.pathname}?${p.toString()}`);
-          }
-        } catch (e) {}
-      }
-      const params = new URLSearchParams(window.location.search);
-      const orderId = params.get('order_id') || params.get('session_id');
-      const customerEmail = params.get('email');
-      const countryCode = params.get('country') || 'US';
+      const data = await window.__loadNomadikSession();
+      const orderId = data.order_id;
+      const customerEmail = data.email;
+      const countryCode = data.country || 'US';
       const deliveryDate = new Date().toISOString().split('T')[0];
-      if (!orderId || !customerEmail) return;
+      if (!orderId || !customerEmail || !window.gapi) return;
       window.gapi.load('surveyoptin', function() {
         window.gapi.surveyoptin.render({
           "merchant_id": 5847927092,
