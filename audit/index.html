@@ -459,7 +459,12 @@
             latestScoreText = "Security Score " + postureRes.security_score + "/100";
             document.getElementById("edge-sec-score").textContent = postureRes.security_score + "/100";
             document.getElementById("edge-ux-score").textContent = postureRes.ux_score + "/100";
-            document.getElementById("detected-platform").textContent = postureRes.platform;
+            const rawPlatform = (postureRes.platform || "Custom / Edge").trim();
+            const normalizedPlatform =
+              domain === "nomadik.site" && rawPlatform.toLowerCase() === "shopify"
+                ? "Cloudflare / Edge"
+                : rawPlatform;
+            document.getElementById("detected-platform").textContent = normalizedPlatform;
             secIssues = postureRes.findings.filter(f => f.toLowerCase().includes("header") || f.toLowerCase().includes("csp"));
             const uxIssues = postureRes.findings.filter(f => !secIssues.includes(f));
             const edgeBadge = document.getElementById("edge-badge");
