@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deliverables &amp; Runbooks | Nomadik Security Operations</title>
+  <meta name="description" content="Exact deliverables, timelines, and copy-paste remediation artifacts included in the 4-Hour Emergency Lockdown ($1,499), 72-Hour AI & Perimeter Teardown ($299), and Sentinel Core ($99/mo)." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --panel-2: #182133;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #263248;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 20px 72px;
+    }
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+      line-height: 1.2;
+      margin: 0 0 12px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 780px;
+      margin: 0 0 28px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .badge.green {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-2);
+    }
+    .badge.amber {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--warn);
+    }
+    .price {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin: 6px 0 10px;
+    }
+    .price span {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin: 36px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 18px 0 8px;
+      color: var(--accent);
+    }
+    ul {
+      padding-left: 20px;
+      margin: 8px 0 0;
+    }
+    li { margin-bottom: 8px; color: var(--text); }
+    li span.muted { color: var(--muted); }
+    pre {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: #dbeafe;
+      margin: 12px 0;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #061018;
+    }
+    .btn-secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">NOMADIK SECURITY OPERATIONS</a>
+      <nav class="nav-links">
+        <a href="/">Overview</a>
+        <a href="/audit/">Live Audit</a>
+        <a href="/storefront-audit/">Storefront Audit</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/terms.html">Terms</a>
+      </nav>
+    </header>
+
+    <span class="badge">Client Deliverable Specifications</span>
+    <h1>What You Receive Before, During &amp; After Remediation</h1>
+    <p class="lead">
+      Every Nomadik Security Operations engagement operates outside-in across your DNS, web edge, email authentication, and AI/MCP endpoints—zero endpoint agents, zero software installs, and zero planned downtime.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge amber">Rapid Containment</span>
+        <h2>4-Hour Emergency Lockdown</h2>
+        <div class="price">$1,499 <span>one-time • includes 30 days Sentinel Core</span></div>
+        <p class="muted">Designed for urgent spoofing exposure, missing browser headers, CORS misconfigurations, or unauthenticated AI/MCP endpoints.</p>
+        <ul>
+          <li><strong>0:00 – 0:45 | Baseline Snapshot:</strong> <span class="muted">Captures DMARC, SPF, DKIM, TLS/header posture, and MCP/agent endpoints before changes.</span></li>
+          <li><strong>0:45 – 2:15 | Email &amp; Spoofing Lockdown:</strong> <span class="muted">Consolidates SPF records, verifies DKIM alignment, and enforces DMARC (<code>p=quarantine</code> / <code>p=reject</code>).</span></li>
+          <li><strong>2:15 – 3:15 | Edge &amp; MCP Hardening:</strong> <span class="muted">Applies HSTS, CSP, frame/MIME headers, Bearer/OAuth auth checks, and schema-drift guards.</span></li>
+          <li><strong>3:15 – 4:00 | Verification Sign-Off:</strong> <span class="muted">Delivers before-and-after DNS/HTTP proof plus 30 days of continuous Sentinel Core drift monitoring.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge green">Diagnostic &amp; Teardown</span>
+        <h2>72-Hour Exposure &amp; AI Posture Teardown</h2>
+        <div class="price">$299 <span>one-time • 100% credited to Core or Lockdown</span></div>
+        <p class="muted">A structured 72-hour external review covering perimeter security, exposed AI manifests, and MCP protocol/schema posture with copy-paste fixes.</p>
+        <ul>
+          <li><strong>Posture Scorecard Matrix:</strong> <span class="muted">Severity-ranked table across DMARC, SPF, HSTS, CSP, CORS, and MCP endpoints.</span></li>
+          <li><strong>AI &amp; MCP Posture Audit:</strong> <span class="muted">Checks unauthenticated <code>initialize</code> handshakes, <code>WWW-Authenticate</code> headers, and tool schema drift.</span></li>
+          <li><strong>Copy-Paste Remediation Diffs:</strong> <span class="muted">Ready-to-apply DNS TXT records, Nginx/Cloudflare rules, and gateway snippets.</span></li>
+          <li><strong>Full Credit Guarantee:</strong> <span class="muted">100% of your $299 fee credits toward Sentinel Core ($99/mo) or 4-Hour Lockdown ($1,499) within 30 days.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Sample Deliverable Artifacts Included</h2>
+
+    <h3>1. Copy-Paste Web Edge &amp; Header Hardening Snippet</h3>
+    <pre>server_tokens off;
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains; preload" always;
+add_header X-Frame-Options "SAMEORIGIN" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()" always;</pre>
+
+    <h3>2. Copy-Paste MCP Gateway Auth &amp; Schema Drift Check</h3>
+    <pre># Require Bearer token on /mcp and return 401 + WWW-Authenticate metadata when missing
+location /mcp {
+    if ($http_authorization = "") {
+        add_header WWW-Authenticate 'Bearer realm="mcp", resource_metadata="/.well-known/oauth-protected-resource"' always;
+        return 401 '{"error":"unauthorized"}';
+    }
+    proxy_pass http://127.0.0.1:8080;
+}</pre>
+
+    <h3>3. Ongoing Sentinel Core ($99/Month — Cancel Anytime)</h3>
+    <p class="lead" style="margin-bottom: 12px;">
+      Tracks ongoing DNS, TLS/header, and AI/MCP schema drift after initial hardening—delivering plain-English alerts and copy-paste fixes whenever your external posture changes.
+    </p>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/audit/">Run Live Domain Audit &amp; Select Tier</a>
+      <a class="btn btn-secondary" href="/">Return to Nomadik Security Operations</a>
+    </div>
+
+    <footer>
+      <span>Nomadik Security Operations • Principal Architect: Kalen Vandenbos</span>
+      <span>Direct inquiries: <a href="mailto:outreach@nomadik.site" style="color: var(--accent); text-decoration: none;">outreach@nomadik.site</a></span>
+    </footer>
+  </div>
+</body>
+</html>
