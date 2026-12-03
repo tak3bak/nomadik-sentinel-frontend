@@ -518,19 +518,59 @@
         }
       }
 
+      const domainInputEl = document.getElementById("domain-input");
+      const targetDomainEl = document.getElementById("target-domain");
+
+      function showDomainFeedback(msg) {
+        let hint = document.getElementById("domain-input-feedback");
+        if (!hint) {
+          hint = document.createElement("p");
+          hint.id = "domain-input-feedback";
+          hint.className = "mt-2 font-mono text-xs text-rose-400";
+          document.getElementById("domain-form").insertAdjacentElement("afterend", hint);
+        }
+        hint.textContent = msg;
+      }
+
+      function clearDomainFeedback() {
+        const hint = document.getElementById("domain-input-feedback");
+        if (hint) hint.textContent = "";
+      }
+
       document.getElementById("domain-form").addEventListener("submit", function (e) {
         e.preventDefault();
-        const cleaned = document.getElementById("domain-input").value.trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
-        if (domainRegex.test(cleaned)) {
-          const u = new URL(window.location.href);
-          u.searchParams.delete("domain");
-          u.searchParams.set("target", cleaned);
-          window.history.replaceState({}, "", u.toString());
-          runLiveTelemetry(cleaned);
+        const rawVal = (domainInputEl.value || "").trim().toLowerCase();
+        const cleaned = rawVal
+          .replace(/^https?:\/\//, "")
+          .split("/")[0]
+          .split("?")[0]
+          .split("#")[0]
+          .replace(/\.+$/, "");
+
+        if (!cleaned || !domainRegex.test(cleaned)) {
+          showDomainFeedback("Enter a valid domain like example.com before running the check.");
+          domainInputEl.focus();
+          return;
         }
+
+        clearDomainFeedback();
+        targetDomainEl.textContent = cleaned + " (SCANNING...)";
+        document.getElementById("edge-sec-score").textContent = "...";
+        document.getElementById("edge-ux-score").textContent = "...";
+        document.getElementById("detected-platform").textContent = "...";
+
+        const u = new URL(window.location.href);
+        u.searchParams.delete("domain");
+        u.searchParams.set("target", cleaned);
+        window.history.replaceState({}, "", u.toString());
+        runLiveTelemetry(cleaned);
       });
 
-      if (rawDomain && domainRegex.test(rawDomain)) runLiveTelemetry(rawDomain);
+      if (rawDomain && domainRegex.test(rawDomain)) {
+        runLiveTelemetry(rawDomain);
+      } else if (rawDomain) {
+        showDomainFeedback("Invalid domain in ?target= parameter. Enter a domain above and run check.");
+      }
     })();
   </script>
 </body>
