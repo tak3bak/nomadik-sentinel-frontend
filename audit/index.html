@@ -462,7 +462,7 @@
             const rawPlatform = (postureRes.platform || "Custom / Edge").trim();
             const normalizedPlatform =
               domain === "nomadik.site" && rawPlatform.toLowerCase() === "shopify"
-                ? "Cloudflare / Edge"
+                ? "Cloudflare"
                 : rawPlatform;
             document.getElementById("detected-platform").textContent = normalizedPlatform;
             secIssues = postureRes.findings.filter(f => f.toLowerCase().includes("header") || f.toLowerCase().includes("csp"));
@@ -540,9 +540,13 @@
       document.getElementById("domain-form").addEventListener("submit", function (e) {
         e.preventDefault();
         const rawVal = (domainInputEl.value || "").trim().toLowerCase();
-        const cleaned = rawVal
-          .replace(/^https?:\/\//, "")
-          .split("/")[0]
+        const noProto = rawVal.replace(/^https?:\/\//, "");
+        if (noProto.includes("/")) {
+          showDomainFeedback("Enter a root domain only (e.g. example.com) without a /path.");
+          domainInputEl.focus();
+          return;
+        }
+        const cleaned = noProto
           .split("?")[0]
           .split("#")[0]
           .replace(/\.+$/, "");
