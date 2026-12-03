@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Passive Perimeter &amp; Storefront Diagnostic | Nomadik Security Operations</title>
+  <title>Domain &amp; Email Security Diagnostic | Nomadik Security Operations</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#05070B" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,8 +31,8 @@
     body { background-color: #05070B; color: #E2E8F0; }
     .grid-bg { background-size: 40px 40px; }
     .glass-panel { background: rgba(14, 20, 34, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.09) 0%, rgba(14, 20, 34, 0.88) 100%); border: 1px solid rgba(212, 175, 55, 0.35); }
-    .glass-panel-emergency { background: linear-gradient(180deg, rgba(244, 63, 94, 0.12) 0%, rgba(14, 20, 34, 0.9) 100%); border: 1px solid rgba(244, 63, 94, 0.45); }
+    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.10) 0%, rgba(14, 20, 34, 0.90) 100%); border: 1px solid rgba(212, 175, 55, 0.40); }
+    .glass-panel-emergency { background: linear-gradient(180deg, rgba(244, 63, 94, 0.12) 0%, rgba(14, 20, 34, 0.92) 100%); border: 1px solid rgba(244, 63, 94, 0.48); }
     @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
     .animate-pulse-dot { animation: pulse-dot 2s infinite ease-in-out; }
   </style>
@@ -42,43 +42,50 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-9 flex items-center justify-between">
       <span class="inline-flex items-center gap-2 text-emerald-400">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse-dot"></span>
-        PASSIVE TELEMETRY CONSOLE // LIVE
+        LIVE PASSIVE SECURITY CHECK // READ-ONLY
       </span>
       <span id="scan-timestamp" class="text-slate-500">UTC</span>
     </div>
   </div>
+
   <header class="border-b border-white/10 bg-obsidian-950/85 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 group">
         <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400 group-hover:border-gold-400 transition">N//</div>
         <div>
           <span class="font-bold tracking-wider text-white text-sm">NOMADIK</span>
-          <span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Perimeter Audit</span>
+          <span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Security Sentinel</span>
         </div>
       </a>
       <nav class="flex items-center gap-5 text-xs font-mono text-slate-300">
         <a href="/" class="hover:text-gold-400 transition">HOME</a>
         <a href="/storefront-audit" class="hover:text-gold-400 transition">STOREFRONT</a>
         <a href="/blog/cors-hsts-drift.html" class="hidden sm:inline hover:text-gold-400 transition">RESEARCH</a>
-        <a href="/#pricing" class="px-3 py-1.5 rounded bg-gold-500 text-obsidian-950 font-bold hover:bg-gold-400 transition">TIERS</a>
+        <a href="#choose-protection" class="px-3 py-1.5 rounded bg-gold-500 text-obsidian-950 font-bold hover:bg-gold-400 transition">PROTECT SITE</a>
       </nav>
     </div>
   </header>
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-10 space-y-6">
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+    <!-- 1. Domain Lookup & Live Score -->
     <section class="glass-panel rounded-xl p-6 sm:p-7 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// PASSIVE ATTACK-SURFACE DIAGNOSTIC</span>
-        <span class="font-mono text-[11px] text-slate-500">TARGET: <strong id="target-domain" class="text-white">AWAITING INPUT</strong></span>
+        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// LIVE WEBSITE &amp; EMAIL SPOOF CHECK</span>
+        <span class="font-mono text-[11px] text-slate-400">DOMAIN: <strong id="target-domain" class="text-white">AWAITING INPUT</strong></span>
       </div>
-      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Live Edge &amp; DNS Spoof-Resistance Audit</h1>
-      <p class="mt-2 text-sm text-slate-400">Queries edge security headers, platform stack, TTFB latency, and Cloudflare DoH authentication records (<code class="text-gold-400">DMARC</code>, <code class="text-gold-400">SPF</code>, <code class="text-gold-400">MX</code>) in real time.</p>
+      <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">See What Attackers See on Your Domain</h1>
+      <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+        Read-only check of your public website protections and email anti-spoofing records (<code class="text-gold-400">DMARC</code>, <code class="text-gold-400">SPF</code>, <code class="text-gold-400">MX</code>). Zero intrusion, zero downtime.
+      </p>
+
       <form id="domain-form" class="mt-5 flex flex-col sm:flex-row gap-3">
         <div class="relative flex-1">
           <span class="absolute inset-y-0 left-3.5 flex items-center font-mono text-slate-500 text-sm">https://</span>
           <input type="text" id="domain-input" placeholder="yourdomain.com" required autocomplete="off" spellcheck="false" class="w-full pl-20 pr-4 py-3 rounded-lg bg-obsidian-950 border border-white/15 text-white font-mono text-sm placeholder:text-slate-600 focus:outline-none focus:border-gold-500 transition" />
         </div>
-        <button type="submit" class="px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm tracking-wide transition shrink-0 cursor-pointer">RUN DIAGNOSTIC</button>
+        <button type="submit" class="px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm tracking-wide transition shrink-0 cursor-pointer">RUN LIVE CHECK</button>
       </form>
+
       <div class="mt-6 grid grid-cols-3 gap-3 sm:gap-4 font-mono">
         <div class="p-4 rounded-lg bg-obsidian-950 border border-white/10 text-center">
           <div id="edge-sec-score" class="text-xl sm:text-2xl font-bold text-gold-400">--/100</div>
@@ -86,75 +93,145 @@
         </div>
         <div class="p-4 rounded-lg bg-obsidian-950 border border-white/10 text-center">
           <div id="edge-ux-score" class="text-xl sm:text-2xl font-bold text-emerald-400">--/100</div>
-          <div class="text-[11px] text-slate-400 mt-1">UX &amp; SPEED</div>
+          <div class="text-[11px] text-slate-400 mt-1">SPEED &amp; UX</div>
         </div>
         <div class="p-4 rounded-lg bg-obsidian-950 border border-white/10 text-center">
           <div id="detected-platform" class="text-base sm:text-xl font-bold text-white truncate">--</div>
-          <div class="text-[11px] text-slate-400 mt-1">EDGE STACK</div>
+          <div class="text-[11px] text-slate-400 mt-1">PLATFORM</div>
         </div>
       </div>
     </section>
+
+    <!-- 2. Plain-English Executive Summary (Auto-populates after scan) -->
+    <section id="plain-summary-section" class="hidden glass-panel rounded-xl p-6 sm:p-7 border border-gold-500/30">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// WHAT THIS MEANS IN PLAIN ENGLISH</span>
+        <span id="summary-status-badge" class="font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-amber-500/15 text-amber-300 border border-amber-500/35">REVIEWING</span>
+      </div>
+      <h2 id="summary-headline" class="mt-2 text-lg sm:text-xl font-bold text-white">Analyzing your live results...</h2>
+      <ul id="summary-bullets" class="mt-4 space-y-2.5 text-sm text-slate-200 leading-relaxed"></ul>
+      <div class="mt-5 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p id="summary-recommendation" class="text-xs sm:text-sm text-slate-300"></p>
+        <a href="#choose-protection" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-gold-500/15 hover:bg-gold-500/25 text-gold-400 border border-gold-500/40 font-mono text-xs font-bold shrink-0 transition">See Recommended Fix &darr;</a>
+      </div>
+    </section>
+
+    <!-- 3. Detailed Technical Evidence -->
     <section class="glass-panel rounded-xl p-6 sm:p-7 divide-y divide-white/10">
       <div class="pb-4 flex items-center justify-between">
-        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// LIVE TELEMETRY BREAKDOWN</span>
-        <span class="font-mono text-[11px] text-slate-500">EDGE + DoH 1.1.1.1</span>
+        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// TECHNICAL EVIDENCE</span>
+        <span class="font-mono text-[11px] text-slate-500">LIVE EDGE + DNS 1.1.1.1</span>
       </div>
       <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="font-mono text-xs sm:text-sm font-bold text-white">Edge Security Headers (HSTS / CSP / XFO)</div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Website Security Headers (HSTS / CSP / Clickjacking)</div>
           <div id="edge-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Enter a domain above to inspect HTTP response hardening.</div>
         </div>
         <span id="edge-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PENDING</span>
       </div>
       <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="font-mono text-xs sm:text-sm font-bold text-white">Storefront UX &amp; TTFB Latency</div>
-          <div id="ux-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting live HTTP handshake timing and metadata check.</div>
-        </div>
-        <span id="ux-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PENDING</span>
-      </div>
-      <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div class="font-mono text-xs sm:text-sm font-bold text-white">DMARC Spoof-Protection Policy (_dmarc)</div>
-          <div id="dmarc-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting DoH TXT lookup for _dmarc subdomain.</div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Email Anti-Spoofing Policy (DMARC)</div>
+          <div id="dmarc-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting live lookup for _dmarc policy record.</div>
         </div>
         <span id="dmarc-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PENDING</span>
       </div>
       <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="font-mono text-xs sm:text-sm font-bold text-white">SPF Authorized Sender Policy (v=spf1)</div>
-          <div id="spf-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting root TXT record inspection.</div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Authorized Mail Senders (SPF)</div>
+          <div id="spf-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting root domain SPF record check.</div>
         </div>
         <span id="spf-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PENDING</span>
       </div>
+      <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Site Speed &amp; Mobile Readiness</div>
+          <div id="ux-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting live response timing and metadata check.</div>
+        </div>
+        <span id="ux-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PENDING</span>
+      </div>
       <div class="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div class="font-mono text-xs sm:text-sm font-bold text-white">Mail Exchange Routing (MX)</div>
-          <div id="mx-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting MX infrastructure query.</div>
+          <div class="font-mono text-xs sm:text-sm font-bold text-white">Mail Server Routing (MX)</div>
+          <div id="mx-detail" class="font-mono text-xs text-slate-400 mt-1 break-words">Awaiting mail routing query.</div>
         </div>
         <span id="mx-badge" class="self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-white/5 text-slate-400 border border-white/10 shrink-0">PENDING</span>
       </div>
     </section>
-    <section id="offer-card" class="glass-panel-gold rounded-xl p-6 sm:p-8 shadow-2xl">
-      <div id="offer-kicker" class="font-mono text-xs text-gold-400 uppercase tracking-widest">CONTINUOUS PROTECTION &amp; PATCH PLAYBOOK</div>
-      <h2 id="offer-title" class="mt-2 text-2xl font-bold text-white">Sentinel Core — Continuous Perimeter Monitoring &amp; Fix</h2>
-      <div class="mt-4 flex items-baseline gap-2 font-mono">
-        <span id="offer-price" class="text-3xl sm:text-4xl font-bold text-white">$99</span>
-        <span id="offer-billing" class="text-xs sm:text-sm text-slate-300">/ month · cancel anytime</span>
+
+    <!-- 4. Easy 3-Step Onboarding Reassurance -->
+    <section class="glass-panel rounded-xl p-6 sm:p-7">
+      <div class="font-mono text-xs text-gold-400 uppercase tracking-widest mb-4">// HOW NOMADIK SECURES YOUR DOMAIN (ZERO DOWNTIME)</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="p-4 rounded-lg bg-obsidian-950/90 border border-white/10">
+          <div class="font-mono text-xs text-gold-400 font-bold">STEP 01 · 60 SECONDS</div>
+          <div class="mt-1 font-semibold text-white text-sm">Activate &amp; Link Domain</div>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Complete Stripe checkout—your domain attaches automatically. No agents to install and no website downtime.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-obsidian-950/90 border border-white/10">
+          <div class="font-mono text-xs text-gold-400 font-bold">STEP 02 · EXACT FIXES</div>
+          <div class="mt-1 font-semibold text-white text-sm">Close Every Exposed Gap</div>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Get tailored DMARC/SPF and edge-header fixes matched to your stack, with direct architect verification.</p>
+        </div>
+        <div class="p-4 rounded-lg bg-obsidian-950/90 border border-white/10">
+          <div class="font-mono text-xs text-gold-400 font-bold">STEP 03 · 24/7 SENTINEL</div>
+          <div class="mt-1 font-semibold text-white text-sm">Always-On Watch</div>
+          <p class="mt-1.5 text-xs text-slate-400 leading-relaxed">Continuous monitoring catches header drift, DNS changes, or spoofing attempts before customers are affected.</p>
+        </div>
       </div>
-      <ul id="offer-list" class="mt-5 space-y-2.5 text-xs sm:text-sm font-mono text-slate-200">
-        <li><span class="text-gold-400 mr-2">&#10003;</span>Exact edge security header rules (HSTS, CSP, Frame-Options) for Cloudflare/Shopify</li>
-        <li><span class="text-gold-400 mr-2">&#10003;</span>Copy-paste DNS records (DMARC, SPF, DKIM) tailored to your mail provider</li>
-        <li><span class="text-gold-400 mr-2">&#10003;</span>24/7 automated perimeter drift, header regression &amp; spoofing alerts</li>
-        <li><span class="text-gold-400 mr-2">&#10003;</span>Direct Principal Security Architect verification after deployment</li>
-      </ul>
-      <a href="https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b" id="checkout-cta" class="mt-7 block w-full py-3.5 px-6 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-gold-500/20">Activate Automated Protection &amp; Get Fix &rarr;</a>
-      <div class="mt-3 text-center font-mono text-[11px] text-slate-400">Stripe Encrypted Checkout (Card &amp; Google Pay) &middot; Automated API Key Provisioning &middot; Zero Lock-In</div>
+    </section>
+
+    <!-- 5. Clear Two-Option Choice & Checkout -->
+    <section id="choose-protection" class="space-y-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" id="select-core-btn" class="text-left p-4 rounded-xl border border-gold-500/50 bg-gold-500/10 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-bold text-gold-400 uppercase tracking-wider">MOST POPULAR</span>
+            <span id="core-rec-pill" class="font-mono text-[10px] px-2 py-0.5 rounded bg-gold-500 text-obsidian-950 font-bold">RECOMMENDED</span>
+          </div>
+          <div class="mt-1.5 font-bold text-white text-base">Sentinel Core Monitoring</div>
+          <div class="mt-1 font-mono text-xs text-slate-300"><strong class="text-white text-sm">$99/mo</strong> · Fix gaps + 24/7 watch · Cancel anytime</div>
+        </button>
+
+        <button type="button" id="select-emergency-btn" class="text-left p-4 rounded-xl border border-white/15 bg-obsidian-900/80 hover:border-rose-400/50 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-[11px] font-bold text-rose-400 uppercase tracking-wider">URGENT CONTAINMENT</span>
+            <span id="emergency-rec-pill" class="hidden font-mono text-[10px] px-2 py-0.5 rounded bg-rose-500 text-white font-bold">RECOMMENDED</span>
+          </div>
+          <div class="mt-1.5 font-bold text-white text-base">4-Hour Emergency Lockdown</div>
+          <div class="mt-1 font-mono text-xs text-slate-300"><strong class="text-white text-sm">$1,499</strong> one-time · Rapid hands-on fix + 30d watch</div>
+        </button>
+      </div>
+
+      <div id="offer-card" class="glass-panel-gold rounded-xl p-6 sm:p-8 shadow-2xl">
+        <div id="offer-kicker" class="font-mono text-xs text-gold-400 uppercase tracking-widest">CONTINUOUS PROTECTION &amp; PATCH PLAYBOOK</div>
+        <h2 id="offer-title" class="mt-2 text-2xl font-bold text-white">Sentinel Core — Continuous Perimeter Monitoring &amp; Fix</h2>
+        <div class="mt-3 flex items-baseline gap-2 font-mono">
+          <span id="offer-price" class="text-3xl sm:text-4xl font-bold text-white">$99</span>
+          <span id="offer-billing" class="text-xs sm:text-sm text-slate-300">/ month · cancel anytime · no long-term contract</span>
+        </div>
+        <ul id="offer-list" class="mt-5 space-y-2.5 text-xs sm:text-sm text-slate-200">
+          <li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>Exact website security header fixes (HSTS, CSP, Frame-Options) tailored to your stack</li>
+          <li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>Copy-paste email anti-spoofing records (DMARC, SPF, DKIM) for Google Workspace / Microsoft 365</li>
+          <li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>24/7 automated drift, header regression, and domain spoofing alerts</li>
+          <li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>Live post-fix verification directly by Kalen Vandenbos (Principal Security Architect)</li>
+        </ul>
+
+        <div class="mt-7 space-y-3">
+          <a href="https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b" id="checkout-cta" class="block w-full py-3.5 px-6 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-gold-500/20">Activate Sentinel Core Protection ($99/mo) &rarr;</a>
+          <a href="mailto:kalen@nomadik.site?subject=Quick%20question%20about%20Nomadik%20Security%20Sentinel" id="question-cta" class="block w-full py-3 px-6 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-mono text-xs text-center transition">Have a quick question first? Ask Kalen directly (2-min plain-English reply) &rarr;</a>
+        </div>
+
+        <div id="cta-domain-hint" class="mt-3 text-center font-mono text-[11px] text-slate-400">
+          Stripe Encrypted Checkout (Card, Link, Klarna &amp; Amazon Pay) &middot; Automated Onboarding &middot; Zero Lock-In
+        </div>
+      </div>
     </section>
   </main>
+
   <footer class="border-t border-white/10 bg-obsidian-950 py-8 text-xs font-mono text-slate-500">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span class="text-slate-300 font-semibold">NOMADIK SECURITY OPERATIONS</span>
+      <span class="text-slate-300 font-semibold">NOMADIK SECURITY OPERATIONS · DENVER, CO</span>
       <div class="flex items-center gap-5">
         <a href="/" class="hover:text-gold-400 transition">Full Service Catalog</a>
         <a href="/storefront-audit" class="hover:text-gold-400 transition">Storefront Audit</a>
@@ -163,67 +240,239 @@
       </div>
     </div>
   </footer>
+
   <script>
     (function () {
-      const STRIPE_LINKS = { core: "https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b", emergency_1499: "https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f" };
+      const STRIPE_LINKS = {
+        core: "https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b",
+        emergency_1499: "https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f"
+      };
       const BADGE = {
         ok: "self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/35 shrink-0",
         warn: "self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-amber-500/15 text-amber-400 border border-amber-500/35 shrink-0",
         crit: "self-start sm:self-center font-mono text-[11px] font-bold px-2.5 py-1 rounded bg-rose-500/15 text-rose-400 border border-rose-500/35 shrink-0"
       };
+
       const params = new URLSearchParams(window.location.search);
       const rawDomain = (params.get("domain") || params.get("target") || "").trim().toLowerCase();
-      const tier = (params.get("tier") || "core").trim().toLowerCase();
+      const initialTier = (params.get("tier") || "core").trim().toLowerCase() === "emergency_1499" ? "emergency_1499" : "core";
       const domainRegex = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+
+      let activeTier = initialTier;
+      let currentDomain = "";
+      let latestScoreText = "";
+
       document.getElementById("scan-timestamp").textContent = new Date().toISOString().slice(0, 16) + " UTC";
 
       const offerCard = document.getElementById("offer-card");
+      const offerKicker = document.getElementById("offer-kicker");
+      const offerTitle = document.getElementById("offer-title");
+      const offerPrice = document.getElementById("offer-price");
+      const offerBilling = document.getElementById("offer-billing");
+      const offerList = document.getElementById("offer-list");
       const ctaBtn = document.getElementById("checkout-cta");
-      if (tier === "emergency_1499") {
-        offerCard.className = "glass-panel-emergency rounded-xl p-6 sm:p-8 shadow-2xl";
-        const kicker = document.getElementById("offer-kicker");
-        kicker.className = "font-mono text-xs text-rose-400 uppercase tracking-widest";
-        kicker.textContent = "PRIORITY CONTAINMENT // 4-HOUR SLA";
-        document.getElementById("offer-title").textContent = "4-Hour Rapid Emergency Response & Remediation";
-        document.getElementById("offer-price").textContent = "$1,499";
-        document.getElementById("offer-billing").textContent = "one-time rapid containment retainer";
-        document.getElementById("offer-list").innerHTML = '<li><span class="text-rose-400 mr-2">&#10003;</span>Immediate isolation &amp; closure of exposed perimeter endpoints</li><li><span class="text-rose-400 mr-2">&#10003;</span>Full credential, CORS, and edge header hardening within 4 hours</li><li><span class="text-rose-400 mr-2">&#10003;</span>30 days of Nomadik Security Sentinel active-defense monitoring included</li><li><span class="text-rose-400 mr-2">&#10003;</span>Executive remediation verification report for stakeholders &amp; cyber insurers</li>';
-        ctaBtn.className = "mt-7 block w-full py-3.5 px-6 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-mono font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-rose-500/20";
-        ctaBtn.textContent = "Initiate 4-Hour Emergency Containment ($1,499) \u2192";
-        ctaBtn.href = STRIPE_LINKS.emergency_1499;
-      } else { ctaBtn.href = STRIPE_LINKS.core; }
+      const questionBtn = document.getElementById("question-cta");
+      const ctaDomainHint = document.getElementById("cta-domain-hint");
+      const selectCoreBtn = document.getElementById("select-core-btn");
+      const selectEmergencyBtn = document.getElementById("select-emergency-btn");
+      const coreRecPill = document.getElementById("core-rec-pill");
+      const emergencyRecPill = document.getElementById("emergency-rec-pill");
+
+      function updateActionLinks() {
+        const base = activeTier === "emergency_1499" ? STRIPE_LINKS.emergency_1499 : STRIPE_LINKS.core;
+        ctaBtn.href = currentDomain ? base + "?client_reference_id=" + encodeURIComponent(currentDomain) : base;
+
+        if (currentDomain) {
+          const subject = "Question about security report for " + currentDomain;
+          const body = "Hi Kalen,\n\nI just reviewed the live security check for " + currentDomain +
+            (latestScoreText ? " (" + latestScoreText + ")" : "") +
+            " and wanted to ask a quick question before activating Sentinel:\n\n";
+          questionBtn.href = "mailto:kalen@nomadik.site?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          questionBtn.textContent = "Questions about " + currentDomain + "? Ask Kalen directly (2-min reply) \u2192";
+          ctaDomainHint.textContent = "Attaches " + currentDomain + " automatically at Stripe Checkout \u00B7 Card, Link, Klarna & Amazon Pay \u00B7 Zero Lock-In";
+        }
+      }
+
+      function renderTier(tierName) {
+        activeTier = tierName === "emergency_1499" ? "emergency_1499" : "core";
+        if (activeTier === "emergency_1499") {
+          selectEmergencyBtn.className = "text-left p-4 rounded-xl border border-rose-500/60 bg-rose-500/10 transition cursor-pointer";
+          selectCoreBtn.className = "text-left p-4 rounded-xl border border-white/15 bg-obsidian-900/80 hover:border-gold-400/50 transition cursor-pointer";
+          offerCard.className = "glass-panel-emergency rounded-xl p-6 sm:p-8 shadow-2xl";
+          offerKicker.className = "font-mono text-xs text-rose-400 uppercase tracking-widest";
+          offerKicker.textContent = "PRIORITY CONTAINMENT // 4-HOUR SLA";
+          offerTitle.textContent = "4-Hour Rapid Emergency Response & Remediation";
+          offerPrice.textContent = "$1,499";
+          offerBilling.textContent = "one-time rapid containment retainer";
+          offerList.innerHTML =
+            '<li><span class="text-rose-400 mr-2 font-mono">&#10003;</span>Immediate isolation &amp; closure of exposed perimeter endpoints</li>' +
+            '<li><span class="text-rose-400 mr-2 font-mono">&#10003;</span>Full email anti-spoofing, CORS, and edge header hardening within 4 hours</li>' +
+            '<li><span class="text-rose-400 mr-2 font-mono">&#10003;</span>30 days of Nomadik Security Sentinel active monitoring included</li>' +
+            '<li><span class="text-rose-400 mr-2 font-mono">&#10003;</span>Plain-English remediation verification report for leadership &amp; cyber insurers</li>';
+          ctaBtn.className = "block w-full py-3.5 px-6 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-mono font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-rose-500/20";
+          ctaBtn.textContent = "Initiate 4-Hour Emergency Containment ($1,499) \u2192";
+        } else {
+          selectCoreBtn.className = "text-left p-4 rounded-xl border border-gold-500/60 bg-gold-500/10 transition cursor-pointer";
+          selectEmergencyBtn.className = "text-left p-4 rounded-xl border border-white/15 bg-obsidian-900/80 hover:border-rose-400/50 transition cursor-pointer";
+          offerCard.className = "glass-panel-gold rounded-xl p-6 sm:p-8 shadow-2xl";
+          offerKicker.className = "font-mono text-xs text-gold-400 uppercase tracking-widest";
+          offerKicker.textContent = "CONTINUOUS PROTECTION & PATCH PLAYBOOK";
+          offerTitle.textContent = "Sentinel Core \u2014 Continuous Perimeter Monitoring & Fix";
+          offerPrice.textContent = "$99";
+          offerBilling.textContent = "/ month \u00B7 cancel anytime \u00B7 no long-term contract";
+          offerList.innerHTML =
+            '<li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>Exact website security header fixes (HSTS, CSP, Frame-Options) tailored to your stack</li>' +
+            '<li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>Copy-paste email anti-spoofing records (DMARC, SPF, DKIM) for Google Workspace / Microsoft 365</li>' +
+            '<li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>24/7 automated drift, header regression, and domain spoofing alerts</li>' +
+            '<li><span class="text-gold-400 mr-2 font-mono">&#10003;</span>Live post-fix verification directly by Kalen Vandenbos (Principal Security Architect)</li>';
+          ctaBtn.className = "block w-full py-3.5 px-6 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-gold-500/20";
+          ctaBtn.textContent = "Activate Sentinel Core Protection ($99/mo) \u2192";
+        }
+        updateActionLinks();
+      }
+
+      function setRecommendedPill(recommendedTier) {
+        if (recommendedTier === "emergency_1499") {
+          coreRecPill.classList.add("hidden");
+          emergencyRecPill.classList.remove("hidden");
+        } else {
+          emergencyRecPill.classList.add("hidden");
+          coreRecPill.classList.remove("hidden");
+        }
+      }
+
+      selectCoreBtn.addEventListener("click", function () { renderTier("core"); });
+      selectEmergencyBtn.addEventListener("click", function () { renderTier("emergency_1499"); });
+
+      setRecommendedPill(initialTier);
+      renderTier(initialTier);
 
       async function queryDoH(name, type) {
-        const res = await fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type), { headers: { Accept: "application/dns-json" } });
+        const res = await fetch("https://cloudflare-dns.com/dns-query?name=" + encodeURIComponent(name) + "&type=" + encodeURIComponent(type), {
+          headers: { Accept: "application/dns-json" }
+        });
         if (!res.ok) return [];
         const data = await res.json();
         return Array.isArray(data.Answer) ? data.Answer.map(a => a.data.replace(/^"|"$/g, "")) : [];
       }
 
+      function renderPlainSummary(domain, info) {
+        const section = document.getElementById("plain-summary-section");
+        const badge = document.getElementById("summary-status-badge");
+        const headline = document.getElementById("summary-headline");
+        const bulletsEl = document.getElementById("summary-bullets");
+        const recEl = document.getElementById("summary-recommendation");
+
+        bulletsEl.innerHTML = "";
+        const items = [];
+
+        if (!info.dmarcEnforced) {
+          items.push({
+            label: "Email Impersonation Risk:",
+            text: info.hasDmarc
+              ? "Your DMARC record is set to monitor-only (p=none), so attackers can still spoof @" + domain + " in fake invoice or phishing emails to clients."
+              : "No DMARC protection is published for " + domain + ", making it easy for scammers to send spoofed emails pretending to come from your business."
+          });
+        }
+        if (!info.hasSpf) {
+          items.push({
+            label: "Sender Verification Gap:",
+            text: "No SPF sender policy was found on " + domain + ", which weakens spoofing defenses and can push legitimate business emails into spam."
+          });
+        }
+        if (!info.reachable) {
+          items.push({
+            label: "HTTPS / Availability Issue:",
+            text: "Our passive check could not complete a clean HTTPS handshake with " + domain + ", which may block customers or signal a TLS/firewall issue."
+          });
+        } else if (info.secIssueCount > 0) {
+          items.push({
+            label: "Browser Hardening Gaps (" + info.secIssueCount + "):",
+            text: "Your website is missing standard security headers (" + info.secIssues.slice(0, 3).join(", ") + "), leaving visitors more exposed to clickjacking or script injection."
+          });
+        }
+        if (items.length === 0) {
+          items.push({
+            label: "Baseline Controls Detected:",
+            text: "Core email authentication and website headers are active on " + domain + ". Continuous monitoring ensures a plugin, theme, or DNS edit never silently breaks them."
+          });
+        }
+
+        items.forEach(function (item) {
+          const li = document.createElement("li");
+          li.className = "flex items-start gap-2.5";
+          const dot = document.createElement("span");
+          dot.className = "mt-1.5 w-1.5 h-1.5 rounded-full bg-gold-400 shrink-0";
+          const wrap = document.createElement("span");
+          const strong = document.createElement("strong");
+          strong.className = "text-white";
+          strong.textContent = item.label + " ";
+          wrap.appendChild(strong);
+          wrap.appendChild(document.createTextNode(item.text));
+          li.appendChild(dot);
+          li.appendChild(wrap);
+          bulletsEl.appendChild(li);
+        });
+
+        const totalGaps = (!info.dmarcEnforced ? 1 : 0) + (!info.hasSpf ? 1 : 0) + (!info.reachable ? 2 : (info.secIssueCount > 0 ? 1 : 0));
+        if (initialTier === "emergency_1499" || !info.reachable) {
+          badge.className = BADGE.crit;
+          badge.textContent = "PRIORITY ATTENTION";
+          headline.textContent = "High-priority exposure flagged on " + domain;
+          recEl.textContent = "Recommended: 4-Hour Emergency Lockdown ($1,499) for immediate hands-on remediation, or Sentinel Core ($99/mo) for guided fixes + 24/7 watch.";
+          setRecommendedPill("emergency_1499");
+        } else if (totalGaps > 0) {
+          badge.className = BADGE.warn;
+          badge.textContent = totalGaps + " FIXABLE GAP(S)";
+          headline.textContent = domain + " has " + totalGaps + " straightforward security gap" + (totalGaps > 1 ? "s" : "") + " we can close without downtime.";
+          recEl.textContent = "Recommended: Sentinel Core ($99/mo) — closes these gaps with exact fixes for your stack and keeps 24/7 watch.";
+          setRecommendedPill("core");
+        } else {
+          badge.className = BADGE.ok;
+          badge.textContent = "SOLID BASELINE";
+          headline.textContent = domain + " passed our passive baseline checks.";
+          recEl.textContent = "Recommended: Sentinel Core ($99/mo) to catch silent DNS or header drift 24/7 before it impacts customers.";
+          setRecommendedPill("core");
+        }
+
+        section.classList.remove("hidden");
+      }
+
       async function runLiveTelemetry(domain) {
+        currentDomain = domain;
         document.getElementById("target-domain").textContent = domain;
         document.getElementById("domain-input").value = domain;
-        ctaBtn.href = (tier === "emergency_1499" ? STRIPE_LINKS.emergency_1499 : STRIPE_LINKS.core) + "?client_reference_id=" + encodeURIComponent(domain);
+        updateActionLinks();
+
         try {
           const [postureRes, dmarcAnswers, txtAnswers, mxAnswers] = await Promise.all([
             fetch("/api/posture?domain=" + encodeURIComponent(domain)).then(r => r.ok ? r.json() : null),
-            queryDoH("_dmarc." + domain, "TXT"), queryDoH(domain, "TXT"), queryDoH(domain, "MX")
+            queryDoH("_dmarc." + domain, "TXT"),
+            queryDoH(domain, "TXT"),
+            queryDoH(domain, "MX")
           ]);
+
+          let reachable = false;
+          let secIssues = [];
+
           if (postureRes && postureRes.reachable) {
+            reachable = true;
+            latestScoreText = "Security Score " + postureRes.security_score + "/100";
             document.getElementById("edge-sec-score").textContent = postureRes.security_score + "/100";
             document.getElementById("edge-ux-score").textContent = postureRes.ux_score + "/100";
             document.getElementById("detected-platform").textContent = postureRes.platform;
-            const secIssues = postureRes.findings.filter(f => f.toLowerCase().includes("header") || f.toLowerCase().includes("csp"));
+            secIssues = postureRes.findings.filter(f => f.toLowerCase().includes("header") || f.toLowerCase().includes("csp"));
             const uxIssues = postureRes.findings.filter(f => !secIssues.includes(f));
             const edgeBadge = document.getElementById("edge-badge");
             edgeBadge.className = secIssues.length === 0 ? BADGE.ok : (postureRes.security_score < 50 ? BADGE.crit : BADGE.warn);
             edgeBadge.textContent = secIssues.length === 0 ? "HARDENED (100)" : secIssues.length + " GAP(S)";
-            document.getElementById("edge-detail").textContent = secIssues.length === 0 ? "HSTS, CSP, X-Frame-Options, and X-Content-Type-Options verified." : secIssues.join(" · ");
+            document.getElementById("edge-detail").textContent = secIssues.length === 0 ? "HSTS, CSP, X-Frame-Options, and X-Content-Type-Options verified." : secIssues.join(" \u00B7 ");
             const uxBadge = document.getElementById("ux-badge");
             uxBadge.className = uxIssues.length === 0 ? BADGE.ok : BADGE.warn;
             uxBadge.textContent = uxIssues.length === 0 ? "OPTIMAL (" + postureRes.latency_sec + "s)" : uxIssues.length + " GAP(S)";
-            document.getElementById("ux-detail").textContent = "TTFB " + postureRes.latency_sec + "s · " + (uxIssues.length ? uxIssues.join(" · ") : "Viewport & SEO metadata verified.");
+            document.getElementById("ux-detail").textContent = "TTFB " + postureRes.latency_sec + "s \u00B7 " + (uxIssues.length ? uxIssues.join(" \u00B7 ") : "Viewport & SEO metadata verified.");
           } else {
+            latestScoreText = "HTTPS Unreachable";
             document.getElementById("edge-sec-score").textContent = "0/100";
             document.getElementById("edge-ux-score").textContent = "0/100";
             document.getElementById("detected-platform").textContent = "Unreachable";
@@ -232,21 +481,37 @@
             edgeBadge.textContent = "OFFLINE / TLS ERR";
             document.getElementById("edge-detail").textContent = "Could not complete HTTPS handshake with " + domain;
           }
+
           const dmarcRec = dmarcAnswers.find(r => r.toLowerCase().includes("v=dmarc1"));
+          const dmarcEnforced = Boolean(dmarcRec && !dmarcRec.toLowerCase().includes("p=none"));
           const dmarcBadge = document.getElementById("dmarc-badge");
-          dmarcBadge.className = dmarcRec && !dmarcRec.toLowerCase().includes("p=none") ? BADGE.ok : BADGE.warn;
-          dmarcBadge.textContent = !dmarcRec ? "MISSING" : (dmarcRec.toLowerCase().includes("p=none") ? "UNENFORCED" : "ENFORCED");
+          dmarcBadge.className = dmarcEnforced ? BADGE.ok : BADGE.warn;
+          dmarcBadge.textContent = !dmarcRec ? "MISSING" : (dmarcEnforced ? "ENFORCED" : "UNENFORCED");
           document.getElementById("dmarc-detail").textContent = dmarcRec || ("No _dmarc." + domain + " TXT record found.");
+
           const spfRec = txtAnswers.find(r => r.toLowerCase().includes("v=spf1"));
           const spfBadge = document.getElementById("spf-badge");
           spfBadge.className = spfRec ? BADGE.ok : BADGE.warn;
           spfBadge.textContent = spfRec ? "CONFIGURED" : "MISSING";
           document.getElementById("spf-detail").textContent = spfRec || "No v=spf1 record found on root domain.";
+
           const mxBadge = document.getElementById("mx-badge");
           mxBadge.className = mxAnswers.length ? BADGE.ok : BADGE.warn;
           mxBadge.textContent = mxAnswers.length ? mxAnswers.length + " RECORD(S)" : "NONE";
           document.getElementById("mx-detail").textContent = mxAnswers.length ? mxAnswers.join(" | ") : "No MX records published.";
-        } catch (err) { document.getElementById("dmarc-detail").textContent = "Telemetry error: " + err.message; }
+
+          renderPlainSummary(domain, {
+            reachable: reachable,
+            secIssues: secIssues,
+            secIssueCount: secIssues.length,
+            hasDmarc: Boolean(dmarcRec),
+            dmarcEnforced: dmarcEnforced,
+            hasSpf: Boolean(spfRec)
+          });
+          updateActionLinks();
+        } catch (err) {
+          document.getElementById("dmarc-detail").textContent = "Telemetry error: " + err.message;
+        }
       }
 
       document.getElementById("domain-form").addEventListener("submit", function (e) {
@@ -254,11 +519,13 @@
         const cleaned = document.getElementById("domain-input").value.trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
         if (domainRegex.test(cleaned)) {
           const u = new URL(window.location.href);
-          u.searchParams.set("domain", cleaned);
+          u.searchParams.delete("domain");
+          u.searchParams.set("target", cleaned);
           window.history.replaceState({}, "", u.toString());
           runLiveTelemetry(cleaned);
         }
       });
+
       if (rawDomain && domainRegex.test(rawDomain)) runLiveTelemetry(rawDomain);
     })();
   </script>
