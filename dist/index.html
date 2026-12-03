@@ -941,10 +941,32 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
     const pending = appendMsg("Checking ops desk...", "nmk-bot");
 
     try {
+      function getContextPageUrl() {
+        const base = window.location.origin + window.location.pathname;
+        const targetEl = document.getElementById("target-domain");
+        const inputEl = document.getElementById("domain-input");
+        const params = new URLSearchParams(window.location.search);
+        let rawDomain = (
+          (targetEl && targetEl.textContent) ||
+          (inputEl && inputEl.value) ||
+          params.get("target") ||
+          params.get("domain") ||
+          ""
+        ).trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+        if (rawDomain && rawDomain !== "awaiting input" && /^[a-z0-9.-]+\.[a-z]{2,}$/.test(rawDomain)) {
+          return base + "?target=" + encodeURIComponent(rawDomain);
+        }
+        return window.location.href;
+      }
+
       const res = await fetch(API_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, session_id: sessionId || undefined })
+        body: JSON.stringify({
+          message: text,
+          session_id: sessionId || undefined,
+          page_url: getContextPageUrl()
+        })
       });
       const data = await res.json();
       if (data.session_id) {
