@@ -827,7 +827,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       });
     });
 
-    const SHOPIFY_STORE_DOMAIN = 'shop.nomadik.site';
+    const SHOPIFY_STORE_DOMAIN = 'YOUR-STORE.myshopify.com';
     const SHOPIFY_HANDLES = {
       sentinel_core: 'sentinel-core-24-7-external-attack-surface-monitoring-dns-tls-drift-alerts-spoof-protection',
       sentinel_compliance: 'sentinel-compliance-continuous-soc-2-hipaa-cmmc-posture-gpg-signed-evidence-vaults',
@@ -844,7 +844,14 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       emergency_1499: '52181679177895',
       hipaa_1500: '52181957312679'
     };
-    const STRIPE_LINKS = { sentinel_core: 'https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b', sentinel_compliance: 'https://buy.stripe.com/00wcN4fYq2JZfNacv5d7q0c', sentinel_active: 'https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d', sentinel_enterprise: 'https://buy.stripe.com/14A4gy7rU3O3bwUbr1d7q0e', emergency_1499: 'https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f' };
+    const STRIPE_LINKS = {
+      sentinel_core:       'https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b',
+      sentinel_compliance: 'https://buy.stripe.com/00wcN4fYq2JZfNacv5d7q0c',
+      sentinel_active:     'https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d',
+      sentinel_enterprise: 'https://buy.stripe.com/14A4gy7rU3O3bwUbr1d7q0e',
+      emergency_1499:      'https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f',
+      hipaa_1500:          'https://buy.stripe.com/5kQ4gybIaacr1Wk66Hd7q0i'
+    };
     const FALLBACK_STRIPE_LINK = STRIPE_LINKS.sentinel_core;
     async function initiateCheckout(tier) {
       const scannedDomain = cleanDomain(domainInput.value || '');
