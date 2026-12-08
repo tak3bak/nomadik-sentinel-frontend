@@ -17,7 +17,7 @@ const TIER_CONFIG = {
     mode: "subscription",
     interval: "month",
     price_env: "STRIPE_PRICE_SENTINEL_COMPLIANCE",
-    fallback_link: "https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b",
+    fallback_link: "https://buy.stripe.com/00wcN4fYq2JZfNacv5d7q0c",
   },
   sentinel_active: {
     name: "Nomadik Sentinel Active Defense",
@@ -26,7 +26,16 @@ const TIER_CONFIG = {
     mode: "subscription",
     interval: "month",
     price_env: "STRIPE_PRICE_SENTINEL_ACTIVE",
-    fallback_link: "https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b",
+    fallback_link: "https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d",
+  },
+  sentinel_enterprise: {
+    name: "Nomadik Sentinel Enterprise",
+    description: "Dedicated multi-site active defense, custom Wazuh/SIEM rulesets, and priority incident SLA.",
+    amount_cents: 129900,
+    mode: "subscription",
+    interval: "month",
+    price_env: "STRIPE_PRICE_SENTINEL_ENTERPRISE",
+    fallback_link: "https://buy.stripe.com/14A4gy7rU3O3bwUbr1d7q0e",
   },
   emergency_1499: {
     name: "4-Hour Rapid Emergency Response & Containment",
@@ -96,7 +105,7 @@ export async function onRequestPost(context) {
   }
 
   const origin = new URL(request.url).origin;
-  const successUrl = `${origin}/thank-you.html?session_id={CHECKOUT_SESSION_ID}`;
+  const successUrl = `${origin}/thanks.html?session_id={CHECKOUT_SESSION_ID}`;
   const cancelUrl = `${origin}/#pricing`;
 
   const form = new URLSearchParams();
@@ -104,6 +113,8 @@ export async function onRequestPost(context) {
   form.set("success_url", successUrl);
   form.set("cancel_url", cancelUrl);
   form.set("allow_promotion_codes", "true");
+  form.set("automatic_tax[enabled]", "true");
+  form.set("billing_address_collection", "auto");
   form.set("metadata[tier]", tier);
   form.set("metadata[target_domain]", domain || "unassigned");
   form.set("metadata[platform]", "nomadik-sentinel");
@@ -122,8 +133,10 @@ export async function onRequestPost(context) {
   } else {
     form.set("line_items[0][price_data][currency]", "usd");
     form.set("line_items[0][price_data][unit_amount]", String(spec.amount_cents));
+    form.set("line_items[0][price_data][tax_behavior]", "exclusive");
     form.set("line_items[0][price_data][product_data][name]", spec.name);
     form.set("line_items[0][price_data][product_data][description]", spec.description);
+    form.set("line_items[0][price_data][product_data][tax_code]", "txcd_10000000");
     if (spec.mode === "subscription") {
       form.set("line_items[0][price_data][recurring][interval]", spec.interval);
     }
