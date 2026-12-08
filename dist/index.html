@@ -31,6 +31,8 @@
     };
   </script>
   <style>body{color:#e2e8f0;background-color:#05070b}.grid-bg{background-size:40px 40px}.glass-panel{-webkit-backdrop-filter:blur(12px);background:#0e1422b8;border:1px solid #ffffff14}.glass-panel-gold{background:linear-gradient(#d4af3714 0%,#0e1422d9 100%);border:1px solid #d4af3759}@keyframes pulse-dot{0%,to{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.85)}}.animate-pulse-dot{animation:2s ease-in-out infinite pulse-dot}</style>
+
+<style>[data-compare-before],[data-compare-after],.compare-before,.compare-after,.before-layer,.after-layer,[id*=before],[id*=after]{overflow:hidden!important}</style>
 </head>
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-400">
   <div class="border-b border-white/10 bg-obsidian-950/90 text-xs font-mono text-slate-400">
@@ -80,9 +82,17 @@
         <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
           Continuous Attack-Surface Auditing &amp; <span class="text-gold-400">Active Containment.</span>
         </h1>
-        <p class="mt-6 text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
+        <p class="mt-4 text-lg sm:text-xl text-slate-200 font-medium leading-relaxed max-w-2xl">
+          We watch your domain, email security, and website around the clock &mdash; and fix problems before scammers can use them against your business.
+        </p>
+        <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
           Built for lean organizations that cannot afford enterprise SOC bloat. Nomadik combines real-time DNS/TLS posture diagnostics, automated SIEM active response, and local-first AI triage into one unified defense layer.
         </p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#quick-audit-form" onclick="document.getElementById('domain-input').focus();" class="inline-flex items-center px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm tracking-wide transition shadow-lg shadow-gold-500/20">RUN LIVE PROBE</a>
+          <a href="#pricing" class="inline-flex items-center px-5 py-3 rounded-lg border border-white/25 hover:border-gold-400 text-white hover:text-gold-400 font-mono font-semibold text-xs sm:text-sm tracking-wide transition">DEPLOY SENTINEL &rarr;</a>
+        </div>
+        <p class="mt-3 font-mono text-xs sm:text-sm text-gold-400">Plans from $99/mo &middot; First month free</p>
       </div>
       <div class="mt-10 max-w-3xl glass-panel rounded-xl p-5 sm:p-6 shadow-2xl">
         <div class="flex items-center justify-between mb-3">
@@ -91,8 +101,7 @@
         </div>
         <form id="quick-audit-form" class="flex flex-col sm:flex-row gap-3">
           <div class="relative flex-1">
-            <span class="absolute inset-y-0 left-3.5 flex items-center font-mono text-slate-500 text-sm">https://</span>
-            <input type="text" id="domain-input" placeholder="yourdomain.com" required autocomplete="off" spellcheck="false" class="w-full pl-20 pr-4 py-3.5 rounded-lg bg-obsidian-950 border border-white/15 text-white font-mono text-sm placeholder:text-slate-600 focus:outline-none focus:border-gold-500 transition" />
+            <input type="text" id="domain-input" placeholder="yourdomain.com" required autocomplete="off" spellcheck="false" class="w-full px-4 py-3.5 rounded-lg bg-obsidian-950 border border-white/15 text-white font-mono text-sm placeholder:text-slate-600 focus:outline-none focus:border-gold-500 transition" />
           </div>
           <button type="submit" id="scan-btn" class="px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-sm tracking-wide transition shrink-0 cursor-pointer">RUN LIVE PROBE</button>
         </form>
@@ -658,8 +667,10 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
               <span class="text-3xl font-bold text-white font-mono">$99</span>
               <span class="text-xs text-slate-400 font-mono">/ month</span>
             </div>
+            <p class="mt-2 text-[11px] font-mono text-emerald-400 leading-snug">First month free &mdash; $0 due today, then billed monthly. Cancel anytime from your customer billing portal (link in every invoice email).</p>
             <p class="mt-3 text-xs text-slate-400 leading-relaxed">24/7 external attack-surface monitoring, DNS/TLS drift alerts, and spoof protection.</p>
             <ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300">
+              <li>&#10003; 1 Domain Monitored 24/7</li>
               <li>&#10003; Continuous SPF, DKIM &amp; DMARC Monitoring</li>
               <li>&#10003; Edge Header &amp; TLS Drift Alerts</li>
               <li>&#10003; Copy-Paste DNS &amp; Edge Fix Playbooks</li>
@@ -676,6 +687,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
               <span class="text-3xl font-bold text-white font-mono">$299</span>
               <span class="text-xs text-slate-400 font-mono">/ month</span>
             </div>
+            <p class="mt-2 text-[11px] font-mono text-emerald-400 leading-snug">First month free &mdash; $0 due today, then billed monthly. Cancel anytime from your customer billing portal (link in every invoice email).</p>
             <p class="mt-3 text-xs text-slate-400 leading-relaxed">Multi-domain posture auditing, signed evidence vaults, and audit-ready compliance reporting.</p>
             <ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300">
               <li>&#10003; Everything in Sentinel Core (Up to 5 Domains)</li>
@@ -695,6 +707,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
               <span class="text-3xl font-bold text-white font-mono">$499</span>
               <span class="text-xs text-slate-300 font-mono">/ month</span>
             </div>
+            <p class="mt-2 text-[11px] font-mono text-emerald-400 leading-snug">First month free &mdash; $0 due today, then billed monthly. Cancel anytime from your customer billing portal (link in every invoice email).</p>
             <p class="mt-3 text-xs text-slate-300 leading-relaxed">Full SIEM telemetry, automated firewall containment, and AI-triaged incident response.</p>
             <ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-200">
               <li>&#10003; Automated SIEM Active-Response Blocking</li>
@@ -705,21 +718,24 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
           </div>
           <button type="button" onclick="initiateCheckout('sentinel_active')" class="mt-8 w-full py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs transition cursor-pointer shadow-lg shadow-gold-500/20">DEPLOY ACTIVE DEFENSE &rarr;</button>
         </div>
-        <div class="glass-panel rounded-xl p-6 flex flex-col justify-between"><div><div class="font-mono text-xs text-slate-400">TIER 04 // ENTERPRISE</div><h3 class="mt-2 text-xl font-bold text-white">Sentinel Enterprise</h3><div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-bold text-white font-mono">$1,299</span><span class="text-xs text-slate-400 font-mono">/ month</span></div><p class="mt-3 text-xs text-slate-400 leading-relaxed">Multi-domain fleet coverage, custom detection pipelines, and priority engineering SLAs.</p><ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300"><li>&#10003; Multi-Domain &amp; Custom Pipeline Coverage</li><li>&#10003; Custom Detection Rules &amp; Architecture Review</li><li>&#10003; Priority Engineering Response SLA</li></ul></div><button type="button" onclick="initiateCheckout('sentinel_enterprise')" class="mt-8 w-full py-3 rounded-lg border border-white/20 hover:border-gold-400 text-white hover:text-gold-400 font-mono font-bold text-xs transition cursor-pointer">DEPLOY ENTERPRISE &rarr;</button></div></div><div class="mt-8 grid md:grid-cols-2 gap-6"><div class="glass-panel rounded-xl p-6 flex flex-col justify-between border-rose-500/30"><div><div class="font-mono text-xs text-rose-400">PRIORITY // 4-HOUR SLA</div><h3 class="mt-2 text-xl font-bold text-white">4-Hour Rapid Emergency Response</h3><div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-bold text-white font-mono">$1,499</span><span class="text-xs text-slate-400 font-mono">/ one-time</span></div><p class="mt-3 text-xs text-slate-400 leading-relaxed">Immediate containment, credential/CORS closure, and full perimeter hardening within 4 hours.</p><ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300"><li>&#10003; 4-Hour Rapid Isolation &amp; Hardening SLA</li><li>&#10003; Full Edge Header, DNS &amp; Endpoint Closure</li><li>&#10003; 30 Days Sentinel Active Defense Included</li><li>&#10003; Stakeholder &amp; Cyber-Insurer Sign-Off</li></ul></div><button type="button" onclick="initiateCheckout('emergency_1499')" class="mt-8 w-full py-3 rounded-lg border border-rose-500/50 text-rose-400 hover:bg-rose-500 hover:text-white font-mono font-bold text-xs transition cursor-pointer">INITIATE EMERGENCY SLA &rarr;</button></div><div class="glass-panel rounded-xl p-6 flex flex-col justify-between border-gold-500/30"><div><div class="font-mono text-xs text-gold-400">HEALTHCARE // ONE-TIME AUDIT</div><h3 class="mt-2 text-xl font-bold text-white">HIPAA Compliance Gap Analysis &amp; Security Audit</h3><div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-bold text-white font-mono">$1,500</span><span class="text-xs text-slate-400 font-mono">/ one-time</span></div><p class="mt-3 text-xs text-slate-400 leading-relaxed">Technical HIPAA Security Rule gap analysis, ePHI perimeter exposure audit, and audit-ready remediation documentation.</p><ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300"><li>&#10003; Technical HIPAA Security Rule Gap Analysis</li><li>&#10003; ePHI Perimeter, TLS &amp; Access Exposure Audit</li><li>&#10003; Audit-Ready Remediation Documentation</li></ul></div><button type="button" onclick="initiateCheckout('hipaa_1500')" class="mt-8 w-full py-3 rounded-lg border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-obsidian-950 font-mono font-bold text-xs transition cursor-pointer">BOOK HIPAA AUDIT &rarr;</button></div></div></div></section>
+        <div class="glass-panel rounded-xl p-6 flex flex-col justify-between"><div><div class="font-mono text-xs text-slate-400">TIER 04 // ENTERPRISE</div><h3 class="mt-2 text-xl font-bold text-white">Sentinel Enterprise</h3><div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-bold text-white font-mono">$1,299</span><span class="text-xs text-slate-400 font-mono">/ month</span></div><p class="mt-2 text-[11px] font-mono text-emerald-400 leading-snug">First month free &mdash; $0 due today, then billed monthly. Cancel anytime from your customer billing portal (link in every invoice email).</p><p class="mt-3 text-xs text-slate-400 leading-relaxed">Multi-domain fleet coverage, custom detection pipelines, and priority engineering SLAs.</p><ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300"><li>&#10003; Multi-Domain &amp; Custom Pipeline Coverage</li><li>&#10003; Custom Detection Rules &amp; Architecture Review</li><li>&#10003; Priority Engineering Response SLA</li></ul></div><button type="button" onclick="initiateCheckout('sentinel_enterprise')" class="mt-8 w-full py-3 rounded-lg border border-white/20 hover:border-gold-400 text-white hover:text-gold-400 font-mono font-bold text-xs transition cursor-pointer">DEPLOY ENTERPRISE &rarr;</button></div></div><div class="mt-8 grid md:grid-cols-2 gap-6"><div class="glass-panel rounded-xl p-6 flex flex-col justify-between border-rose-500/30"><div><div class="font-mono text-xs text-rose-400">PRIORITY // 4-HOUR SLA</div><h3 class="mt-2 text-xl font-bold text-white">4-Hour Rapid Emergency Response</h3><div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-bold text-white font-mono">$1,499</span><span class="text-xs text-slate-400 font-mono">/ one-time</span></div><p class="mt-3 text-xs text-slate-400 leading-relaxed">Immediate containment, credential/CORS closure, and full perimeter hardening within 4 hours.</p><ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300"><li>&#10003; 4-Hour Rapid Isolation &amp; Hardening SLA</li><li>&#10003; Full Edge Header, DNS &amp; Endpoint Closure</li><li>&#10003; 30 Days Sentinel Active Defense Included</li><li>&#10003; Stakeholder &amp; Cyber-Insurer Sign-Off</li></ul></div><button type="button" onclick="initiateCheckout('emergency_1499')" class="mt-8 w-full py-3 rounded-lg border border-rose-500/50 text-rose-400 hover:bg-rose-500 hover:text-white font-mono font-bold text-xs transition cursor-pointer">INITIATE EMERGENCY SLA &rarr;</button></div><div class="glass-panel rounded-xl p-6 flex flex-col justify-between border-gold-500/30"><div><div class="font-mono text-xs text-gold-400">HEALTHCARE // ONE-TIME AUDIT</div><h3 class="mt-2 text-xl font-bold text-white">HIPAA Compliance Gap Analysis &amp; Security Audit</h3><div class="mt-4 flex items-baseline gap-1"><span class="text-3xl font-bold text-white font-mono">$1,500</span><span class="text-xs text-slate-400 font-mono">/ one-time</span></div><p class="mt-3 text-xs text-slate-400 leading-relaxed">Technical HIPAA Security Rule gap analysis, ePHI perimeter exposure audit, and audit-ready remediation documentation.</p><ul class="mt-6 space-y-2.5 text-xs font-mono text-slate-300"><li>&#10003; Technical HIPAA Security Rule Gap Analysis</li><li>&#10003; ePHI Perimeter, TLS &amp; Access Exposure Audit</li><li>&#10003; Audit-Ready Remediation Documentation</li></ul></div><button type="button" onclick="initiateCheckout('hipaa_1500')" class="mt-8 w-full py-3 rounded-lg border border-gold-500/50 text-gold-400 hover:bg-gold-500 hover:text-obsidian-950 font-mono font-bold text-xs transition cursor-pointer">BOOK HIPAA AUDIT &rarr;</button></div></div></div></section>
   <footer class="border-t border-white/10 bg-obsidian-950 py-12 text-xs font-mono text-slate-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div><span class="text-slate-300 font-semibold">NOMADIK SECURITY OPERATIONS</span> &mdash; A Nomadic Systems Practice.</div>
-      <div class="flex items-center gap-6">
-        <a href="/audit" class="hover:text-gold-400 transition">/audit</a>
-        <a href="/status" class="hover:text-gold-400 transition">/status</a>
-        <a href="/storefront-audit" class="hover:text-gold-400 transition">/storefront-audit</a>
-        <a href="/blog/" class="hover:text-gold-400 transition">/blog</a>
-        <a href="/privacy.html" class="hover:text-gold-400 transition">Privacy</a>
-        <a href="/terms.html" class="hover:text-gold-400 transition">Terms</a>
-        <a href="/refund-policy" class="hover:text-gold-400 transition">Refunds</a>
-        <a href="/delivery-policy" class="hover:text-gold-400 transition">Delivery</a>
-        <a href="https://api.nomadik.site/docs" target="_blank" rel="noopener" class="hover:text-gold-400 transition">API</a>
-        <a href="mailto:kalen@nomadik.site" class="hover:text-gold-400 transition">kalen@nomadik.site</a>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div id="google-rating-badge-slot" class="flex justify-start min-h-[28px]"></div>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div><span class="text-slate-300 font-semibold">NOMADIK SECURITY OPERATIONS</span> &mdash; A Nomadik Systems Practice.</div>
+        <div class="flex flex-wrap items-center gap-6">
+          <a href="/audit" class="hover:text-gold-400 transition">/audit</a>
+          <a href="/status" class="hover:text-gold-400 transition">/status</a>
+          <a href="/storefront-audit" class="hover:text-gold-400 transition">/storefront-audit</a>
+          <a href="/blog/" class="hover:text-gold-400 transition">/blog</a>
+          <a href="/privacy.html" class="hover:text-gold-400 transition">Privacy</a>
+          <a href="/terms.html" class="hover:text-gold-400 transition">Terms</a>
+          <a href="/refunds" class="hover:text-gold-400 transition">Refunds</a>
+          <a href="/delivery-policy" class="hover:text-gold-400 transition">Delivery</a>
+          <a href="https://api.nomadik.site/docs" target="_blank" rel="noopener" class="hover:text-gold-400 transition">API</a>
+          <a href="mailto:kalen@nomadik.site" class="hover:text-gold-400 transition">kalen@nomadik.site</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -813,7 +829,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       });
     });
 
-    const SHOPIFY_STORE_DOMAIN = 'shop.nomadik.site';
+    const SHOPIFY_STORE_DOMAIN = 'YOUR-STORE.myshopify.com';
     const SHOPIFY_HANDLES = {
       sentinel_core: 'sentinel-core-24-7-external-attack-surface-monitoring-dns-tls-drift-alerts-spoof-protection',
       sentinel_compliance: 'sentinel-compliance-continuous-soc-2-hipaa-cmmc-posture-gpg-signed-evidence-vaults',
@@ -830,7 +846,14 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       emergency_1499: '52181679177895',
       hipaa_1500: '52181957312679'
     };
-    const STRIPE_LINKS = { sentinel_core: 'https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b', sentinel_compliance: 'https://buy.stripe.com/00wcN4fYq2JZfNacv5d7q0c', sentinel_active: 'https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d', sentinel_enterprise: 'https://buy.stripe.com/14A4gy7rU3O3bwUbr1d7q0e', emergency_1499: 'https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f' };
+    const STRIPE_LINKS = {
+      sentinel_core:       'https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b',
+      sentinel_compliance: 'https://buy.stripe.com/00wcN4fYq2JZfNacv5d7q0c',
+      sentinel_active:     'https://buy.stripe.com/aFa00i7rU84jfNaamXd7q0d',
+      sentinel_enterprise: 'https://buy.stripe.com/14A4gy7rU3O3bwUbr1d7q0e',
+      emergency_1499:      'https://buy.stripe.com/6oU00ibIa3O3bwUdz9d7q0f',
+      hipaa_1500:          'https://buy.stripe.com/5kQ4gybIaacr1Wk66Hd7q0i'
+    };
     const FALLBACK_STRIPE_LINK = STRIPE_LINKS.sentinel_core;
     async function initiateCheckout(tier) {
       const scannedDomain = cleanDomain(domainInput.value || '');
@@ -865,12 +888,12 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
   <script src="https://apis.google.com/js/platform.js?onload=renderBadge" async defer></script>
   <script>
     window.renderBadge = function() {
-      var ratingBadgeContainer = document.createElement("div");
-      document.body.appendChild(ratingBadgeContainer);
+      var ratingBadgeContainer = document.getElementById("google-rating-badge-slot");
+      if (!ratingBadgeContainer) return;
       window.gapi.load("ratingbadge", function() {
         window.gapi.ratingbadge.render(ratingBadgeContainer, {
           "merchant_id": 5847927092,
-          "position": "BOTTOM_LEFT"
+          "position": "INLINE"
         });
       });
     };

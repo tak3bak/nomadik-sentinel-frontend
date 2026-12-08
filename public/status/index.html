@@ -209,7 +209,7 @@
 
         document.getElementById("m-active-nodes").textContent = upCount + " / 4";
         document.getElementById("last-checked").textContent = "UPDATED " + new Date().toISOString().slice(11, 19) + " UTC";
-        document.getElementById("overall-title").textContent = upCount >= 3 ? "All Core Systems Operational" : "Partial Edge Degradation";
+        document.getElementById("overall-title").textContent = upCount + " of 4 subsystems operational";
       }
 
       document.getElementById("refresh-btn").addEventListener("click", runProbes);

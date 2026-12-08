@@ -95,7 +95,7 @@
           <div class="text-[11px] text-slate-400 mt-1">SPEED &amp; UX</div>
         </div>
         <div class="p-4 rounded-lg bg-obsidian-950 border border-white/10 text-center">
-          <div id="detected-platform" class="text-base sm:text-xl font-bold text-white truncate">--</div>
+          <div id="detected-platform" class="text-sm sm:text-lg font-bold text-white break-words leading-snug">--</div>
           <div class="text-[11px] text-slate-400 mt-1">PLATFORM</div>
         </div>
       </div>
@@ -218,7 +218,7 @@
 
         <div class="mt-7 space-y-3">
           <a href="https://buy.stripe.com/9B6fZg5jM84j44seDdd7q0b" id="checkout-cta" class="block w-full py-3.5 px-6 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm text-center transition shadow-lg shadow-gold-500/20">Activate Sentinel Core Protection ($99/mo) &rarr;</a>
-          <a href="mailto:kalen@nomadik.site?subject=Quick%20question%20about%20Nomadik%20Security%20Sentinel" id="question-cta" class="block w-full py-3 px-6 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-mono text-xs text-center transition">Have a quick question first? Ask Kalen directly (2-min plain-English reply) &rarr;</a>
+          <a href="mailto:kalen@nomadik.site?subject=Quick%20question%20about%20Nomadik%20Security%20Sentinel" id="question-cta" class="block w-full py-3 px-6 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 border border-white/15 font-mono text-xs text-center transition">Have a quick question first? Ask Kalen directly &rarr;</a>
         </div>
 
         <div id="cta-domain-hint" class="mt-3 text-center font-mono text-[11px] text-slate-400">
@@ -287,7 +287,7 @@
             (latestScoreText ? " (" + latestScoreText + ")" : "") +
             " and wanted to ask a quick question before activating Sentinel:\n\n";
           questionBtn.href = "mailto:kalen@nomadik.site?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-          questionBtn.textContent = "Questions about " + currentDomain + "? Ask Kalen directly (2-min reply) \u2192";
+          questionBtn.textContent = "Questions about " + currentDomain + "? Ask Kalen directly \u2192";
           ctaDomainHint.textContent = "Attaches " + currentDomain + " automatically at Stripe Checkout \u00B7 Card, Link, Klarna & Amazon Pay \u00B7 Zero Lock-In";
         }
       }
@@ -413,7 +413,7 @@
           bulletsEl.appendChild(li);
         });
 
-        const totalGaps = (!info.dmarcEnforced ? 1 : 0) + (!info.hasSpf ? 1 : 0) + (!info.reachable ? 2 : (info.secIssueCount > 0 ? 1 : 0));
+        const totalGaps = (!info.dmarcEnforced ? 1 : 0) + (!info.hasSpf ? 1 : 0) + (!info.reachable ? 2 : (info.secIssueCount + (info.uxIssueCount || 0)));
         if (initialTier === "emergency_1499" || !info.reachable) {
           badge.className = BADGE.crit;
           badge.textContent = "PRIORITY ATTENTION";
@@ -504,10 +504,14 @@
           mxBadge.textContent = mxAnswers.length ? mxAnswers.length + " RECORD(S)" : "NONE";
           document.getElementById("mx-detail").textContent = mxAnswers.length ? mxAnswers.join(" | ") : "No MX records published.";
 
+          const uxCount = (postureRes && postureRes.reachable && Array.isArray(postureRes.findings))
+            ? postureRes.findings.filter(f => !secIssues.includes(f)).length
+            : 0;
           renderPlainSummary(domain, {
             reachable: reachable,
             secIssues: secIssues,
             secIssueCount: secIssues.length,
+            uxIssueCount: uxCount,
             hasDmarc: Boolean(dmarcRec),
             dmarcEnforced: dmarcEnforced,
             hasSpf: Boolean(spfRec)
