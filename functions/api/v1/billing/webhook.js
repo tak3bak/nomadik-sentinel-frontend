@@ -99,6 +99,26 @@ async function sendBrevoEmail(env, { to, subject, htmlContent, textContent }) {
   return await res.json();
 }
 
+async function forwardToBackend(env, rawBody, sigHeader) {
+  const backendUrl = (env.BACKEND_WEBHOOK_URL || "https://api.nomadik.site/webhook").trim();
+  if (!backendUrl) return { skipped: true };
+
+  try {
+    const res = await fetch(backendUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Stripe-Signature": sigHeader,
+      },
+      body: rawBody,
+    });
+    const text = await res.text();
+    return { ok: res.ok, status: res.status, body: text.slice(0, 300) };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
   const webhookSecret = (env.STRIPE_WEBHOOK_SECRET || "").trim();
@@ -120,8 +140,10 @@ export async function onRequestPost(context) {
     return jsonResponse({ detail: "Malformed JSON payload." }, 400);
   }
 
+  const backendResult = await forwardToBackend(env, rawBody, sigHeader);
+
   if (event.type !== "checkout.session.completed") {
-    return jsonResponse({ received: true, ignored: event.type });
+    return jsonResponse({ received: true, ignored: event.type, backend: backendResult });
   }
 
   const session = event.data?.object || {};
@@ -141,12 +163,11 @@ export async function onRequestPost(context) {
 
   const dispatchTasks = [];
 
-  // 1. Internal Ops Alert to kalen@nomadik.site
   dispatchTasks.push(
     sendBrevoEmail(env, {
       to: [{ email: opsEmail, name: "Nomadik Ops" }],
       subject: `[SENTINEL SALE] ${tier} | ${targetDomain} (${amountUsd})`,
-      textContent: `Checkout Session Completed\nSession: ${session.id}\nTier: ${tier}\nDomain: ${targetDomain}\nCustomer: ${customerEmail || "N/A"}\nAmount: ${amountUsd}\nPayment Status: ${session.payment_status}`,
+      textContent: `Checkout Session Completed\nSession: ${session.id}\nTier: ${tier}\nDomain: ${targetDomain}\nCustomer: ${customerEmail || "N/A"}\nAmount: ${amountUsd}\nPayment Status: ${session.payment_status}\nBackend Provisioning: ${JSON.stringify(backendResult)}`,
       htmlContent: `<div style="font-family:monospace;background:#05070B;color:#E2E8F0;padding:24px;border:1px solid #D4AF37;">
         <h2 style="color:#F3C64F;margin-top:0;">// NEW SENTINEL PROVISIONING ORDER</h2>
         <p><strong>Tier:</strong> ${escapeHtml(tier)}</p>
@@ -154,11 +175,11 @@ export async function onRequestPost(context) {
         <p><strong>Customer Email:</strong> ${escapeHtml(customerEmail || "N/A")}</p>
         <p><strong>Amount:</strong> ${escapeHtml(amountUsd)}</p>
         <p><strong>Session ID:</strong> ${escapeHtml(session.id)}</p>
+        <p><strong>Backend Provisioning:</strong> ${escapeHtml(JSON.stringify(backendResult))}</p>
       </div>`,
     })
   );
 
-  // 2. Customer Onboarding Confirmation via Brevo
   if (customerEmail) {
     dispatchTasks.push(
       sendBrevoEmail(env, {
@@ -178,8 +199,15 @@ export async function onRequestPost(context) {
 
   try {
     const results = await Promise.all(dispatchTasks);
-    return jsonResponse({ received: true, session_id: session.id, tier, target_domain: targetDomain, brevo: results });
+    return jsonResponse({
+      received: true,
+      session_id: session.id,
+      tier,
+      target_domain: targetDomain,
+      backend: backendResult,
+      brevo: results,
+    });
   } catch (err) {
-    return jsonResponse({ detail: `Webhook email dispatch error: ${err.message}` }, 502);
+    return jsonResponse({ detail: `Webhook email dispatch error: ${err.message}`, backend: backendResult }, 502);
   }
 }
