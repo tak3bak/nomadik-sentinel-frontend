@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Exceeding the 10-DNS-Lookup SPF Limit Silently Breaks Mail Auth | Nomadik Security Operations</title>
+  <meta name="description" content="Explain why stacking SaaS marketing tools pushes SPF past 10 DNS lookups into permerror, causing receivers to ignore SPF enforcement." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121417'/%3E%3Cpath d='M50 14V86M50 38L26 14M50 38L74 14M50 38L72 56L50 74M50 64L74 86' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='miter' fill='none'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --obsidian: #121417;
+      --basalt: #1B1F26;
+      --basalt-deep: #16191F;
+      --cream: #F5F0E6;
+      --muted: #8E96A4;
+      --bronze: #C8A96E;
+      --border: #2A303C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--obsidian);
+      color: var(--cream);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.72;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    a { color: var(--bronze); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: var(--cream);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--bronze);
+      border-radius: 5px;
+      background: var(--basalt);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+    }
+    .brand-sub {
+      font-family: monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--bronze);
+      text-transform: uppercase;
+    }
+    .meta {
+      font-family: monospace;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      color: var(--cream);
+      font-size: 2rem;
+      line-height: 1.22;
+      margin: 0 0 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    p {
+      color: #D9D3C7;
+      margin-bottom: 1.25rem;
+      font-size: 1.02rem;
+    }
+    .cta {
+      position: relative;
+      background: var(--basalt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.65rem;
+      margin-top: 2.5rem;
+    }
+    .cta::before, .cta::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--bronze);
+      border-style: solid;
+    }
+    .cta::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .cta::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+    .btn {
+      display: inline-block;
+      background: var(--bronze);
+      color: var(--obsidian);
+      font-weight: 700;
+      padding: 0.78rem 1.35rem;
+      border-radius: 6px;
+      margin-top: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="brand-bar">
+    <a class="brand-id" href="https://nomadik.site">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 14V86M50 38L26 14M50 38L74 14M50 38L72 56L50 74M50 64L74 86" stroke="#F5F0E6" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+      </span>
+      <span>
+        <div class="brand-title">NOMADIK</div>
+        <div class="brand-sub">Security Operations // ᛉ × ᚱ</div>
+      </span>
+    </a>
+    <a class="meta" style="margin:0;color:var(--bronze);" href="https://nomadik.site/#packages">ALL 6 PACKAGES &rarr;</a>
+  </header>
+  <div class="meta"><a href="https://nomadik.site/blog/">&larr; Technical Briefs</a> &bull; 2026-12-11</div>
+  <h1>How Exceeding the 10-DNS-Lookup SPF Limit Silently Breaks Mail Auth</h1>
+      <p>Explain why stacking SaaS marketing tools pushes SPF past 10 DNS lookups into permerror, causing receivers to ignore SPF enforcement.</p>
+      <p>Traditional IT providers focus on internal ticket queues while external DNS records, TLS chains, and AI/API gateways drift silently in production.</p>
+      <p>Nomadik Security Sentinel verifies your exact external perimeter without internal credentials or agents—delivering reproducible curl/DNS proof, HIPAA/SOC 2 posture governance, and automated edge defense at https://nomadik.site/audit.</p>
+  <div class="cta">
+    <div class="meta" style="color:var(--bronze);margin-bottom:0.35rem;">AUTONOMOUS PERIMETER VERIFICATION</div>
+    <strong style="color:var(--cream);font-size:1.12rem;">Run a Live DNS, TLS &amp; Header Audit — or Deploy Sentinel Active Defense</strong>
+    <p style="margin:0.55rem 0 0;font-size:0.95rem;color:var(--muted);">Zero internal credentials required. Verify external posture in seconds or start Sentinel Core ($99/mo), Compliance ($299/mo), or Active Defense ($499/mo) with your first month free.</p>
+    <a class="btn" href="https://nomadik.site/audit">Audit Your Perimeter &rarr;</a>
+  </div>
+</body>
+</html>
