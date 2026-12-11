@@ -1,83 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
   <channel>
     <title>Nomadik Security Operations</title>
     <link>https://nomadik.site/</link>
-    <description>Nomadik Security Sentinel active defense tiers, perimeter audits, storefront architecture, and emergency lockdown packages.</description>
-
+    <description>Autonomous Perimeter Defense, HIPAA/SOC 2 Compliance, and Rapid Incident Response</description>
     <item>
-      <g:id>nomadik-perimeter-storefront-audit</g:id>
-      <g:title>Nomadik Security Sentinel — Perimeter &amp; Storefront Audit</g:title>
-      <g:description>Live DNS-over-HTTPS, SPF/DKIM/DMARC, TLS cipher, and CSP header diagnostics alongside storefront UX and checkout exposure scoring with a prioritized remediation blueprint.</g:description>
-      <g:link>https://nomadik.site/audit</g:link>
-      <g:image_link>https://nomadik.site/og-image.png</g:image_link>
-      <g:price>0.00 USD</g:price>
+      <g:id>sentinel-tier-01</g:id>
+      <g:title>Nomadik Security Sentinel - Tier 01: Sentinel Core</g:title>
+      <g:description>24/7 external attack-surface monitoring, continuous SPF/DKIM/DMARC & TLS header drift alerts, and copy-paste edge fix playbooks (1st month free).</g:description>
+      <g:link>https://nomadik.site/#packages</g:link>
+      <g:image_link>https://nomadik.site/sentinel-core.png</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:condition>new</g:condition>
-      <g:brand>Nomadik Security Operations</g:brand>
-      <g:mpn>NOMADIK-AUDIT</g:mpn>
-      <g:identifier_exists>yes</g:identifier_exists>
-      <g:product_type>Security &amp; Monitoring &gt; Perimeter Audits</g:product_type>
-    </item>
-
-    <item>
-      <g:id>nomadik-sentinel-core-defense</g:id>
-      <g:title>Nomadik Security Sentinel — Sentinel Core Defense</g:title>
-      <g:description>Continuous automated active-defense monitoring, 24/7 SIEM and perimeter alerts, continuous DNS/TLS and domain drift checks, compliance telemetry, and direct engineering support.</g:description>
-      <g:link>https://nomadik.site/#tiers</g:link>
-      <g:image_link>https://nomadik.site/og-image.png</g:image_link>
       <g:price>99.00 USD</g:price>
-      <g:availability>in_stock</g:availability>
-      <g:condition>new</g:condition>
       <g:brand>Nomadik Security Operations</g:brand>
-      <g:mpn>SENTINEL-CORE</g:mpn>
-      <g:identifier_exists>yes</g:identifier_exists>
-      <g:product_type>Security &amp; Monitoring &gt; Active Defense</g:product_type>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software > Computer Software > Antivirus & Security Software</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
     </item>
-
     <item>
-      <g:id>nomadik-storefront-rebuild-shield</g:id>
-      <g:title>Nomadik Security Sentinel — Storefront Rebuild + Emergency Shield</g:title>
-      <g:description>Turnkey bespoke storefront architecture and speed tuning paired with hardened CSP, HSTS, and DMARC edge security configuration plus 30 days of Sentinel Core monitoring.</g:description>
-      <g:link>https://nomadik.site/#tiers</g:link>
-      <g:image_link>https://nomadik.site/og-image.png</g:image_link>
+      <g:id>sentinel-tier-02</g:id>
+      <g:title>Nomadik Security Sentinel - Tier 02: Sentinel Compliance (HIPAA & SOC 2)</g:title>
+      <g:description>Continuous HIPAA, SOC 2 & CMMC posture governance across up to 5 domains with GPG-signed evidence vaults and monthly insurer/auditor packs (1st month free).</g:description>
+      <g:link>https://nomadik.site/#packages</g:link>
+      <g:image_link>https://nomadik.site/sentinel-compliance.png</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>299.00 USD</g:price>
+      <g:brand>Nomadik Security Operations</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software > Computer Software > Antivirus & Security Software</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>sentinel-tier-03</g:id>
+      <g:title>Nomadik Security Sentinel - Tier 03: Sentinel Active Defense</g:title>
+      <g:description>Autonomous SIEM telemetry, automated firewall IP isolation, file-integrity monitoring, and AI incident triage (1st month free).</g:description>
+      <g:link>https://nomadik.site/#packages</g:link>
+      <g:image_link>https://nomadik.site/sentinel-active-defense.png</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>499.00 USD</g:price>
+      <g:brand>Nomadik Security Operations</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software > Computer Software > Antivirus & Security Software</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>sentinel-tier-04</g:id>
+      <g:title>Nomadik Security Sentinel - Tier 04: Sentinel Enterprise</g:title>
+      <g:description>Multi-domain fleet coverage, custom SIEM/MCP detection rules, architecture reviews, and priority engineering SLAs (1st month free).</g:description>
+      <g:link>https://nomadik.site/#packages</g:link>
+      <g:image_link>https://nomadik.site/sentinel-enterprise.png</g:image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>1299.00 USD</g:price>
+      <g:brand>Nomadik Security Operations</g:brand>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software > Computer Software > Antivirus & Security Software</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>sentinel-emergency-4hr</g:id>
+      <g:title>Nomadik 4-Hour Rapid Emergency Security Response</g:title>
+      <g:description>Immediate incident containment, exposed CORS/credential/MCP closure, and full perimeter lockdown within 4 hours + 30 days of Sentinel Active Defense.</g:description>
+      <g:link>https://nomadik.site/#packages</g:link>
+      <g:image_link>https://nomadik.site/sentinel-emergency.png</g:image_link>
+      <g:availability>in_stock</g:availability>
       <g:price>1499.00 USD</g:price>
-      <g:availability>in_stock</g:availability>
-      <g:condition>new</g:condition>
       <g:brand>Nomadik Security Operations</g:brand>
-      <g:mpn>SENTINEL-REBUILD-SHIELD</g:mpn>
-      <g:identifier_exists>yes</g:identifier_exists>
-      <g:product_type>Security &amp; Monitoring &gt; Storefront Architecture &amp; Hardening</g:product_type>
+      <g:condition>new</g:condition>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software > Computer Software > Antivirus & Security Software</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
     </item>
-
     <item>
-      <g:id>nomadik-sentinel-enterprise-ops</g:id>
-      <g:title>Nomadik Security Sentinel — Full Operations &amp; Telemetry</g:title>
-      <g:description>Expanded autonomous SIEM telemetry triage, continuous external attack-surface and API/DNS drift monitoring, MCP boundary governance, and priority security engineering response.</g:description>
-      <g:link>https://nomadik.site/#tiers</g:link>
-      <g:image_link>https://nomadik.site/og-image.png</g:image_link>
-      <g:price>2499.00 USD</g:price>
+      <g:id>sentinel-hipaa-audit</g:id>
+      <g:title>Nomadik HIPAA Compliance Gap Analysis & Security Audit</g:title>
+      <g:description>Fixed-scope technical HIPAA Security Rule gap analysis (45 CFR 164.312), ePHI perimeter/TLS audit, and audit-ready remediation roadmap.</g:description>
+      <g:link>https://nomadik.site/#packages</g:link>
+      <g:image_link>https://nomadik.site/sentinel-hipaa.png</g:image_link>
       <g:availability>in_stock</g:availability>
-      <g:condition>new</g:condition>
+      <g:price>1500.00 USD</g:price>
       <g:brand>Nomadik Security Operations</g:brand>
-      <g:mpn>SENTINEL-ENTERPRISE</g:mpn>
-      <g:identifier_exists>yes</g:identifier_exists>
-      <g:product_type>Security &amp; Monitoring &gt; Managed Security</g:product_type>
-    </item>
-
-    <item>
-      <g:id>nomadik-4hr-emergency-lockdown</g:id>
-      <g:title>Nomadik Security Sentinel — 4-Hour Emergency Lockdown</g:title>
-      <g:description>Immediate 4-hour rapid containment and incident dispatch for active exposure, compromised credentials or endpoints, and urgent DNS, TLS, and edge checkout lockdown.</g:description>
-      <g:link>https://nomadik.site/#tiers</g:link>
-      <g:image_link>https://nomadik.site/og-image.png</g:image_link>
-      <g:price>999.00 USD</g:price>
-      <g:availability>in_stock</g:availability>
       <g:condition>new</g:condition>
-      <g:brand>Nomadik Security Operations</g:brand>
-      <g:mpn>SENTINEL-LOCKDOWN-4H</g:mpn>
-      <g:identifier_exists>yes</g:identifier_exists>
-      <g:product_type>Security &amp; Monitoring &gt; Emergency Incident Response</g:product_type>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Software > Computer Software > Antivirus & Security Software</g:google_product_category>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:price>0.00 USD</g:price>
+      </g:shipping>
     </item>
   </channel>
 </rss>
