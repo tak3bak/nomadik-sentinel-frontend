@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nomadik Security Operations | Autonomous Perimeter Defense &amp; Auditing</title>
   <meta name="description" content="Continuous attack-surface auditing, active SIEM containment, and autonomous AI security operations for modern businesses." />
-  <meta name="theme-color" content="#06080D" />
+  <meta name="theme-color" content="#121417" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121417'/%3E%3Cpath d='M50 14V86M50 38L26 14M50 38L74 14M50 38L72 56L50 74M50 64L74 86' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='miter' fill='none'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,21 +21,27 @@
             mono: ['JetBrains Mono', 'monospace'],
           },
           colors: {
-            obsidian: { 950: '#05070B', 900: '#090D16', 850: '#0E1422', 800: '#141C2E' },
-            gold: { 400: '#F3C64F', 500: '#D4AF37', 600: '#B08D26' },
+            obsidian: { 950: '#121417', 900: '#16191F', 850: '#1B1F26', 800: '#232832' },
+            gold: { 400: '#DEC28B', 500: '#C8A96E', 600: '#A6874E' },
           },
           backgroundImage: {
-            'tactical-grid': 'linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px)',
+            'tactical-grid': 'linear-gradient(to right, rgba(200, 169, 110, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(200, 169, 110, 0.05) 1px, transparent 1px)',
           },
         },
       },
     };
   </script>
   <style>
-    body { background-color: #05070B; color: #E2E8F0; }
-    .grid-bg { background-size: 40px 40px; }
-    .glass-panel { background: rgba(14, 20, 34, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
-    .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, rgba(14, 20, 34, 0.85) 100%); border: 1px solid rgba(212, 175, 55, 0.35); }
+    body { background-color: #121417; color: #F5F0E6; }
+    .grid-bg { background-size: 48px 48px; }
+    .glass-panel { background: rgba(27, 31, 38, 0.84); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid #2A303C; }
+    .glass-panel-gold { background: linear-gradient(180deg, rgba(200, 169, 110, 0.11) 0%, rgba(27, 31, 38, 0.94) 100%); border: 1px solid rgba(200, 169, 110, 0.42); }
+    .nmk-reticle { position: fixed; width: 20px; height: 20px; pointer-events: none; z-index: 45; }
+    .nmk-reticle::before, .nmk-reticle::after { content: ""; position: absolute; background: #C8A96E; opacity: 0.75; }
+    .nmk-ret-tl { top: 10px; left: 10px; } .nmk-ret-tl::before { top: 0; left: 0; width: 12px; height: 1px; } .nmk-ret-tl::after { top: 0; left: 0; width: 1px; height: 12px; }
+    .nmk-ret-tr { top: 10px; right: 10px; } .nmk-ret-tr::before { top: 0; right: 0; width: 12px; height: 1px; } .nmk-ret-tr::after { top: 0; right: 0; width: 1px; height: 12px; }
+    .nmk-ret-bl { bottom: 10px; left: 10px; } .nmk-ret-bl::before { bottom: 0; left: 0; width: 12px; height: 1px; } .nmk-ret-bl::after { bottom: 0; left: 0; width: 1px; height: 12px; }
+    .nmk-ret-br { bottom: 10px; right: 10px; } .nmk-ret-br::before { bottom: 0; right: 0; width: 12px; height: 1px; } .nmk-ret-br::after { bottom: 0; right: 0; width: 1px; height: 12px; }
     @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
     .animate-pulse-dot { animation: pulse-dot 2s infinite ease-in-out; }
   </style>
@@ -47,6 +54,7 @@
 </style>
 </head>
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-400">
+  <div class="nmk-reticle nmk-ret-tl"></div><div class="nmk-reticle nmk-ret-tr"></div><div class="nmk-reticle nmk-ret-bl"></div><div class="nmk-reticle nmk-ret-br"></div>
   <div class="border-b border-white/10 bg-obsidian-950/90 text-xs font-mono text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
       <div class="flex items-center gap-3">
@@ -65,7 +73,11 @@
   <header class="sticky top-0 z-40 border-b border-white/10 bg-obsidian-950/85 backdrop-blur-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400 group-hover:border-gold-400 transition">N//</div>
+        <div class="w-9 h-9 rounded border border-gold-500/50 bg-obsidian-850 flex items-center justify-center group-hover:border-gold-400 transition">
+          <svg width="20" height="24" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Algiz-Raido Bindrune">
+            <path d="M50 10V120M50 44L20 14M50 44L80 14M50 44L78 68L50 92M50 82L80 114" stroke="#F5F0E6" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </div>
         <div>
           <span class="font-bold tracking-wider text-white text-sm sm:text-base">NOMADIK</span>
           <span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Security Operations</span>
@@ -75,7 +87,7 @@
         <a href="#architecture" class="hover:text-gold-400 transition">Architecture</a>
         <a href="#sandbox" class="hover:text-gold-400 transition">Live Telemetry</a>
         <a href="#auditor" class="hover:text-gold-400 transition">SMB Posture</a>
-        <a href="#pricing" class="hover:text-gold-400 transition">Deployment Tiers</a>
+        <a href="#packages" class="hover:text-gold-400 transition">Packages &amp; SLAs</a>
         <a href="/blog/" class="hover:text-gold-400 transition">Research</a>
       </nav>
       <div class="flex items-center gap-3">
@@ -100,11 +112,16 @@
         <p class="mt-4 text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
           Built for lean organizations that cannot afford enterprise SOC bloat. Nomadik combines real-time DNS/TLS posture diagnostics, automated SIEM active response, and local-first AI triage into one unified defense layer.
         </p>
+        <div class="mt-6 flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <span class="px-2.5 py-1 rounded bg-obsidian-850 border border-gold-500/35 text-gold-400">&#10003; 24/7 PERIMETER &amp; SIEM</span>
+          <span class="px-2.5 py-1 rounded bg-obsidian-850 border border-emerald-500/35 text-emerald-400">&#10003; HIPAA &amp; SOC 2 GOVERNANCE</span>
+          <span class="px-2.5 py-1 rounded bg-obsidian-850 border border-rose-500/40 text-rose-400">&#10003; 4-HR RAPID INCIDENT LOCKDOWN</span>
+        </div>
         <div class="mt-7 flex flex-wrap items-center gap-3">
           <a href="#quick-audit-form" onclick="document.getElementById('domain-input').focus();" class="inline-flex items-center px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-mono font-bold text-xs sm:text-sm tracking-wide transition shadow-lg shadow-gold-500/20">RUN LIVE PROBE</a>
-          <a href="#pricing" class="inline-flex items-center px-5 py-3 rounded-lg border border-white/25 hover:border-gold-400 text-white hover:text-gold-400 font-mono font-semibold text-xs sm:text-sm tracking-wide transition">DEPLOY SENTINEL &rarr;</a>
+          <a href="#packages" class="inline-flex items-center px-5 py-3 rounded-lg border border-white/25 hover:border-gold-400 text-white hover:text-gold-400 font-mono font-semibold text-xs sm:text-sm tracking-wide transition">COMPARE ALL 6 PACKAGES &rarr;</a>
         </div>
-        <p class="mt-3 font-mono text-xs sm:text-sm text-gold-400">Plans from $99/mo &middot; First month free</p>
+        <p class="mt-3 font-mono text-xs sm:text-sm text-gold-400">4 Managed Subscriptions ($99&ndash;$1,299/mo &middot; 1st mo free) + 2 Fixed-Scope Emergency &amp; HIPAA Audits</p>
       </div>
       <div class="mt-10 max-w-3xl glass-panel rounded-xl p-5 sm:p-6 shadow-2xl">
         <div class="flex items-center justify-between mb-3">
@@ -148,18 +165,18 @@
         </div>
       </div>
       <!-- Case 3: Interactive Live Domain Before/After Check -->
-      <div id="live-domain-showcase" style="background:#0d1117;border:1px solid #1e293b;border-radius:16px;padding:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:#d4af37;font-weight:700;letter-spacing:0.08em;">
+      <div id="live-domain-showcase" style="background:#1B1F26;border:1px solid #1e293b;border-radius:16px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;color:#C8A96E;font-weight:700;letter-spacing:0.08em;">
           <span id="live-ba-title">B2B SAAS &amp; API PERIMETER</span>
           <span id="live-ba-score" style="color:#10b981;">SEC 30 &rarr; 99/100</span>
         </div>
 
         <form onsubmit="event.preventDefault(); runNomadikShowcaseProbe();" style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-          <input id="live-ba-domain" type="text" placeholder="yourdomain.com" aria-label="Domain for live perimeter comparison" style="flex:1;min-width:170px;background:#070a10;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:7px 10px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">
-          <button id="live-ba-btn" type="submit" style="background:#d4af37;color:#070a10;font-weight:800;font-size:11px;letter-spacing:0.05em;border:none;border-radius:8px;padding:7px 12px;cursor:pointer;">RUN LIVE CHECK</button>
+          <input id="live-ba-domain" type="text" placeholder="yourdomain.com" aria-label="Domain for live perimeter comparison" style="flex:1;min-width:170px;background:#121417;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:7px 10px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">
+          <button id="live-ba-btn" type="submit" style="background:#C8A96E;color:#121417;font-weight:800;font-size:11px;letter-spacing:0.05em;border:none;border-radius:8px;padding:7px 12px;cursor:pointer;">RUN LIVE CHECK</button>
         </form>
 
-        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;min-height:245px;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;background:#070a10;user-select:none;touch-action:none;">
+        <div class="ba-wrap" style="--pos:50%;position:relative;width:100%;min-height:245px;aspect-ratio:1200/760;overflow:hidden;border-radius:12px;border:1px solid #334155;background:#121417;user-select:none;touch-action:none;">
           <!-- AFTER PANEL (Right / Base Layer) -->
           <div style="position:absolute;inset:0;padding:16px;background:radial-gradient(circle at 80% 20%,rgba(16,185,129,0.16),rgba(10,15,26,0.96) 65%);display:flex;flex-direction:column;justify-content:space-between;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;">
             <div style="display:flex;justify-content:flex-end;">
@@ -203,8 +220,8 @@
           </div>
 
           <!-- GOLD DIVIDER & HANDLE -->
-          <div style="position:absolute;top:0;bottom:0;left:var(--pos);transform:translateX(-50%);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;z-index:3;">
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
+          <div style="position:absolute;top:0;bottom:0;left:var(--pos);transform:translateX(-50%);width:3px;background:#C8A96E;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;z-index:3;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #C8A96E;color:#C8A96E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
           </div>
 
           <input type="range" min="0" max="100" value="50" aria-label="Compare before and after perimeter hardening" oninput="this.parentElement.style.setProperty('--pos', this.value + '%')" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:4;">
@@ -293,7 +310,117 @@
         }
       </script>    </div>
   </section>
-  <section id="architecture" class="py-20 border-b border-white/10 bg-obsidian-900">
+  <section id="packages" class="py-16 border-b border-white/10 bg-obsidian-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// COMPLETE SERVICE CATALOG &bull; 6 DIRECT DEPLOYMENTS</span>
+        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Six Specialized Security &amp; Compliance Packages</h2>
+        <p class="mt-2 text-sm text-slate-400 max-w-2xl">Whether you need continuous domain monitoring, HIPAA &amp; SOC 2 audit evidence, autonomous SIEM containment, or an immediate 4-hour breach lockdown, pick the exact coverage level you need.</p>
+      </div>
+      <a href="#pricing" class="font-mono text-xs text-gold-400 hover:underline shrink-0">VIEW FULL FEATURE MATRIX &darr;</a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- 01 -->
+      <div class="glass-panel rounded-xl p-5 flex flex-col justify-between hover:border-gold-500/45 transition">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[11px] mb-2">
+            <span class="text-gold-400">01 // CONTINUOUS WATCH</span>
+            <span class="text-white font-bold">$99/mo <span class="text-emerald-400 font-normal">(1st mo free)</span></span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Sentinel Core</h3>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">24/7 attack-surface &amp; DNS/SPF/DKIM/DMARC/TLS drift monitoring for 1 domain with copy-paste edge fix playbooks.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
+          <span class="text-slate-400">Best for: Single site / SMB</span>
+          <button type="button" onclick="initiateCheckout('sentinel_core')" class="text-gold-400 hover:underline font-bold cursor-pointer">ACTIVATE &rarr;</button>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="glass-panel rounded-xl p-5 flex flex-col justify-between hover:border-emerald-500/45 transition">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[11px] mb-2">
+            <span class="text-emerald-400">02 // HIPAA &amp; SOC 2</span>
+            <span class="text-white font-bold">$299/mo <span class="text-emerald-400 font-normal">(1st mo free)</span></span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Sentinel Compliance</h3>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">Continuous HIPAA, SOC 2 &amp; CMMC posture governance across up to 5 domains with GPG-signed evidence vaults &amp; insurer packs.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
+          <span class="text-slate-400">Best for: Regulated / B2B</span>
+          <button type="button" onclick="initiateCheckout('sentinel_compliance')" class="text-emerald-400 hover:underline font-bold cursor-pointer">DEPLOY &rarr;</button>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="glass-panel-gold rounded-xl p-5 flex flex-col justify-between shadow-lg">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[11px] mb-2">
+            <span class="text-gold-400">03 // AUTONOMOUS SIEM</span>
+            <span class="text-white font-bold">$499/mo <span class="text-emerald-400 font-normal">(1st mo free)</span></span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Sentinel Active Defense</h3>
+          <p class="mt-2 text-xs text-slate-200 leading-relaxed">Real-time intrusion detection, automated firewall IP isolation, file-integrity monitoring, and AI incident triage.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-gold-500/25 flex items-center justify-between font-mono text-[11px]">
+          <span class="text-gold-400">Most Deployed</span>
+          <button type="button" onclick="initiateCheckout('sentinel_active')" class="text-gold-400 hover:underline font-bold cursor-pointer">DEPLOY &rarr;</button>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="glass-panel rounded-xl p-5 flex flex-col justify-between hover:border-gold-500/45 transition">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[11px] mb-2">
+            <span class="text-slate-300">04 // FLEET &amp; CUSTOM</span>
+            <span class="text-white font-bold">$1,299/mo <span class="text-emerald-400 font-normal">(1st mo free)</span></span>
+          </div>
+          <h3 class="text-lg font-bold text-white">Sentinel Enterprise</h3>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">Multi-domain fleet coverage, custom SIEM/MCP detection rules, architecture reviews, and priority engineering SLAs.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-[11px]">
+          <span class="text-slate-400">Best for: Multi-brand / SaaS</span>
+          <button type="button" onclick="initiateCheckout('sentinel_enterprise')" class="text-gold-400 hover:underline font-bold cursor-pointer">DEPLOY &rarr;</button>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="glass-panel rounded-xl p-5 flex flex-col justify-between border-rose-500/35 hover:border-rose-500/70 transition">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[11px] mb-2">
+            <span class="text-rose-400">05 // 4-HOUR RAPID SLA</span>
+            <span class="text-white font-bold">$1,499 <span class="text-slate-400 font-normal">one-time</span></span>
+          </div>
+          <h3 class="text-lg font-bold text-white">4-Hour Emergency Response</h3>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">Immediate incident containment, exposed CORS/credential closure, full edge lockdown in 4 hours + 30 days Active Defense.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-rose-500/20 flex items-center justify-between font-mono text-[11px]">
+          <span class="text-rose-300">Urgent Breach / Exposure</span>
+          <button type="button" onclick="initiateCheckout('emergency_1499')" class="text-rose-400 hover:underline font-bold cursor-pointer">DISPATCH &rarr;</button>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="glass-panel rounded-xl p-5 flex flex-col justify-between border-gold-500/35 hover:border-gold-500/70 transition">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[11px] mb-2">
+            <span class="text-gold-400">06 // HEALTHCARE AUDIT</span>
+            <span class="text-white font-bold">$1,500 <span class="text-slate-400 font-normal">one-time</span></span>
+          </div>
+          <h3 class="text-lg font-bold text-white">HIPAA Gap Analysis &amp; Audit</h3>
+          <p class="mt-2 text-xs text-slate-300 leading-relaxed">Technical HIPAA Security Rule gap analysis, ePHI perimeter &amp; TLS audit, and audit-ready remediation documentation.</p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-gold-500/20 flex items-center justify-between font-mono text-[11px]">
+          <span class="text-slate-400">Clinics, Telehealth &amp; BAs</span>
+          <button type="button" onclick="initiateCheckout('hipaa_1500')" class="text-gold-400 hover:underline font-bold cursor-pointer">BOOK AUDIT &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="architecture" class="py-20 border-b border-white/10 bg-obsidian-900">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
         <span class="font-mono text-xs text-gold-400 uppercase tracking-widest">// UNIFIED STACK</span>
@@ -445,7 +572,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
   <!-- NOMADIK STOREFRONT BEFORE / AFTER SHOWCASE -->
   <section id="showcase" style="max-width:1200px;margin:0 auto;padding:72px 20px 36px;">
     <div style="text-align:center;margin-bottom:36px;">
-      <div style="display:inline-block;padding:6px 14px;border:1px solid rgba(212,175,55,0.4);border-radius:999px;color:#d4af37;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px;">
+      <div style="display:inline-block;padding:6px 14px;border:1px solid rgba(212,175,55,0.4);border-radius:999px;color:#C8A96E;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px;">
         Live Perimeter &amp; Storefront Transformations
       </div>
       <h2 style="font-size:clamp(26px,4vw,38px);font-weight:800;color:#f8fafc;margin:0 0 12px;">
@@ -456,8 +583,8 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
       </p>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;">
-      <div style="background:#0d1117;border:1px solid #1e293b;border-radius:16px;padding:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#d4af37;font-weight:700;letter-spacing:0.08em;">
+      <div style="background:#1B1F26;border:1px solid #1e293b;border-radius:16px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#C8A96E;font-weight:700;letter-spacing:0.08em;">
           <span>DTC APPAREL STOREFRONT</span>
           <span style="color:#10b981;">SEC 44 &rarr; 96/100</span>
         </div>
@@ -508,14 +635,14 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
   <rect x="72" y="580" width="1056" height="106" rx="10" fill="#241418"/>
   <text x="96" y="641" fill="#f8fafc" font-family="monospace" font-size="22">WARN  Collection pages bypass edge cache on query params</text>
 </svg></div>
-          <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
+          <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#C8A96E;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #C8A96E;color:#C8A96E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
           </div>
           <input type="range" min="0" max="100" value="50" aria-label="Compare before and after DTC APPAREL STOREFRONT" oninput="this.parentElement.style.setProperty('--pos', this.value + '%')" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;">
         </div>
       </div>
-      <div style="background:#0d1117;border:1px solid #1e293b;border-radius:16px;padding:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#d4af37;font-weight:700;letter-spacing:0.08em;">
+      <div style="background:#1B1F26;border:1px solid #1e293b;border-radius:16px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#C8A96E;font-weight:700;letter-spacing:0.08em;">
           <span>OUTDOOR &amp; HARDWARE RETAILER</span>
           <span style="color:#10b981;">SEC 52 &rarr; 98/100</span>
         </div>
@@ -566,14 +693,14 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
   <rect x="72" y="580" width="1056" height="106" rx="10" fill="#241418"/>
   <text x="96" y="641" fill="#f8fafc" font-family="monospace" font-size="22">WARN  Missing HSTS preload &amp; frame embedding restrictions</text>
 </svg></div>
-          <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
+          <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#C8A96E;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #C8A96E;color:#C8A96E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
           </div>
           <input type="range" min="0" max="100" value="50" aria-label="Compare before and after OUTDOOR &amp; HARDWARE RETAILER" oninput="this.parentElement.style.setProperty('--pos', this.value + '%')" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;">
         </div>
       </div>
-      <div style="background:#0d1117;border:1px solid #1e293b;border-radius:16px;padding:18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#d4af37;font-weight:700;letter-spacing:0.08em;">
+      <div style="background:#1B1F26;border:1px solid #1e293b;border-radius:16px;padding:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#C8A96E;font-weight:700;letter-spacing:0.08em;">
           <span>B2B SAAS &amp; API PERIMETER</span>
           <span style="color:#10b981;">SEC 30 &rarr; 99/100</span>
         </div>
@@ -624,8 +751,8 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
   <rect x="72" y="580" width="1056" height="106" rx="10" fill="#241418"/>
   <text x="96" y="641" fill="#f8fafc" font-family="monospace" font-size="22">WARN  DMARC p=none — executive & API domain spoofing risk</text>
 </svg></div>
-          <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#d4af37;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
-            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #d4af37;color:#d4af37;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
+          <div style="position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:#C8A96E;box-shadow:0 0 12px rgba(212,175,55,0.9);pointer-events:none;">
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:999px;background:#0a0c10;border:2px solid #C8A96E;color:#C8A96E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">&harr;</div>
           </div>
           <input type="range" min="0" max="100" value="50" aria-label="Compare before and after B2B SAAS &amp; API PERIMETER" oninput="this.parentElement.style.setProperty('--pos', this.value + '%')" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;">
         </div>
@@ -917,9 +1044,9 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
     bottom: 20px;
     right: 20px;
     z-index: 9999;
-    background: #0f172a;
-    color: #38bdf8;
-    border: 1px solid #38bdf8;
+    background: #1B1F26;
+    color: #C8A96E;
+    border: 1px solid #C8A96E;
     border-radius: 9999px;
     padding: 12px 18px;
     font-family: system-ui, -apple-system, sans-serif;
@@ -936,7 +1063,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
     z-index: 9999;
     width: 350px;
     max-width: calc(100vw - 40px);
-    background: #0b1120;
+    background: #121417;
     color: #e2e8f0;
     border: 1px solid #1e293b;
     border-radius: 14px;
@@ -945,7 +1072,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
   }
   #nomadik-chat-header {
-    background: #0f172a;
+    background: #1B1F26;
     padding: 12px 14px;
     border-bottom: 1px solid #1e293b;
     display: flex;
@@ -978,13 +1105,13 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
     align-self: flex-start;
   }
   .nmk-user {
-    background: #0284c7;
+    background: #C8A96E;
     color: #ffffff;
     align-self: flex-end;
   }
   #nomadik-wa-bar {
     padding: 8px 12px;
-    background: #0f172a;
+    background: #1B1F26;
     border-top: 1px solid #1e293b;
     text-align: center;
   }
@@ -1002,7 +1129,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
   #nomadik-chat-form {
     display: flex;
     border-top: 1px solid #1e293b;
-    background: #0f172a;
+    background: #1B1F26;
   }
   #nomadik-chat-input {
     flex: 1;
@@ -1014,7 +1141,7 @@ Referrer-Policy: strict-origin-when-cross-origin</code></pre>
     outline: none;
   }
   #nomadik-chat-send {
-    background: #0284c7;
+    background: #C8A96E;
     color: #ffffff;
     border: none;
     padding: 0 16px;
