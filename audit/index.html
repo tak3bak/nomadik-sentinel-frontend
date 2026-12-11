@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Domain &amp; Email Security Diagnostic | Nomadik Security Operations</title>
-  <meta name="theme-color" content="#05070B" />
+  <meta name="theme-color" content="#121417" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -16,18 +16,18 @@
         extend: {
           fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
           colors: {
-            obsidian: { 950: '#05070B', 900: '#090D16', 850: '#0E1422', 800: '#141C2E' },
-            gold: { 400: '#F3C64F', 500: '#D4AF37', 600: '#B08D26' }
+            obsidian: { 950: '#121417', 900: '#16191F', 850: '#1B1F26', 800: '#232832' },
+            gold: { 400: '#DEC28B', 500: '#C8A96E', 600: '#A6874E' }
           },
           backgroundImage: {
-            'tactical-grid': 'linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px)'
+            'tactical-grid': 'linear-gradient(to right, rgba(200, 169, 110, 0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(200, 169, 110, 0.05) 1px, transparent 1px)'
           }
         }
       }
     };
   </script>
   <style>
-    body { background-color: #05070B; color: #E2E8F0; }
+    body { background-color: #121417; color: #F5F0E6; }
     .grid-bg { background-size: 40px 40px; }
     .glass-panel { background: rgba(14, 20, 34, 0.78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
     .glass-panel-gold { background: linear-gradient(180deg, rgba(212, 175, 55, 0.10) 0%, rgba(14, 20, 34, 0.90) 100%); border: 1px solid rgba(212, 175, 55, 0.40); }
@@ -35,6 +35,23 @@
     @keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
     .animate-pulse-dot { animation: pulse-dot 2s infinite ease-in-out; }
   </style>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23121417'/%3E%3Cpath d='M50 14V86M50 38L26 14M50 38L74 14M50 38L72 56L50 74M50 64L74 86' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='square' stroke-linejoin='miter' fill='none'/%3E%3C/svg%3E" />
+
+<style id="nomadik-brand-tokens">
+  :root {
+    --nmk-obsidian: #121417;
+    --nmk-basalt: #1B1F26;
+    --nmk-cream: #F5F0E6;
+    --nmk-gold: #C8A96E;
+    --nmk-border: #2A303C;
+  }
+  .nmk-reticle { position: fixed; width: 20px; height: 20px; pointer-events: none; z-index: 45; }
+  .nmk-reticle::before, .nmk-reticle::after { content: ""; position: absolute; background: #C8A96E; opacity: 0.72; }
+  .nmk-ret-tl { top: 10px; left: 10px; } .nmk-ret-tl::before { top: 0; left: 0; width: 12px; height: 1px; } .nmk-ret-tl::after { top: 0; left: 0; width: 1px; height: 12px; }
+  .nmk-ret-tr { top: 10px; right: 10px; } .nmk-ret-tr::before { top: 0; right: 0; width: 12px; height: 1px; } .nmk-ret-tr::after { top: 0; right: 0; width: 1px; height: 12px; }
+  .nmk-ret-bl { bottom: 10px; left: 10px; } .nmk-ret-bl::before { bottom: 0; left: 0; width: 12px; height: 1px; } .nmk-ret-bl::after { bottom: 0; left: 0; width: 1px; height: 12px; }
+  .nmk-ret-br { bottom: 10px; right: 10px; } .nmk-ret-br::before { bottom: 0; right: 0; width: 12px; height: 1px; } .nmk-ret-br::after { bottom: 0; right: 0; width: 1px; height: 12px; }
+</style>
 </head>
 <body class="antialiased selection:bg-gold-500/30 selection:text-gold-400 bg-tactical-grid grid-bg min-h-screen flex flex-col">
   <div class="border-b border-white/10 bg-obsidian-950/95 text-xs font-mono text-slate-400">
@@ -50,7 +67,9 @@
   <header class="border-b border-white/10 bg-obsidian-950/85 backdrop-blur-md sticky top-0 z-30">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <a href="/" class="flex items-center gap-3 group">
-        <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400 group-hover:border-gold-400 transition">N//</div>
+        <div class="w-9 h-9 rounded border border-gold-500/50 bg-gold-500/10 flex items-center justify-center font-mono font-bold text-gold-400 group-hover:border-gold-400 transition">
+          <svg width="20" height="24" viewBox="0 0 100 130" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Algiz-Raido Bindrune"><path d="M50 10V120M50 44L20 14M50 44L80 14M50 44L78 68L50 92M50 82L80 114" stroke="#F5F0E6" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+        </div>
         <div>
           <span class="font-bold tracking-wider text-white text-sm">NOMADIK</span>
           <span class="block text-[10px] font-mono tracking-widest text-gold-500 uppercase">Security Sentinel</span>
@@ -588,9 +607,9 @@
     bottom: 20px;
     right: 20px;
     z-index: 9999;
-    background: #0f172a;
-    color: #38bdf8;
-    border: 1px solid #38bdf8;
+    background: #1B1F26;
+    color: #C8A96E;
+    border: 1px solid #C8A96E;
     border-radius: 9999px;
     padding: 12px 18px;
     font-family: system-ui, -apple-system, sans-serif;
@@ -607,24 +626,24 @@
     z-index: 9999;
     width: 350px;
     max-width: calc(100vw - 40px);
-    background: #0b1120;
-    color: #e2e8f0;
-    border: 1px solid #1e293b;
+    background: #121417;
+    color: #F5F0E6;
+    border: 1px solid #2A303C;
     border-radius: 14px;
     overflow: hidden;
     font-family: system-ui, -apple-system, sans-serif;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
   }
   #nomadik-chat-header {
-    background: #0f172a;
+    background: #1B1F26;
     padding: 12px 14px;
-    border-bottom: 1px solid #1e293b;
+    border-bottom: 1px solid #2A303C;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 13px;
     font-weight: 700;
-    color: #f8fafc;
+    color: #F5F0E6;
   }
   #nomadik-chat-messages {
     height: 290px;
@@ -644,19 +663,19 @@
     word-break: break-word;
   }
   .nmk-bot {
-    background: #1e293b;
+    background: #2A303C;
     color: #f1f5f9;
     align-self: flex-start;
   }
   .nmk-user {
-    background: #0284c7;
+    background: #C8A96E;
     color: #ffffff;
     align-self: flex-end;
   }
   #nomadik-wa-bar {
     padding: 8px 12px;
-    background: #0f172a;
-    border-top: 1px solid #1e293b;
+    background: #1B1F26;
+    border-top: 1px solid #2A303C;
     text-align: center;
   }
   #nomadik-wa-link {
@@ -672,20 +691,20 @@
   }
   #nomadik-chat-form {
     display: flex;
-    border-top: 1px solid #1e293b;
-    background: #0f172a;
+    border-top: 1px solid #2A303C;
+    background: #1B1F26;
   }
   #nomadik-chat-input {
     flex: 1;
     background: transparent;
     border: none;
-    color: #f8fafc;
+    color: #F5F0E6;
     padding: 11px 12px;
     font-size: 13px;
     outline: none;
   }
   #nomadik-chat-send {
-    background: #0284c7;
+    background: #C8A96E;
     color: #ffffff;
     border: none;
     padding: 0 16px;
