@@ -166,7 +166,14 @@
   </footer>
 
   <script>
-    const SHOPIFY_STORE_DOMAIN = "1ias6m-dr.myshopify.com";
+    const SHOPIFY_STORE_DOMAIN = "shop.nomadik.site";
+    const SHOPIFY_HANDLES = {
+      "NMDK-HD-001": "tactical-wordmark-heavyweight-hoodie",
+      "NMDK-TS-002": "algiz-raido-runes-operator-tee",
+      "NMDK-HD-003": "gold-shield-crest-pullover",
+      "NMDK-TS-004": "industrial-cyber-crest-heavy-tee",
+      "NMDK-CR-005": "sentinel-active-defense-crewneck"
+    };
     const CATALOG = [
       {
         sku: "NMDK-HD-001",
@@ -218,7 +225,7 @@
     const grid = document.getElementById("merch-grid");
     CATALOG.forEach((item) => {
       const checkoutUrl = item.variantId.startsWith("REPLACE_")
-        ? `https://${SHOPIFY_STORE_DOMAIN}`
+        ? `https://${SHOPIFY_STORE_DOMAIN}/products/${SHOPIFY_HANDLES[item.sku] || ""}`
         : `https://${SHOPIFY_STORE_DOMAIN}/cart/${item.variantId}:1`;
 
       const card = document.createElement("div");
