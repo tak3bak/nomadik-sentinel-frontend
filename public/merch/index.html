@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nomadik Security Operations — Field Issue Merch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-K8E8PSBC6R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-K8E8PSBC6R');
+  </script>
+  <style>
+    :root {
+      --obsidian: #121417;
+      --basalt: #1B1F26;
+      --cream: #F5F0E6;
+      --gold: #C8A96E;
+      --gold-border: rgba(200, 169, 110, 0.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--obsidian);
+      color: var(--cream);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.5;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    header {
+      border-bottom: 1px solid var(--gold-border);
+      padding: 1.25rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--cream);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .nav-links { display: flex; gap: 1.5rem; align-items: center; }
+    .nav-links a {
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--cream); }
+    main { max-width: 1200px; margin: 0 auto; padding: 3.5rem 2rem 5rem; }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 700; margin-bottom: 0.75rem; }
+    .lead { color: rgba(245, 240, 230, 0.75); max-width: 640px; margin-bottom: 3rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      position: relative;
+      background: var(--basalt);
+      border: 1px solid var(--gold-border);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .reticle {
+      position: absolute;
+      color: rgba(200, 169, 110, 0.65);
+      font-size: 0.7rem;
+      line-height: 1;
+    }
+    .r-tl { top: 8px; left: 10px; }
+    .r-tr { top: 8px; right: 10px; }
+    .r-bl { bottom: 8px; left: 10px; }
+    .r-br { bottom: 8px; right: 10px; }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--gold);
+      font-size: 0.78rem;
+      margin-bottom: 1rem;
+    }
+    .img-box {
+      background: var(--obsidian);
+      border: 1px solid rgba(200, 169, 110, 0.16);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .img-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    h2 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .sub { font-size: 0.88rem; color: rgba(245, 240, 230, 0.75); margin-bottom: 1rem; }
+    .specs { list-style: none; font-size: 0.75rem; color: rgba(245, 240, 230, 0.6); margin-bottom: 1.5rem; }
+    .specs li { margin-bottom: 0.25rem; }
+    .cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.85rem 1rem;
+      background: var(--gold);
+      color: var(--obsidian);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .cta:hover { background: var(--cream); }
+    footer {
+      border-top: 1px solid var(--gold-border);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(245, 240, 230, 0.55);
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand mono">
+      <span>[ᛉᚱ] NOMADIK // SEC-OPS</span>
+    </a>
+    <nav class="nav-links mono">
+      <a href="/">Platform</a>
+      <a href="/audit">DNS Audit</a>
+      <a href="/refund-policy">Policy</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="eyebrow mono">NOMADIK // FIELD ISSUE APPAREL &amp; GEAR</p>
+    <h1>Tactical Defense Merch</h1>
+    <p class="lead">
+      Precision-engineered heavyweight apparel and desk gear built around the Algiz-Raido bindrune and Sentinel Active Defense telemetry system. Fulfilled on demand. All sales final.
+    </p>
+    <div id="merch-grid" class="grid"></div>
+  </main>
+
+  <footer class="mono">
+    NOMADIK SECURITY OPERATIONS &bull; DENVER, CO &bull;
+    <a href="/refund-policy">ALL SALES FINAL / DEFECT POLICY</a> &bull;
+    <a href="mailto:support@nomadik.site">SUPPORT@NOMADIK.SITE</a>
+  </footer>
+
+  <script>
+    const SHOPIFY_STORE_DOMAIN = "1ias6m-dr.myshopify.com";
+    const CATALOG = [
+      {
+        sku: "NMDK-HD-001",
+        title: "Tactical Wordmark Heavyweight Hoodie",
+        subtitle: "Matte Obsidian 440gsm Fleece • Sovereign Passage Lockup",
+        price: "$78.00 USD",
+        variantId: "REPLACE_WITH_VARIANT_ID_1",
+        image: "/merch/01_tactical_wordmark_4500x5400.png",
+        specs: ["100% Heavyweight Cotton", "Brushed Bronze-Gold & Warm Cream Print", "All Sales Final"]
+      },
+      {
+        sku: "NMDK-TS-002",
+        title: "Algiz-Raido Runes Operator Tee",
+        subtitle: "Obsidian Boxy Fit • High-Contrast White Bindrune",
+        price: "$38.00 USD",
+        variantId: "REPLACE_WITH_VARIANT_ID_2",
+        image: "/merch/02_runes_only_emblem_4500x5400.png",
+        specs: ["240gsm Combed Cotton", "Oversized Center Stave Print", "All Sales Final"]
+      },
+      {
+        sku: "NMDK-HD-003",
+        title: "Gold Shield Crest Pullover",
+        subtitle: "Obsidian / Basalt • Circuit-Bordered N Crest",
+        price: "$82.00 USD",
+        variantId: "REPLACE_WITH_VARIANT_ID_3",
+        image: "/merch/03_gold_shield_crest_4500x5400.png",
+        specs: ["Double-Lined Hood", "300 DPI Archival DTG Print", "All Sales Final"]
+      },
+      {
+        sku: "NMDK-TS-004",
+        title: "Industrial Cyber Crest Heavy Tee",
+        subtitle: "Matte Obsidian • Aegis Perimeter Defense Insignia",
+        price: "$40.00 USD",
+        variantId: "REPLACE_WITH_VARIANT_ID_4",
+        image: "/merch/04_industrial_cyber_crest_4500x5400.png",
+        specs: ["240gsm Combed Cotton", "Calibration Reticle Detailing", "All Sales Final"]
+      },
+      {
+        sku: "NMDK-CR-005",
+        title: "Sentinel Active Defense Crewneck",
+        subtitle: "Obsidian Heavyweight • Denver 39.7392° N Coordinates",
+        price: "$68.00 USD",
+        variantId: "REPLACE_WITH_VARIANT_ID_5",
+        image: "/merch/05_active_defense_banner_4500x5400.png",
+        specs: ["400gsm Ring-Spun Fleece", "Full-Back Statement Banner", "All Sales Final"]
+      }
+    ];
+
+    const grid = document.getElementById("merch-grid");
+    CATALOG.forEach((item) => {
+      const checkoutUrl = item.variantId.startsWith("REPLACE_")
+        ? `https://${SHOPIFY_STORE_DOMAIN}`
+        : `https://${SHOPIFY_STORE_DOMAIN}/cart/${item.variantId}:1`;
+
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <span class="reticle r-tl mono">+</span>
+        <span class="reticle r-tr mono">+</span>
+        <span class="reticle r-bl mono">+</span>
+        <span class="reticle r-br mono">+</span>
+        <div>
+          <div class="meta mono">
+            <span>${item.sku}</span>
+            <span>${item.price}</span>
+          </div>
+          <div class="img-box">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+          </div>
+          <h2>${item.title}</h2>
+          <p class="sub">${item.subtitle}</p>
+          <ul class="specs mono">
+            ${item.specs.map((s) => `<li>// ${s}</li>`).join("")}
+          </ul>
+        </div>
+        <a class="cta mono" href="${checkoutUrl}" target="_blank" rel="noopener noreferrer">
+          Acquire via Shopify &rarr;
+        </a>
+      `;
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
